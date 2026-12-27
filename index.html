@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cyber news pathway</title>
+<meta name="claude:search" content="Cybersecurity learning site for school grades 1 to 12, led by recent news. A toggle switches between a learning pathway, with outcomes and a news lesson for each grade, and a simulated capture the flag (CTF) game of 20 challenges. Bright signal-flag look.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <h1>Cyber news pathway</h1>
+    <div class="toggle" role="group" aria-label="Choose a view">
+      <button id="to-learn" type="button">Learning pathway</button>
+      <button id="to-ctf" type="button">CTF game</button>
+    </div>
+  </div>
+  <fieldset class="grades"><legend>Choose a grade</legend><div id="grades"></div></fieldset>
+</header>
+
+<main id="learn">
+  <section class="band">
+    <h2 id="band-name"></h2>
+    <p id="band-line" class="lead"></p>
+    <div id="outcomes" class="three"></div>
+    <p class="note">Tick an outcome when you can show it. A small flag means you practised it in the CTF game.</p>
+  </section>
+  <section class="band lesson">
+    <h2>News lesson</h2>
+    <label for="story">Choose a story</label>
+    <select id="story"></select>
+    <div id="lesson"></div>
+  </section>
+</main>
+
+<main id="ctf" hidden>
+  <section class="band">
+    <div class="score"><h2>Capture the flag</h2><p id="score" role="status"></p></div>
+    <p class="lead">Each challenge comes from a real news story, but every message, log and account is invented. Solve it to raise its flag.</p>
+    <div id="board"></div>
+  </section>
+  <section class="band rules">
+    <h2>Rules of play</h2>
+    <ul>
+      <li>Use these skills only here or on systems you have written permission to test.</li>
+      <li>Never type a real password, ID number or account into a challenge.</li>
+      <li>Help a teammate with a question before you give an answer.</li>
+      <li>A hint costs a quarter of the points. Wrong answers cost nothing.</li>
+    </ul>
+    <button id="reset" type="button" class="quiet">Clear my progress</button>
+  </section>
+</main>
+
+<footer class="band">
+  <p><a href="https://github.com/computingsg/cybersec/blob/main/curriculum/k12-news-led-cybersecurity-pathway.md">Read the full pathway and its sources</a></p>
+  <p>This is a design draft that has not yet been tried in classrooms. Progress is saved only in this browser. News facts were checked on the date shown with each story.</p>
+</footer>
+
+<dialog id="play" aria-labelledby="play-title"><div id="play-body"></div></dialog>
+
+<script src="outcomes.js"></script>
+<script src="stories.js"></script>
+<script src="challenges.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
