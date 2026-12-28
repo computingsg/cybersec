@@ -38,14 +38,14 @@ const LOOKS = {
   10: 'Nadia in Grade 10, holding a laptop covered in stickers', 11: 'Nadia in Grade 11, in a navy blazer, holding a folder', 12: 'Nadia in Grade 12, in a navy blazer, smiling and holding a laptop'
 };
 function drawGrades() {
-  $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}" aria-pressed="${+g === +S.grade}"><img src="images/nadia-${g}-face.webp" alt="" width="192" height="192"><span>${g}</span></button>`).join('');
+  $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}" aria-pressed="${+g === +S.grade}"><img src="images/nadia-${g}-face.webp?v=2" alt="" width="192" height="192"><span>${g}</span></button>`).join('');
 }
 function drawLearn() {
   const b = BANDS[bandOf(S.grade)], g = GRADES[S.grade];
   $('band-name').textContent = `Grade ${S.grade}: ${b.name}`;
   $('band-line').textContent = b.line;
   $('says').textContent = `“${SAYS[S.grade]}”`;
-  for (const id of ['who', 'who-day']) { $(id).src = `images/nadia-${S.grade}.webp`; $(id).alt = `${LOOKS[S.grade]}`; }
+  for (const id of ['who', 'who-day']) { $(id).src = `images/nadia-${S.grade}.webp?v=2`; $(id).alt = `${LOOKS[S.grade]}`; }
   $('outcomes').innerHTML = [['A', 'Attitudes'], ['K', 'Knowledge'], ['S', 'Skills']].map(([k, name]) => `<div><h3>${name}</h3>${g[k].map((t, i) => {
     const code = S.grade + k + (i + 1), p = practised(code);
     return `<label class="out"><input type="checkbox" id="o-${code}" data-code="${code}" ${S.done[code] ? 'checked' : ''}><span>${esc(t)}<small>${code}${p ? flag(p.cat) + ' practised' : ''}</small></span></label>`;

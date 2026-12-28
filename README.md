@@ -33,6 +33,10 @@ This is a design draft that has not yet been tried in classrooms.
 3. For each suitable grade band, add a question, a task and outcome codes.
 4. Set `read` to the date you checked the source.
 
+## Publish a change
+
+Browsers keep old files for up to four hours. When you change a script, the stylesheet or a portrait, raise the `?v=` number on it in `index.html` or `app.js`, so visitors get the new file at once.
+
 ## Limits
 
 - Progress is saved only in each student's browser. There are no accounts and no class scoreboard.
