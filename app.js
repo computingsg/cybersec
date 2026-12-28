@@ -548,7 +548,7 @@ const older = code => (S.words[code] || []).slice(0, -1).reverse();
 function wordsOf(code) {
   const l = S.words[code] || [], s = status(code), young = parseInt(code) < 4;
   return `<div class="entry" data-entry="${code}">${mark(s.all)}<div><h4>${gloss(outcome(code))}</h4><small>${meter(s)}${code}. ${s.all ? `Achieved on ${folio.nice(s.since)}. ` : ''}${stateOf(s)}</small>
-    <label for="w-${code}">${young ? 'Say what you learned. A grown-up can type your words.' : l.length ? 'My own words. Can you explain it better now?' : 'Explain it in your own words, with an example you made up.'}</label>
+    <label for="w-${code}">${young ? 'Say what you learned. A grown-up can type your words.' : l.length ? 'My own words. Can you explain it better now?' : 'Explain it in your own words, with an example you can relate to.'}</label>
     <textarea id="w-${code}" data-words="${code}" rows="4" maxlength="${folio.LONGEST}">${esc(l.length ? l.at(-1)[1] : '')}</textarea>
     ${older(code).length ? `<details class="more"><summary>What I wrote before</summary>${older(code).map(([d, t]) => `<blockquote>${esc(t)}<footer>${folio.nice(d)}</footer></blockquote>`).join('')}</details>` : ''}</div></div>`;
 }
