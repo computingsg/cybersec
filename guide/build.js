@@ -205,9 +205,12 @@ const page = (print, pages) => `<!DOCTYPE html>
 <div class="layout">
 <nav id="contents" aria-label="Contents">${print ? `<h2>Contents</h2>${contents(pages || {})}` : `<details open><summary>Contents</summary>${contents()}</details>`}</nav>
 <main>
+<!-- The invented addresses are evidence. Without this mark, Cloudflare replaces them with "[email protected]". -->
+<!--email_off-->
 ${chapters.map(c => `<section class="chapter" id="${c.id}"><p class="eyebrow num">${eyebrow(c)}</p><h2>${esc(c.title)}</h2><p class="lead">${inline(c.lead)}</p>
 ${c.body}
 </section>`).join('\n')}
+<!--/email_off-->
 <footer><p>Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p>${print ? '' : '<p><a href="#contents">Back to contents</a> · <a href="../">Open the site</a></p>'}</footer>
 </main>
 </div>
