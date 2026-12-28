@@ -20,6 +20,7 @@ This is a design draft that has not yet been tried in classrooms.
 | `outcomes.js` | The 73 learning outcomes |
 | `stories.js` | News stories, mapped to grade bands and outcomes |
 | `challenges.js` | CTF challenges |
+| `practice.js` | Ten short activities for outcomes that the CTF game and Nadia’s day do not cover |
 | `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
 | `images/preview.jpg`, `favicon.*`, `apple-touch-icon.png` | Link preview picture for chat apps, and the site icon |
@@ -33,7 +34,15 @@ This is a design draft that has not yet been tried in classrooms.
 3. For each suitable grade band, add a question, a task and outcome codes.
 4. Set `read` to the date you checked the source.
 
+## How outcomes are ticked
+
+An outcome is ticked only when the learner has finished every activity linked to it. There is no manual tick. Activities are linked by the outcome codes in `challenges.js`, `practice.js` and `day.js`. News lessons happen in class, so the site cannot detect them and they do not count.
+
+If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had completed it will need to do the new activity too.
+
 ## Limits
+
+- A tick shows that the learner finished the simulated activities. It does not prove a real-world skill, such as setting up two-step login on their own account.
 
 - Progress is saved only in each student's browser. There are no accounts and no class scoreboard.
 - Challenge answers can be found in the page's code, so use the game for practice and not for graded tests.

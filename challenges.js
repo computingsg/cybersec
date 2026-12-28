@@ -102,7 +102,7 @@ const CHALLENGES = [
     notices: ['6555 0148', '6555 0184', '6555 0418'].map(p => `Our service is closed for repairs until Monday. For help, call ${p}. We will never ask for your password.`),
     hash: 'b3250b29', format: 'notice and its letter, such as notice d', hint: 'Compute all three, then compare the first eight characters.',
     learn: 'Changing one character changes the whole hash. A hash proves a match only if you got the published hash from a trusted place. A digital signature solves that part.', talk: 'Where should an organisation publish its hash?' },
-  { id: 'b4-scams', band: 4, cat: 'scams', title: 'Follow the money', story: 'maybank', codes: ['10S2', '9K1'], kind: 'flag',
+  { id: 'b4-scams', band: 4, cat: 'scams', title: 'Follow the money', story: 'maybank', codes: ['10S2'], kind: 'flag',
     brief: 'These are invented transfers from a fictional bank. Customers C1 to C5 say they did not make some of them. Which receiving account should the bank freeze first?',
     table: { head: ['Time', 'From', 'To', 'Amount'], rows: [['01:58', 'C7', 'U-1001', '$82.40'], ['02:10', 'C1', 'M-4471', '$1,900'], ['02:11', 'C2', 'M-4471', '$1,950'], ['02:11', 'C6', 'R-2040', '$1,200'], ['02:12', 'C3', 'M-4471', '$1,880'], ['02:14', 'C4', 'M-4471', '$1,990'], ['02:15', 'C5', 'M-4471', '$1,940'], ['07:30', 'C8', 'U-1001', '$64.10'], ['09:05', 'C2', 'U-1001', '$71.90'], ['09:40', 'C1', 'R-2040', '$1,200']] },
     hash: '7817855c', format: 'the account number', hint: 'Group by receiving account, then look at how close together the times are.',
