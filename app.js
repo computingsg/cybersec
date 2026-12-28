@@ -321,7 +321,25 @@ function show(view) {
   if (view !== shown) { shown = view; drawTrail(); }
   for (const v of VIEWS) { $(v).hidden = !S.home || v !== view; $('to-' + v).setAttribute('aria-pressed', v === view); }
 }
-const route = () => { const v = location.hash.slice(1); show(VIEWS.includes(v) ? v : 'play-lab'); };
+const route = () => {
+  const v = location.hash.slice(1);
+  if (v.startsWith('open-') && openLink(v.slice(5))) return;
+  show(VIEWS.includes(v) ? v : 'play-lab');
+};
+// #open-<id> opens one activity directly. The teachers' guide links this way. The grade on screen changes to one that suits
+// the activity. A visitor who has not picked a grade yet gets that grade as their own.
+function openLink(id) {
+  const toy = TOY[id], task = PLAY.find(c => c.id === id), scene = DAY.find(d => d.id === id), x = toy || task;
+  if (!x && !scene) return false;
+  const fits = g => scene ? scene.levels[levelOf(g)] : x.grade ? +g === x.grade : bandOf(g) === x.band;
+  const view = scene ? 'day' : toy ? 'play-lab' : task.story ? 'ctf' : 'learn';
+  history.replaceState(null, '', '#' + view);
+  const grade = [S.grade, S.home].find(g => g && fits(g)) || (x ? x.grade || parseInt(x.codes.find(c => bandOf(parseInt(c)) === x.band)) || x.band * 3 - 1 : 8);
+  if (!S.home || +S.grade !== +grade) setGrade(grade, !S.home);
+  show(view);
+  if (scene) openScene(id, true); else if (toy) openToy(id); else open(id);
+  return true;
+}
 const go = view => { if (location.hash !== '#' + view) location.hash = view; show(view); };
 
 for (const v of VIEWS) $('to-' + v).onclick = () => go(v);

@@ -32,6 +32,7 @@ This is a design draft that has not yet been tried in classrooms.
 | `play.js` | The 20 simulations and the plain meanings of technical words |
 | `curriculum/play-lab.md` | Why the Play lab works the way it does, with sources and notes for teachers |
 | `app.js`, `style.css`, `index.html` | The site |
+| `guide/` | The teachers’ guide: a web book (`index.html`) and a print book (`teachers-guide.pdf`), both made by `build.js` |
 
 ## Add a news story
 
@@ -57,6 +58,18 @@ Simulations in the Play lab are warm-ups. They never tick an outcome and are not
 ## Explain a technical word
 
 Add it to `WORDS` in `play.js`, with a plain meaning and a comparison. The site then underlines its first use in each passage, and a tap explains it. In a script, use `gloss(text)` in place of `esc(text)` to turn this on. Never use it inside a button.
+
+## Change the teachers’ guide
+
+Edit `guide/book.md` for the chapters, or `guide/activities.js` for the notes on each activity. Then run `node guide/build.js`. It makes the web book and the PDF again. It needs Node with Playwright, and `pdftotext`.
+
+- Do not edit `guide/index.html`. The next build replaces it.
+- Tasks, answers, outcomes, words, stories and guiding questions come from the site’s own files. Run the build again after you change any of those.
+- A new activity needs notes in `activities.js`. The build stops if they are missing, or if a typed answer does not match the site.
+- If a simulation looks different, run `node guide/build.js --shots` to take its pictures again.
+- If you change `guide.css`, raise its `?v=` number in `build.js`.
+
+To link to one activity, use `https://computing.sg/cybersec/#open-` and its id, such as `#open-b2-scams`.
 
 ## Publish a change
 
