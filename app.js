@@ -96,7 +96,9 @@ const split = (codes, list) => {
   if (!mine.length || !rest.length) return list(codes);
   return `${list(mine)}<details class="more"><summary>Also builds ${rest.length} ${rest.length === 1 ? 'outcome' : 'outcomes'} from other grades</summary>${list(rest)}</details>`;
 };
-const goals = (codes, key, finished) => split(codes, some => `<ul class="goals">${some.map(c => { const s = status(c); return `<li>${mark(s.all)}<div><button type="button" data-goal="${c}" aria-label="Show outcome ${c} in the learning pathway">${c}</button> ${gloss(outcome(c))}<small>${meter(s)}${finished ? stateOf(s) : effect(s, key)}</small></div></li>`; }).join('')}</ul>`);
+// What is still to do for one outcome of the grade on screen, shown right after an activity is finished.
+const left = (code, s) => isMine(code) && !s.all ? `<div class="todo"><p>To achieve ${code}, finish ${s.a.length - s.n === 1 ? 'this one too' : 'these too'}:</p>${s.a.filter(x => !x.done).map(x => `<button type="button" data-left="${code}:${x.key}"><span>${x.kind}</span>${esc(x.title)}</button>`).join('')}</div>` : '';
+const goals = (codes, key, finished) => split(codes, some => `<ul class="goals">${some.map(c => { const s = status(c); return `<li>${mark(s.all)}<div><button type="button" data-goal="${c}" aria-label="Show outcome ${c} in the learning pathway">${c}</button> ${gloss(outcome(c))}<small>${meter(s)}${finished ? stateOf(s) : effect(s, key)}</small>${finished ? left(c, s) : ''}</div></li>`; }).join('')}</ul>`);
 
 const LOOKS = {
   1: 'Nadia in Grade 1, with pigtails and yellow ribbons, waving hello', 2: 'Nadia in Grade 2, with pigtails, hugging a book', 3: 'Nadia in Grade 3, holding up a toy robot',
@@ -328,6 +330,7 @@ $('clock').onclick = $('mine').onclick = e => { const b = e.target.closest('[dat
 $('scene').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.dataset.word || b.dataset.read) return;
   if (b.dataset.goal) return showGoal(b.dataset.goal);
+  if (b.dataset.left) return startLeft(b.dataset.left);
   if (b.dataset.toy) return openToy(b.dataset.toy);
   if (b.dataset.act === 'next') return start(nextUp('Nadia’s day'));
   if (b.dataset.act === 'up') return moveUp();
@@ -364,6 +367,10 @@ $('trail').onclick = e => {
   setGrade(to === 'back' ? S.home : S.grade, to === 'settle'); land();
 };
 $('outcomes').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.word) return; if (b.dataset.toy) openToy(b.dataset.toy); else if (b.dataset.play) open(b.dataset.play); else { go('day'); openScene(b.dataset.open, true); } };
+function startLeft(ref) {
+  const [code, key] = ref.split(':');
+  start(status(code).a.find(x => x.key === key));
+}
 function showGoal(code) {
   $('play').close(); C = null;
   setGrade(parseInt(code)); go('learn');
@@ -386,6 +393,7 @@ $('play').onclick = async e => {
   const d = b.dataset;
   if (d.word || d.read) return;
   if (d.goal) return showGoal(d.goal);
+  if (d.left) return startLeft(d.left);
   if (d.set) {
     const [i, j] = d.set.split(':').map(Number);
     if (C.kind === 'sort') A[i] = j;
