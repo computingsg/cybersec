@@ -2,7 +2,7 @@
 
 Draft, 28 December 2026
 
-Students spend one day with Nadia, an incident responder. She thinks out loud, meets ten real-life situations and asks students to decide with her. She then gives advice on starting out and on learning for life.
+Nadia is a student who wants to become an incident responder. She is always in the grade that the class has chosen, and she grows up from grade 1 to grade 12. Here she imagines one working day in her future job. She thinks out loud, meets ten real-life situations and asks students to decide with her. She then gives advice on starting out and on learning for life.
 
 Open the module at [computing.sg/cybersec](https://computing.sg/cybersec/#day). It has not yet been tried in classrooms.
 
@@ -16,7 +16,7 @@ Open the module at [computing.sg/cybersec](https://computing.sg/cybersec/#day). 
 
 ## How the day works
 
-Nadia has no fixed hours. An alert wakes her at 02:40, she hands over and sleeps, and she starts again at 10:30. Each scene has five parts: her thoughts, the evidence on her screen (from grade 4), a decision, her reasoning about each option, and one thing students can do themselves. Students can try every option, and nothing is scored.
+In the day she imagines, Nadia is grown up and trained, and she has no fixed hours. Tell younger students that children do not do this work at night. An alert wakes her at 02:40, she hands over and sleeps, and she starts again at 10:30. Each scene has five parts: her thoughts, the evidence on her screen (from grade 4), a decision, her reasoning about each option, and one thing students can do themselves. Students can try every option, and nothing is scored.
 
 The story changes with the grade. Grades 1–3 get five short scenes, grades 4–6 get nine, and grades 7–12 get all ten. Grades 10–12 also get a professional’s task in each scene.
 
@@ -64,7 +64,8 @@ These timings are a suggestion to pilot. For grades 1–3, read one scene aloud 
 - **The job matches a published role.** The [NICE Framework](https://niccs.cisa.gov/workforce-development/nice-framework/work-role/incident-response) describes incident response work as triage, containment, evidence, reporting and after-action reviews. Each appears in a scene.
 - **No two days are the same.** An [Adobe incident responder](https://blog.adobe.com/security/behind-the-scenes-with-tim-csirt-responder) says so directly, and advises beginners to learn the fundamentals, build projects and join a community. Nadia’s advice agrees.
 - **The hard parts are shown.** ISC2’s [2026 workforce study](https://www.isc2.org/insights/2026/12/2026-isc2-cybersecurity-workforce-study) found that 77% of respondents had moderate to high stress at work. Nadia hands over, sleeps and logs off.
-- **The lead is a woman.** ISC2 put women at [22% of the workforce](https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce) in 2025.
+- **The lead is a girl who grows up.** Students see someone their own age who can picture herself in this work. ISC2 put women at [22% of the workforce](https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce) in 2025.
+- **Pictures are labelled.** Nadia is not a real child. The site says that her portraits and the scene photographs were made with AI, which is also a good way to open a talk about synthetic images.
 
 ## The real events and guidance behind each scene
 

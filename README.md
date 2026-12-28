@@ -4,7 +4,9 @@ A cybersecurity learning pathway for grades 1 to 12, led by recent news. The sit
 
 - **Learning pathway:** outcomes for each grade, and a four-step news lesson for each story.
 - **CTF game:** 20 simulated capture the flag challenges, five for each grade band.
-- **Cyber professional:** a first-person day with Nadia, an incident responder. Students make ten decisions with her, then read her advice on getting started.
+- **Cyber professional:** Nadia, a student, imagines one day in her future job as an incident responder. Students make up to ten decisions with her, then read her advice on getting started.
+
+Nadia leads the whole site. She grows up with the chosen grade, from grade 1 to grade 12.
 
 Open `index.html` in a browser. There is nothing to install or build.
 
@@ -18,7 +20,8 @@ This is a design draft that has not yet been tried in classrooms.
 | `outcomes.js` | The 73 learning outcomes |
 | `stories.js` | News stories, mapped to grade bands and outcomes |
 | `challenges.js` | CTF challenges |
-| `day.js` | Nadia’s day and her advice, told at three reading levels |
+| `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
+| `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
 | `curriculum/life-as-a-cybersecurity-professional.md` | Plan and teacher guide for Nadia’s day |
 | `app.js`, `style.css`, `index.html` | The site |
 
@@ -34,3 +37,4 @@ This is a design draft that has not yet been tried in classrooms.
 - Progress is saved only in each student's browser. There are no accounts and no class scoreboard.
 - Challenge answers can be found in the page's code, so use the game for practice and not for graded tests.
 - All messages, logs and accounts in the challenges and in Nadia’s day are invented. So are Nadia, her team and the organisations they protect.
+- Nadia is not a real child. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana).

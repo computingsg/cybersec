@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cyber news pathway</title>
-<meta name="claude:search" content="Cybersecurity learning site for school grades 1 to 12, led by recent news. A toggle switches between a learning pathway, with outcomes and a news lesson for each grade, a simulated capture the flag (CTF) game of 20 challenges, and a first-person day with Nadia, a cybersecurity professional. Bright signal-flag look.">
+<meta name="claude:search" content="Cybersecurity learning site for school grades 1 to 12, led by recent news. A toggle switches between a learning pathway, with outcomes and a news lesson for each grade, a simulated capture the flag (CTF) game of 20 challenges, and a first-person day in which Nadia, a student who grows up from grade 1 to grade 12, imagines her future job as a cybersecurity professional. Bright signal-flag look with photographs.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -24,23 +24,26 @@
 
 <main id="learn">
   <section class="band">
-    <h2 id="band-name"></h2>
-    <p id="band-line" class="lead"></p>
+    <div class="meet">
+      <img id="who" class="portrait" width="523" height="523" alt="">
+      <div><h2 id="band-name"></h2><p id="band-line" class="lead"></p><blockquote><p id="says"></p><footer>Nadia</footer></blockquote></div>
+    </div>
     <div id="outcomes" class="three"></div>
     <p class="note">Tick an outcome when you can show it. A small flag means you practised it in the CTF game or in Nadia’s day.</p>
   </section>
   <section class="band lesson">
-    <h2>News lesson</h2>
+    <div class="open"><div><h2>News lesson</h2>
     <label for="story">Choose a story</label>
-    <select id="story"></select>
+    <select id="story"></select></div><img src="images/news.webp" alt="" width="609" height="441"></div>
     <div id="lesson"></div>
   </section>
 </main>
 
 <main id="ctf" hidden>
   <section class="band">
-    <div class="score"><h2>Capture the flag</h2><p id="score" role="status"></p></div>
+    <div class="open"><div><h2>Capture the flag</h2>
     <p class="lead">Each challenge comes from a real news story, but every message, log and account is invented. Solve it to raise its flag.</p>
+    <p id="score" role="status"></p><progress id="meter" value="0" max="20" aria-label="Flags captured"></progress></div><img src="images/flags.webp" alt="" width="610" height="441"></div>
     <div id="board"></div>
   </section>
   <section class="band rules">
@@ -58,20 +61,7 @@
 <main id="day" hidden>
   <section class="band">
     <div class="meet">
-      <svg viewBox="0 0 200 200" role="img" aria-label="Nadia, smiling, with dark hair to her shoulders, glasses and a yellow jacket">
-        <defs><clipPath id="port"><rect width="200" height="200" rx="10"/></clipPath></defs>
-        <g clip-path="url(#port)">
-          <path fill="#0b4ea2" d="M0 0h200v200H0z"/><path fill="#d3202f" d="M0 0h200v30H0z"/>
-          <path fill="#1d1a22" d="M50 92c0-38 21-62 52-62s50 24 50 62c0 24 4 44 10 58H40c7-14 10-34 10-58z"/>
-          <path fill="#a86b45" d="M84 120h34v44H84z"/><path fill="#8d5636" d="M84 134c10 8 24 8 34 0v8c-10 9-24 9-34 0z"/>
-          <path fill="#ffd21f" d="M22 200c2-32 24-44 62-48l17 14 17-14c38 4 60 16 62 48z"/><path fill="#10151c" d="M84 152l17 14 17-14 5 8-22 40-22-40z"/>
-          <path fill="#b97a50" d="M67 88c0-26 14-40 34-40s34 14 34 40c0 28-15 48-34 48S67 116 67 88z"/>
-          <path fill="#1d1a22" d="M64 92c-2-32 14-50 40-50 22 0 36 16 34 48-6-10-10-20-12-28-14 8-36 10-50 8-4 6-8 14-12 22z"/>
-          <g fill="none" stroke="#10151c" stroke-width="3"><circle cx="86" cy="92" r="11"/><circle cx="116" cy="92" r="11"/><path d="M97 91c3-2 5-2 8 0"/></g>
-          <g fill="#10151c"><circle cx="86" cy="92" r="3.2"/><circle cx="116" cy="92" r="3.2"/></g>
-          <path fill="none" stroke="#8d5636" stroke-width="2.5" stroke-linecap="round" d="M101 98l-3 9h5"/><path fill="none" stroke="#5d2a20" stroke-width="3.5" stroke-linecap="round" d="M90 117c6 7 16 7 22 0"/>
-        </g>
-      </svg>
+      <img id="who-day" class="portrait" width="523" height="523" alt="">
       <div><h2>Life as a cybersecurity professional</h2><div id="hello" class="lead"></div></div>
     </div>
     <nav id="clock" aria-label="Nadia’s day"></nav>
@@ -81,10 +71,11 @@
   <section class="band" id="advice"></section>
 </main>
 
-<footer class="band">
+<footer class="band foot">
   <p><a href="https://github.com/computingsg/cybersec/blob/main/curriculum/k12-news-led-cybersecurity-pathway.md">Read the full pathway and its sources</a></p>
   <p><a href="https://github.com/computingsg/cybersec/blob/main/curriculum/life-as-a-cybersecurity-professional.md">Read the teacher guide to “Life as a cybersecurity professional”</a></p>
   <p>This is a design draft that has not yet been tried in classrooms. Progress is saved only in this browser. News facts were checked on the date shown with each story.</p>
+  <p>Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana).</p>
 </footer>
 
 <dialog id="play" aria-labelledby="play-title"><div id="play-body"></div></dialog>

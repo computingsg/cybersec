@@ -1,4 +1,4 @@
-// "Cyber professional" view: one working day with Nadia, an incident responder.
+// "Cyber professional" view: Nadia, a student in the chosen grade, imagines one working day as an incident responder.
 // Nadia, her teammates, the organisations, logs and messages are invented. "real" links the published source behind each scene.
 // "levels" holds the telling for each reading level: 1 = grades 1-3, 2 = grades 4-6, 3 = grades 7-12.
 // Leave a level out when the scene does not suit that age. "pro" is an extra task shown for grades 10-12.
@@ -6,10 +6,26 @@
 const KINDS = {
   build: 'Before an incident', watch: 'Watching for one', respond: 'During an incident', teach: 'Helping others', learn: 'After an incident'
 };
+// {g} is replaced by the chosen grade.
 const NADIA = {
-  1: ['Hello, I’m Nadia. I help look after the computers at a clinic and some schools.', 'Some days I start early and some days I start late. Come and spend a day with me. I’ll tell you what I’m thinking.'],
-  2: ['I’m Nadia, and I’m a cyber defender. My team looks after the computers of a clinic, some schools and a small company.', 'My hours change every day. This week I’m on call, so my phone can wake me at night. I’ll think out loud, and you can help me choose.'],
-  3: ['I’m Nadia, an incident responder. My team defends a clinic group, a few schools and a small engineering firm.', 'This week I’m on call, so the day starts when it starts. People picture me fighting hackers. The work I’m proudest of is quieter: closing doors before anyone tries them, and asking “how do we know that?” I’ll think out loud, and you can make the calls with me.']
+  1: ['Hello, I’m Nadia! I’m in Grade {g}. When I grow up, I want to be a cyber helper.', 'Today I’m playing pretend. In my story I look after the computers at a clinic and some schools. Come and spend the day with me. I’ll tell you what I’m thinking.'],
+  2: ['I’m Nadia, and I’m in Grade {g}. One day I want to be a cyber defender, so I’m imagining a whole day in that job.', 'In my story, my team looks after the computers of a clinic, some schools and a small company. Real defenders don’t keep fixed hours, so the phone can wake me at night. I’ll think out loud, and you can help me choose.'],
+  3: ['I’m Nadia, and I’m in Grade {g}. I want to become an incident responder, so I read about what they do and imagined one working day of my own.', 'In this day I’m already grown up and trained. My team defends a clinic group, a few schools and a small engineering firm, and I’m on call, so the day starts when it starts. People picture the job as fighting hackers. The part I want most is quieter: closing doors before anyone tries them, and asking “how do we know that?” Make the calls with me.']
+};
+// What Nadia says beside her portrait in the learning pathway. Each line follows an outcome for that grade.
+const SAYS = {
+  1: 'If something on a screen feels wrong, I stop and tell a grown-up.',
+  2: 'I pause before I tap. Pausing is my superpower!',
+  3: 'My friend got tricked by a message. I said, “It’s not your fault. Let’s tell someone.”',
+  4: 'That headline surprised me, so I’m checking it before I share it.',
+  5: 'I like looking closely at things. I ask first if they aren’t mine.',
+  6: 'I turned the extra lock on. It takes five more seconds, and it’s worth it.',
+  7: 'I write down what we know and what we’re only guessing.',
+  8: 'I want to know how everything works, and I know where the line is.',
+  9: 'I changed my mind today, because the evidence changed.',
+  10: 'I only test systems I have permission to test. That’s what makes it a skill people can trust.',
+  11: 'I can say “I’m not sure yet” and still help the room decide.',
+  12: 'I started by protecting my own account. Now I help protect my community.'
 };
 const REST = { from: '04:10', to: '10:30', text: 'Asleep. Farid has the on-call phone.' };
 const DAY = [
@@ -229,7 +245,7 @@ const DAY = [
         think: ['21:30. Tea, laptop, twenty minutes. I write up last night while it’s fresh, because next week I’ll remember a tidier story than the true one.', 'What worked? The alert, the plan, the paper bookings. What didn’t? An account sat open for 214 days, and none of us knew.', 'It would be easy to name the person who missed it. I missed it too. So what let all of us miss it?'],
         ask: 'What goes at the top of the review?',
         options: [['“The contractor account was left open through human error”', 0, 'True, and useless. It tells people to be more careful and changes nothing.'], ['“No incident. The intruder was contained within the hour”', 0, 'I’m proud of that. But it hides the part we need to fix.'], ['“Nobody owned contractor accounts. Priya will review them monthly, starting on Friday”', 1, 'A cause, an owner and a date. I send it to the other schools tonight, because they may have the same gap.']],
-        after: 'Then twenty minutes for me. Tonight it’s how passkeys fail. I didn’t know that at school, or at 25, and I’ll need something else next year. Farid takes the phone. Lights out.', tip: 'Keep a “what I learned” log. One honest line a day beats a perfect notebook that you give up on.', codes: ['12A2', '11K1', '8A2'],
+        after: 'Then twenty minutes for me. Tonight it’s how passkeys fail. Next year it will be something else, because this job never runs out of things to learn. Farid takes the phone. Lights out.', tip: 'Keep a “what I learned” log. One honest line a day beats a perfect notebook that you give up on.', codes: ['12A2', '11K1', '8A2'],
         pro: 'Write a one-page review of the night incident with no names in it. End with three actions, each with an owner and a date.'
       }
     }
@@ -240,11 +256,11 @@ const DAY = [
 const ADVICE = {
   start: {
     1: { say: 'You can start being a cyber helper today. You don’t need a computer.', steps: ['Ask “how does that work?” a lot.', 'Make a secret code with a friend, and see if someone can crack it.', 'Do puzzles and mazes, and try again when they go wrong.', 'Teach someone at home “stop, leave it, tell”.'] },
-    2: { say: 'I started by wanting to know how things worked. That’s still the best part of my job.', steps: ['Play the CTF challenges on this site, and explain one to a friend.', 'Learn a little coding, such as Scratch. Then change a program to see what breaks.', 'Join your school’s computing or infocomm club, or ask a teacher to help start one.', 'Be your family’s update helper: one device, once a month, with an adult.'] },
+    2: { say: 'I started by wanting to know how things work. That’s still my favourite part.', steps: ['Play the CTF challenges on this site, and explain one to a friend.', 'Learn a little coding, such as Scratch. Then change a program to see what breaks.', 'Join your school’s computing or infocomm club, or ask a teacher to help start one.', 'Be your family’s update helper: one device, once a month, with an adult.'] },
     3: { say: 'You don’t have to be a genius or a gamer. Get curious about how ordinary things work, then ask how they could fail.', steps: ['Learn the ground floor first: how networks, operating systems and simple Python programs work.', 'Solve beginner puzzles at <a href="https://cylabacademy.org/learners.html">CyLab Security Academy</a>. It is free and needs no experience.', 'In Singapore, look at the <a href="https://www.csa.gov.sg/our-programmes/talents-skills-development/sg-cyber-talent/sg-cyber-youth/youth-cyber-exploration-programme">Youth Cyber Exploration Programme</a>, a boot camp for secondary, junior college and ITE students. It has a girls-only camp.', 'Write up each puzzle you solve, including where you got stuck.'] },
     4: { say: 'Nobody will ask whether you know everything. They’ll ask how you think, what you tried and whether they can trust you.', steps: ['Get comfortable in Linux with <a href="https://overthewire.org/wargames/bandit/">Bandit</a>, a game for absolute beginners. Then try the <a href="https://cylabacademy.org/learners.html">CyLab Security Academy</a> challenges.', 'Build a practice lab from old or virtual machines that you own, and break only those.', 'In Singapore, the <a href="https://www.csa.gov.sg/our-programmes/talents-skills-development/sg-cyber-talent/sg-cyber-youth/advanced-youth-cyber-exploration-programme">Advanced Youth Cyber Exploration Programme</a> follows on from the first boot camp.', 'Keep a public folder of write-ups, and help with cyber safety in your community. Both show how you work.', 'Compare routes: a diploma, a degree, or a move from another job. Ask people who took each one.'] }
   },
   care: 'Before you join any site or programme, check its age rules and ask a parent or teacher.',
   doors: [['Investigate', 'if you love working out what happened'], ['Build and fix', 'if you like making things that last'], ['Test, with permission', 'if you always ask “what if I tried this?”'], ['Teach and write', 'if you can make hard things clear'], ['Set rules and weigh risks', 'if you care about fairness and the law'], ['Design', 'if you want safe choices to be the easy ones']],
-  habits: [['Every week, read one incident report.', 'Ask, “Could that happen here, and would we notice?”'], ['Every week, practise for half an hour.', 'Small and steady beats one heroic weekend.'], ['Every month, teach one person one thing.', 'You find out what you really understand.'], ['Every year, cross out something you believed.', 'Some advice I gave five years ago is wrong now. That’s normal here.']]
+  habits: [['Every week, read one incident report.', 'Ask, “Could that happen here, and would we notice?”'], ['Every week, practise for half an hour.', 'Small and steady beats one heroic weekend.'], ['Every month, teach one person one thing.', 'You find out what you really understand.'], ['Every year, cross out something you believed.', 'Some safety advice from five years ago is wrong now. That’s normal in this field.']]
 };

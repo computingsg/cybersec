@@ -31,13 +31,21 @@ const points = c => BANDS[c.band].pts * (S.hints[c.id] ? 0.75 : 1);
 const practised = code => CHALLENGES.find(c => S.won[c.id] && c.codes.includes(code)) ||
   (DAY.some(d => Object.keys(d.levels).some(l => S.day[d.id + l] && d.levels[l].codes.includes(code))) ? { cat: 'judgement' } : null);
 
+const LOOKS = {
+  1: 'Nadia in Grade 1, with pigtails and yellow ribbons, waving hello', 2: 'Nadia in Grade 2, with pigtails, hugging a book', 3: 'Nadia in Grade 3, holding up a toy robot',
+  4: 'Nadia in Grade 4, with a ponytail, holding a tablet', 5: 'Nadia in Grade 5, with a braid, holding a magnifying glass', 6: 'Nadia in Grade 6, holding a padlock',
+  7: 'Nadia in Grade 7, holding a notebook', 8: 'Nadia in Grade 8, holding a small circuit board', 9: 'Nadia in Grade 9, holding a laptop',
+  10: 'Nadia in Grade 10, holding a laptop covered in stickers', 11: 'Nadia in Grade 11, in a navy blazer, holding a folder', 12: 'Nadia in Grade 12, in a navy blazer, smiling and holding a laptop'
+};
 function drawGrades() {
-  $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}" aria-pressed="${+g === +S.grade}">${g}</button>`).join('');
+  $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}" aria-pressed="${+g === +S.grade}"><img src="images/nadia-${g}-face.webp" alt="" width="192" height="192"><span>${g}</span></button>`).join('');
 }
 function drawLearn() {
   const b = BANDS[bandOf(S.grade)], g = GRADES[S.grade];
   $('band-name').textContent = `Grade ${S.grade}: ${b.name}`;
   $('band-line').textContent = b.line;
+  $('says').textContent = `“${SAYS[S.grade]}”`;
+  for (const id of ['who', 'who-day']) { $(id).src = `images/nadia-${S.grade}.webp`; $(id).alt = `${LOOKS[S.grade]}`; }
   $('outcomes').innerHTML = [['A', 'Attitudes'], ['K', 'Knowledge'], ['S', 'Skills']].map(([k, name]) => `<div><h3>${name}</h3>${g[k].map((t, i) => {
     const code = S.grade + k + (i + 1), p = practised(code);
     return `<label class="out"><input type="checkbox" id="o-${code}" data-code="${code}" ${S.done[code] ? 'checked' : ''}><span>${esc(t)}<small>${code}${p ? flag(p.cat) + ' practised' : ''}</small></span></label>`;
@@ -60,6 +68,7 @@ function drawLesson() {
 function drawBoard() {
   const won = CHALLENGES.filter(c => S.won[c.id]);
   $('score').textContent = `${won.reduce((n, c) => n + points(c), 0)} points, ${won.length} of ${CHALLENGES.length} flags`;
+  $('meter').value = won.length; $('meter').max = CHALLENGES.length;
   $('board').innerHTML = `<div class="row heads"><div></div>${CATEGORIES.map(c => `<div class="cat">${flag(c.id)}${c.name}</div>`).join('')}</div>` +
     [1, 2, 3, 4].map(b => `<div class="row ${b === bandOf(S.grade) ? 'now' : ''}"><div><b>${BANDS[b].name}</b><span>${BANDS[b].grades}</span></div>${CATEGORIES.map(cat => {
       const c = CHALLENGES.find(x => x.band === b && x.cat === cat.id), w = S.won[c.id];
@@ -143,7 +152,7 @@ const para = list => list.map(t => `<p>${esc(t)}</p>`).join('');
 function drawDay() {
   const list = scenes(), n = k => list.filter(d => d.kind === k).length;
   if (!list.includes(D)) { D = list.find(d => !seen(d)) || list[0]; T = []; }
-  $('hello').innerHTML = para(NADIA[levelOf(S.grade)]);
+  $('hello').innerHTML = para(NADIA[levelOf(S.grade)].map(t => t.replace('{g}', S.grade)));
   $('clock').innerHTML = `<p class="rest" style="left:${at(REST.from)};width:${(hour(REST.to) - hour(REST.from)) / 21 * 100}%">${esc(REST.text)}</p>` + list.map(d =>
     `<button type="button" class="${d.kind} ${seen(d) ? 'seen' : ''}" style="left:${at(d.time)}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''} aria-label="${d.time}, ${esc(d.title)}${seen(d) ? ', done' : ''}">${d.time}<span>${esc(d.title)}</span></button>`).join('');
   $('share').textContent = `${list.filter(seen).length} of ${list.length} moments done. ${n('build') + n('watch')} happen before an incident or while I’m watching for one, and ${n('respond')} happen during one.`;
@@ -151,7 +160,7 @@ function drawDay() {
 }
 function drawScene() {
   const L = levelOf(S.grade), v = D.levels[L], done = seen(D), list = scenes(), next = list[list.indexOf(D) + 1];
-  $('scene').innerHTML = `<p class="when"><b>${D.time}</b> ${KINDS[D.kind]}</p><h2 id="scene-title">${esc(D.title)}</h2>
+  $('scene').innerHTML = `<div class="open"><div><p class="when"><b>${D.time}</b> ${KINDS[D.kind]}</p><h2 id="scene-title">${esc(D.title)}</h2></div><img src="images/${D.id}.webp" alt="" width="608" height="440"></div>
     <div class="mind"><div class="think"><h3>Thinking aloud</h3>${para(v.think)}</div>
     ${L > 1 && (D.log || D.table) ? `<div class="desk"><h3>On my screen</h3>${evidence(D)}</div>` : ''}</div>
     <h3>${esc(v.ask)}</h3>
@@ -171,8 +180,8 @@ function drawAdvice() {
     ${b > 1 ? `<div><h3>There are many ways in</h3><ul class="doors">${ADVICE.doors.map(([n, w]) => `<li><b>${esc(n)}</b> ${esc(w)}</li>`).join('')}</ul></div>` : `<div><h3>Things I tell myself</h3><ul><li>I can ask for help.</li><li>I can be wrong and try again.</li><li>I can be kind when someone makes a mistake.</li></ul></div>`}</div>
     ${b > 1 ? `<h3>How I keep learning</h3><ul class="habits">${ADVICE.habits.map(([n, w]) => `<li><b>${esc(n)}</b> ${esc(w)}</li>`).join('')}</ul>` : ''}
     ${b > 2 ? `<h3>The honest part</h3><p>Some nights are short and some weeks are heavy. In a <a href="https://www.isc2.org/insights/2026/12/2026-isc2-cybersecurity-workforce-study">2026 survey</a> by the professional body ISC2, 77% of respondents reported moderate to high stress at work. So ask any employer how they share on-call duty and protect rest.</p>
-    <p>I’m also still often one of few women in the room. ISC2 put women at <a href="https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce">22% of the workforce</a> in 2025. If you have ever wondered whether you belong here, you do. We miss things when we all think alike.</p>
-    <h3>Meet some real professionals</h3><p>I’m a made-up character, but these women are real: <a href="https://www.deloitte.com/cy/en/about/people/blogs/women-in-cyber-sasha-cheah.html">Sasha Cheah</a>, an ethical hacker, <a href="https://www.deloitte.com/in/en/about/people/blogs/women-in-cyber-edna-yap.html">Edna Yap</a>, who leads cyber strategy work, and <a href="https://www.schoolbag.edu.sg/story/securing-more-women-for-the-cyber-force">Mapel Yap</a>, who worked in network and systems administration before she became a lecturer.</p>` : '<p class="note">Nadia is a made-up character. Her day is based on what real cyber defenders do.</p>'}`;
+    <p>Women are still a minority in this work. ISC2 put them at <a href="https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce">22% of the workforce</a> in 2025. If you have ever wondered whether you would belong, you would. Teams miss things when everyone thinks alike.</p>
+    <h3>Meet some real professionals</h3><p>I’m a made-up character, but these women are real: <a href="https://www.deloitte.com/cy/en/about/people/blogs/women-in-cyber-sasha-cheah.html">Sasha Cheah</a>, an ethical hacker, <a href="https://www.deloitte.com/in/en/about/people/blogs/women-in-cyber-edna-yap.html">Edna Yap</a>, who leads cyber strategy work, and <a href="https://www.schoolbag.edu.sg/story/securing-more-women-for-the-cyber-force">Mapel Yap</a>, who worked in network and systems administration before she became a lecturer.</p>` : '<p class="note">Nadia is a made-up character. The day she imagines is based on what real cyber defenders do.</p>'}`;
 }
 
 const VIEWS = ['learn', 'ctf', 'day'];
@@ -196,7 +205,7 @@ $('scene').onclick = e => {
   else $('advice').scrollIntoView();
 };
 addEventListener('hashchange', route);
-$('grades').onclick = e => { const g = e.target.dataset.grade; if (!g) return; if (levelOf(+g) !== levelOf(S.grade)) D = null; S.grade = +g; save(); T = []; drawGrades(); drawLearn(); drawBoard(); drawDay(); document.querySelector(`[data-grade="${g}"]`).focus(); };
+$('grades').onclick = e => { const b = e.target.closest('[data-grade]'); if (!b) return; const g = b.dataset.grade; if (levelOf(+g) !== levelOf(S.grade)) D = null; S.grade = +g; save(); T = []; drawGrades(); drawLearn(); drawBoard(); drawDay(); document.querySelector(`[data-grade="${g}"]`).focus(); };
 $('outcomes').onchange = e => { const k = e.target.dataset.code; if (e.target.checked) S.done[k] = true; else delete S.done[k]; save(); };
 $('story').onchange = e => { S.story = e.target.value; save(); drawLesson(); };
 for (const id of ['lesson', 'board']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
