@@ -10,7 +10,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const bandOf = g => Math.ceil(g / 3);
 
-let S = { grade: 6, story: 'maybank', done: {}, won: {}, hints: {} };
+let S = { grade: 6, story: 'maybank', done: {}, won: {}, hints: {}, day: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
 if (!GRADES[S.grade]) S.grade = 6;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
@@ -28,7 +28,8 @@ const flag = cat => `<svg viewBox="-1 -1 62 42" aria-hidden="true">${FLAGS[cat]}
 const outcome = code => { const m = /^(\d+)([AKS])(\d)$/.exec(code); return GRADES[m[1]][m[2]][m[3] - 1]; };
 const codeLine = codes => codes.map(c => `<li><b>${c}</b> ${esc(outcome(c))}</li>`).join('');
 const points = c => BANDS[c.band].pts * (S.hints[c.id] ? 0.75 : 1);
-const practised = code => CHALLENGES.find(c => S.won[c.id] && c.codes.includes(code));
+const practised = code => CHALLENGES.find(c => S.won[c.id] && c.codes.includes(code)) ||
+  (DAY.some(d => Object.keys(d.levels).some(l => S.day[d.id + l] && d.levels[l].codes.includes(code))) ? { cat: 'judgement' } : null);
 
 function drawGrades() {
   $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}" aria-pressed="${+g === +S.grade}">${g}</button>`).join('');
@@ -73,6 +74,8 @@ const fnv = s => { let h = 2166136261; for (const ch of norm(s)) { h ^= ch.charC
 const shift = (t, k) => t.replace(/[A-Z]/g, ch => String.fromCharCode((ch.charCodeAt(0) - 65 - k + 26) % 26 + 65));
 const btn = (n, label, on, name) => `<button type="button" class="${on ? 'on' : ''}" data-set="${n}" aria-pressed="${on}" ${name ? `aria-label="${esc(name)}"` : ''}>${esc(label)}</button>`;
 
+const evidence = c => (c.log ? `<pre tabindex="0">${esc(c.log.join('\n'))}</pre>` : '') +
+  (c.table ? `<div class="scroll" tabindex="0"><table><thead><tr>${c.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.table.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
 function bodyOf(c) {
   if (c.kind === 'sort') return c.items.map(([t], i) => `<div class="item"><span>${esc(t)}</span><div class="opts" role="group" aria-label="${esc(t)}">${c.groups.map((g, j) => btn(`${i}:${j}`, g, A[i] === j)).join('')}</div></div>`).join('');
   if (c.kind === 'pick') return c.items.map(([t], i) => `<button type="button" class="pick ${A[i] ? 'on' : ''}" data-set="${i}" aria-pressed="${!!A[i]}">${esc(t)}</button>`).join('');
@@ -81,9 +84,7 @@ function bodyOf(c) {
     const cost = c.items.reduce((n, x, i) => n + (A[i] ? x[1] : 0), 0), cut = c.items.reduce((n, x, i) => n + (A[i] ? x[2] : 0), 0);
     return c.items.map(([t, k, v], i) => `<button type="button" class="pick ${A[i] ? 'on' : ''}" data-set="${i}" aria-pressed="${!!A[i]}">${esc(t)}: costs ${k}, removes ${v} risk</button>`).join('') + `<p><b>Spent ${cost} of ${c.budget}. Risk removed: ${cut}.</b></p>`;
   }
-  let h = '';
-  if (c.log) h += `<pre tabindex="0">${esc(c.log.join('\n'))}</pre>`;
-  if (c.table) h += `<div class="scroll"><table><thead><tr>${c.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.table.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  let h = evidence(c);
   if (c.tool === 'cipher') h += `<p class="plain" id="plain">${esc(shift(c.cipher, 0))}</p><label for="shift">Shift back by <b id="by">0</b></label><input id="shift" type="range" min="0" max="25" value="0">`;
   if (c.tool === 'hash') h += `<p>Published hash: <code>${c.published}</code></p>` + c.notices.map((n, i) => `<div class="item"><span><b>Notice ${'ABC'[i]}.</b> ${esc(n)}<br><code id="h${i}"></code></span><button type="button" class="quiet" data-hash="${i}">Compute hash</button></div>`).join('');
   return h;
@@ -130,26 +131,80 @@ function check() {
   judge(cost <= c.budget && cut === c.target, cost > c.budget ? 'That is over budget.' : 'A better set of controls fits this budget.');
 }
 
-function show(view) {
-  const ctf = view === 'ctf';
-  $('learn').hidden = ctf; $('ctf').hidden = !ctf;
-  $('to-learn').setAttribute('aria-pressed', !ctf); $('to-ctf').setAttribute('aria-pressed', ctf);
+// Nadia's day: one open scene at a time. T holds the options tried in this visit.
+let D = null, T = [];
+const levelOf = g => Math.min(bandOf(g), 3);
+const scenes = () => DAY.filter(d => d.levels[levelOf(S.grade)]);
+const seen = d => S.day[d.id + levelOf(S.grade)];
+const hour = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
+const at = t => ((hour(t) - 2) / 21 * 100).toFixed(2) + '%';
+const para = list => list.map(t => `<p>${esc(t)}</p>`).join('');
+
+function drawDay() {
+  const list = scenes(), n = k => list.filter(d => d.kind === k).length;
+  if (!list.includes(D)) { D = list.find(d => !seen(d)) || list[0]; T = []; }
+  $('hello').innerHTML = para(NADIA[levelOf(S.grade)]);
+  $('clock').innerHTML = `<p class="rest" style="left:${at(REST.from)};width:${(hour(REST.to) - hour(REST.from)) / 21 * 100}%">${esc(REST.text)}</p>` + list.map(d =>
+    `<button type="button" class="${d.kind} ${seen(d) ? 'seen' : ''}" style="left:${at(d.time)}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''} aria-label="${d.time}, ${esc(d.title)}${seen(d) ? ', done' : ''}">${d.time}<span>${esc(d.title)}</span></button>`).join('');
+  $('share').textContent = `${list.filter(seen).length} of ${list.length} moments done. ${n('build') + n('watch')} happen before an incident or while I’m watching for one, and ${n('respond')} happen during one.`;
+  drawScene(); drawAdvice();
 }
-const route = () => show(location.hash === '#ctf' ? 'ctf' : 'learn');
+function drawScene() {
+  const L = levelOf(S.grade), v = D.levels[L], done = seen(D), list = scenes(), next = list[list.indexOf(D) + 1];
+  $('scene').innerHTML = `<p class="when"><b>${D.time}</b> ${KINDS[D.kind]}</p><h2 id="scene-title">${esc(D.title)}</h2>
+    <div class="mind"><div class="think"><h3>Thinking aloud</h3>${para(v.think)}</div>
+    ${L > 1 && (D.log || D.table) ? `<div class="desk"><h3>On my screen</h3>${evidence(D)}</div>` : ''}</div>
+    <h3>${esc(v.ask)}</h3>
+    <div class="tries">${v.options.map(([t, ok, why], i) => { const tried = T.includes(i) || (done && ok); return `<button type="button" class="pick ${tried ? (ok ? 'on' : 'off') : ''}" data-try="${i}" aria-pressed="${tried}">${esc(t)}</button>${tried ? `<p class="reply">${ok ? '<b>That’s what I do.</b> ' : '<b>I think it through.</b> '}${esc(why)}</p>` : ''}`; }).join('')}</div>
+    <div id="told" role="status">${done ? `<div class="after"><p class="lead">${esc(v.after)}</p>
+      <p class="tip"><b>You can do this too.</b> ${esc(v.tip)}</p>
+      ${bandOf(S.grade) === 4 && v.pro ? `<p><b>Try the professional’s version.</b> ${esc(v.pro)}</p>` : ''}
+      <h3>You practised</h3><ul>${codeLine(v.codes)}</ul>
+      <p class="note"><b>Real life behind this scene.</b> ${esc(D.real[0])} <a href="${esc(D.real[2])}" rel="noopener">${esc(D.real[1])}</a></p></div>` : ''}</div>
+    ${done ? `<div class="acts"><button type="button" class="go" data-next="${next ? next.id : ''}">${next ? `Next: ${next.time}, ${esc(next.title)}` : 'Hear my advice on getting started'}</button></div>` : ''}`;
+}
+function drawAdvice() {
+  const b = bandOf(S.grade), a = ADVICE.start[b];
+  // Steps hold links written in day.js, so they are not escaped.
+  $('advice').innerHTML = `<h2>How you can get started</h2><p class="lead">${esc(a.say)}</p>
+    <div class="two"><div><h3>First steps for ${BANDS[b].grades.toLowerCase()}</h3><ol>${a.steps.map(t => `<li>${t}</li>`).join('')}</ol>${b > 1 ? `<p class="note">${esc(ADVICE.care)}</p>` : ''}</div>
+    ${b > 1 ? `<div><h3>There are many ways in</h3><ul class="doors">${ADVICE.doors.map(([n, w]) => `<li><b>${esc(n)}</b> ${esc(w)}</li>`).join('')}</ul></div>` : `<div><h3>Things I tell myself</h3><ul><li>I can ask for help.</li><li>I can be wrong and try again.</li><li>I can be kind when someone makes a mistake.</li></ul></div>`}</div>
+    ${b > 1 ? `<h3>How I keep learning</h3><ul class="habits">${ADVICE.habits.map(([n, w]) => `<li><b>${esc(n)}</b> ${esc(w)}</li>`).join('')}</ul>` : ''}
+    ${b > 2 ? `<h3>The honest part</h3><p>Some nights are short and some weeks are heavy. In a <a href="https://www.isc2.org/insights/2026/12/2026-isc2-cybersecurity-workforce-study">2026 survey</a> by the professional body ISC2, 77% of respondents reported moderate to high stress at work. So ask any employer how they share on-call duty and protect rest.</p>
+    <p>I’m also still often one of few women in the room. ISC2 put women at <a href="https://www.isc2.org/insights/2025/03/women-comprise-22-percent-of-the-cybersecurity-workforce">22% of the workforce</a> in 2025. If you have ever wondered whether you belong here, you do. We miss things when we all think alike.</p>
+    <h3>Meet some real professionals</h3><p>I’m a made-up character, but these women are real: <a href="https://www.deloitte.com/cy/en/about/people/blogs/women-in-cyber-sasha-cheah.html">Sasha Cheah</a>, an ethical hacker, <a href="https://www.deloitte.com/in/en/about/people/blogs/women-in-cyber-edna-yap.html">Edna Yap</a>, who leads cyber strategy work, and <a href="https://www.schoolbag.edu.sg/story/securing-more-women-for-the-cyber-force">Mapel Yap</a>, who worked in network and systems administration before she became a lecturer.</p>` : '<p class="note">Nadia is a made-up character. Her day is based on what real cyber defenders do.</p>'}`;
+}
+
+const VIEWS = ['learn', 'ctf', 'day'];
+function show(view) {
+  for (const v of VIEWS) { $(v).hidden = v !== view; $('to-' + v).setAttribute('aria-pressed', v === view); }
+}
+const route = () => { const v = location.hash.slice(1); show(VIEWS.includes(v) ? v : 'learn'); };
 const go = view => { if (location.hash !== '#' + view) location.hash = view; show(view); };
 
-$('to-learn').onclick = () => go('learn');
-$('to-ctf').onclick = () => go('ctf');
+for (const v of VIEWS) $('to-' + v).onclick = () => go(v);
+const openScene = id => { D = DAY.find(d => d.id === id); T = []; drawDay(); $('scene').scrollIntoView(); $('scene').focus({ preventScroll: true }); };
+$('clock').onclick = e => { const b = e.target.closest('[data-scene]'); if (b) openScene(b.dataset.scene); };
+$('scene').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.try) {
+    const i = +b.dataset.try;
+    if (!T.includes(i)) T.push(i);
+    if (D.levels[levelOf(S.grade)].options[i][1]) { S.day[D.id + levelOf(S.grade)] = true; save(); drawLearn(); }
+    drawDay(); document.querySelector(`[data-try="${i}"]`).focus({ preventScroll: true });
+  } else if (b.dataset.next) openScene(b.dataset.next);
+  else $('advice').scrollIntoView();
+};
 addEventListener('hashchange', route);
-$('grades').onclick = e => { const g = e.target.dataset.grade; if (!g) return; S.grade = +g; save(); drawGrades(); drawLearn(); drawBoard(); document.querySelector(`[data-grade="${g}"]`).focus(); };
+$('grades').onclick = e => { const g = e.target.dataset.grade; if (!g) return; if (levelOf(+g) !== levelOf(S.grade)) D = null; S.grade = +g; save(); T = []; drawGrades(); drawLearn(); drawBoard(); drawDay(); document.querySelector(`[data-grade="${g}"]`).focus(); };
 $('outcomes').onchange = e => { const k = e.target.dataset.code; if (e.target.checked) S.done[k] = true; else delete S.done[k]; save(); };
 $('story').onchange = e => { S.story = e.target.value; save(); drawLesson(); };
 for (const id of ['lesson', 'board']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
 let sure = false;
 $('reset').onclick = e => {
-  if (!sure) { sure = true; e.target.textContent = 'Tap again to clear ticks and flags'; return; }
+  if (!sure) { sure = true; e.target.textContent = 'Tap again to clear all progress'; return; }
   sure = false; e.target.textContent = 'Clear my progress';
-  S.done = {}; S.won = {}; S.hints = {}; save(); drawLearn(); drawBoard();
+  S.done = {}; S.won = {}; S.hints = {}; S.day = {}; T = []; save(); drawLearn(); drawBoard(); drawDay();
 };
 $('play').onclick = async e => {
   if (e.target === $('play')) return $('play').close();
@@ -176,7 +231,7 @@ $('play').onclick = async e => {
     const story = C.story, band = C.band;
     if (bandOf(S.grade) !== band) S.grade = band * 3;
     if (STORIES.find(s => s.id === story).bands[band]) S.story = story;
-    save(); $('play').close(); drawGrades(); drawLearn(); drawBoard(); go('learn');
+    save(); $('play').close(); drawGrades(); drawLearn(); drawBoard(); drawDay(); go('learn');
     document.querySelector('.lesson').scrollIntoView();
   } else if (d.act === 'next') {
     const at = CHALLENGES.indexOf(C), rest = [...CHALLENGES.slice(at + 1), ...CHALLENGES.slice(0, at)].find(c => !S.won[c.id]);
@@ -190,5 +245,5 @@ $('play').onsubmit = e => {
   if (!norm(v)) return judge(false, 'Type an answer first.');
   judge(fnv(v) === C.hash, 'That is not the flag. Check the evidence again.');
 };
-drawGrades(); drawLearn(); drawBoard(); route();
+drawGrades(); drawLearn(); drawBoard(); drawDay(); route();
 }
