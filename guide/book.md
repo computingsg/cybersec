@@ -2,7 +2,7 @@
 @id start
 @lead You do not need to be a cybersecurity expert to teach with this site. You need a browser, one lesson, and a willingness to say, “I’m not sure. How could we check?”
 
-This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12. It explains what each activity is for, how to think it through, what the answer is and why, other ways to teach it, and what tends to go wrong.
+This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12. It explains what each activity is for, how to think it through, what the answer is and why, other ways to teach it, and what may go wrong.
 
 ## Find what you need
 
@@ -22,8 +22,6 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 - **I will try the activity before my class does.** Ten minutes is enough for most of them.
 - **I will not pretend to know.** Checking a claim in front of students is the lesson, not a failure of it.
 - **I will end calmly.** Every lesson finishes with who helps, and one thing students can do.
-
-> **This is a draft.** The site and this guide have not yet been tried in classrooms. Timings and sequences are suggestions to test. Your notes on what worked will make the next edition better.
 
 > **A note about answers.** This guide prints the answers, and anyone can open it. Use the site for practice and discussion, not for graded tests.
 
@@ -140,7 +138,7 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 | **C**heck | Does it fit all the evidence? What would prove me wrong? | Test the odd one out. Read the question again. |
 | **H**and it on | Can I explain it to someone, and use it somewhere else? | Say it in one sentence, without technical words. |
 
-LATCH was written for this guide. It draws on well-known problem-solving routines and has not been tested by itself.
+LATCH was written for this guide. It draws on well-known problem-solving routines.
 
 ## Think aloud: three examples
 
@@ -640,7 +638,7 @@ Change the words to suit your school.
 
 # Where this comes from
 @id sources
-@lead The pathway draws on published curricula and research. The combination is new, and it has not yet been tested.
+@lead The pathway draws on published curricula and research.
 
 ## What other systems teach
 
@@ -664,5 +662,4 @@ The method is adapted from [socratic-tutor](https://github.com/janestreet/agent_
 
 - Nadia, her team and every message, log and account in the activities are invented.
 - Most outside pages were read through a summary tool in December 2026. Prices, dates and rules can change, so check before you plan around them.
-- The common errors in this guide are informed expectations, not findings from classrooms.
 - The three grades in a band share the same five simulations.

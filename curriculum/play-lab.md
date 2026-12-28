@@ -47,5 +47,3 @@ The rhythm at each stop is: play the simulation, meet the word, then raise the m
 - **Seeing how tricks work.** In a [Cambridge study of 15,000 players](https://www.cam.ac.uk/research/news/fake-news-vaccine-works-pre-bunk-game-reduces-susceptibility-to-disinformation), playing the trickster in a game made false news seem about 21% less reliable. Players chose to take part, and the study was about false news, not phishing. There is a version for ages 8 to 10.
 - **Worked examples.** A [summary of studies with beginner programmers](https://www.raspberrypi.org/app/uploads/2020/07/Using-subgoal-labels-to-reduce-cognitive-load-in-introductory-programming.pdf) found that examples with labelled steps helped, especially those at risk of dropping out. Much of the evidence comes from one university.
 - **Free hints and low pressure.** A [2026 review of 25 papers on school CTFs](https://arxiv.org/html/2602.16921v1) lists hint penalties, time pressure, uneven starting skills and the cost of equipment among the barriers. This is why hints no longer cost points.
-
-None of these studies tested this site.
