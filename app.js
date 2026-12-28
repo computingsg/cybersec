@@ -9,10 +9,14 @@ const KEY = 'cyber-news-pathway-v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const bandOf = g => Math.ceil(g / 3);
+const returning = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
 
-let S = { grade: 6, story: 'maybank', won: {}, hints: {}, day: {}, log: {} };
+// S.home is the learner's own grade. S.grade is the grade on screen, which differs while they explore.
+let S = { home: 0, grade: 6, story: 'maybank', won: {}, hints: {}, day: {}, log: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
 if (!GRADES[S.grade]) S.grade = 6;
+if (!GRADES[S.home]) S.home = returning() ? +S.grade : 0; // Learners from before S.home existed keep their grade.
+S.grade = S.home || 6;
 delete S.done; // Ticks made by hand in an earlier version. Outcomes are now ticked by activities alone.
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
 
@@ -66,8 +70,14 @@ const effect = (s, key) => {
   if (!s.all) return s.a.find(x => x.key === key).done ? `${stateOf(s)}. Finish the others to achieve it.` : s.n === s.a.length - 1 ? 'Finish this to achieve it.' : `This takes you from ${s.n} to ${s.n + 1} of ${s.a.length} activities.`;
   return s.ready ? `${LEVELS[s.level]}. Finish this again to make it ${LEVELS[s.level + 1].toLowerCase()}.` : stateOf(s);
 };
-const mineFirst = codes => [...codes].sort((a, b) => (parseInt(b) === +S.grade) - (parseInt(a) === +S.grade));
-const goals = (codes, key, finished) => `<ul class="goals">${mineFirst(codes).map(c => { const s = status(c); return `<li>${mark(s.all)}<div><button type="button" data-goal="${c}" aria-label="Show outcome ${c} in the learning pathway">${c}</button> ${esc(outcome(c))}<small>${meter(s)}${finished ? stateOf(s) : effect(s, key)}</small></div></li>`; }).join('')}</ul>`;
+const isMine = code => parseInt(code) === +S.grade;
+// Show outcomes of the grade on screen, and fold away those of other grades. If there are none to show, show them all.
+const split = (codes, list) => {
+  const mine = codes.filter(isMine), rest = codes.filter(c => !isMine(c));
+  if (!mine.length || !rest.length) return list(codes);
+  return `${list(mine)}<details class="more"><summary>Also builds ${rest.length} ${rest.length === 1 ? 'outcome' : 'outcomes'} from other grades</summary>${list(rest)}</details>`;
+};
+const goals = (codes, key, finished) => split(codes, some => `<ul class="goals">${some.map(c => { const s = status(c); return `<li>${mark(s.all)}<div><button type="button" data-goal="${c}" aria-label="Show outcome ${c} in the learning pathway">${c}</button> ${esc(outcome(c))}<small>${meter(s)}${finished ? stateOf(s) : effect(s, key)}</small></div></li>`; }).join('')}</ul>`);
 
 const LOOKS = {
   1: 'Nadia in Grade 1, with pigtails and yellow ribbons, waving hello', 2: 'Nadia in Grade 2, with pigtails, hugging a book', 3: 'Nadia in Grade 3, holding up a toy robot',
@@ -75,8 +85,41 @@ const LOOKS = {
   7: 'Nadia in Grade 7, holding a notebook', 8: 'Nadia in Grade 8, holding a small circuit board', 9: 'Nadia in Grade 9, holding a laptop',
   10: 'Nadia in Grade 10, holding a laptop covered in stickers', 11: 'Nadia in Grade 11, in a navy blazer, holding a folder', 12: 'Nadia in Grade 12, in a navy blazer, smiling and holding a laptop'
 };
+const statuses = g => ['A', 'K', 'S'].flatMap(k => GRADES[g][k].map((_, i) => status(g + k + (i + 1))));
+// The one step to suggest for the grade on screen. An activity of the preferred kind comes first,
+// then the one that builds the most unfinished outcomes, then one that is ready to strengthen.
+function nextUp(prefer) {
+  const all = statuses(S.grade), found = new Map();
+  for (const s of all) if (!s.all) for (const x of s.a) if (!x.done) found.set(x.key, { ...x, score: (found.get(x.key)?.score || (x.kind === prefer ? 100 : 0)) + 1 });
+  if (found.size) return [...found.values()].sort((a, b) => b.score - a.score)[0];
+  const again = all.filter(s => s.ready).map(s => s.a.find(x => x.key === s.next));
+  return again.find(x => x.kind === prefer) || again[0] || null;
+}
+const finished = () => statuses(S.grade).every(s => s.all);
+const canMoveUp = () => +S.grade === +S.home && S.home < 12 && finished();
+const nextLabel = x => `${x.done ? 'Strengthen' : 'Next'} for Grade ${S.grade}: ${esc(x.title)}`;
+
+let shown = ''; // the view on screen
+const VIEW_KIND = { ctf: 'CTF', day: 'Nadia’s day' }; // the suggested step stays in this view when it can
+let picking = false; // the grade picker is open
+function drawTrail() {
+  $('views').hidden = $('trail').hidden = !S.home;
+  $('picker').hidden = !!S.home && !picking;
+  $('picker-title').textContent = S.home ? 'Explore another grade' : 'Which grade are you in?';
+  $('picker-note').textContent = S.home ? `Have a look around. Grade ${S.home} stays your grade, and your progress is kept.` : 'You will see one grade at a time. You can explore the others whenever you like.';
+  if (!S.home) return;
+  const all = statuses(S.grade), n = all.filter(s => s.all).length, ready = all.filter(s => s.ready).length, most = all.filter(s => s.level === 3).length, x = nextUp(VIEW_KIND[shown]);
+  const away = +S.grade !== +S.home;
+  const say = `${n === all.length ? `All ${n}` : `${n} of ${all.length}`} outcomes achieved${most ? `, ${most} at strongest` : ''}.${ready ? ` ${ready} ready to strengthen today.` : ''}`;
+  $('trail').className = away ? 'away' : '';
+  $('trail').innerHTML = `<img src="images/nadia-${S.grade}-face.webp?v=2" alt="" width="192" height="192">
+    <div class="where"><b id="trail-title" tabindex="-1">${away ? `You are exploring Grade ${S.grade}` : `Your grade: Grade ${S.grade}`}</b><span id="tally" role="status">${say}</span></div>
+    <div class="ways">${away ? `<button type="button" class="go" data-to="back">Back to Grade ${S.home}</button><button type="button" class="quiet" data-to="settle">Make Grade ${S.grade} my grade</button>` :
+    `${x ? `<button type="button" class="go" data-to="next"><small>${x.done ? 'Practise again to strengthen' : 'Your next step'}</small>${esc(x.title)}</button>` : ''}${canMoveUp() ? `<button type="button" class="${x ? 'quiet' : 'go'}" data-to="up">Move up to Grade ${+S.home + 1}</button>` : ''}`}
+    <button type="button" class="quiet" data-to="pick" aria-expanded="${picking}" aria-controls="picker">Other grades</button></div>`;
+}
 function drawGrades() {
-  $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}" aria-pressed="${+g === +S.grade}"><img src="images/nadia-${g}-face.webp?v=2" alt="" width="192" height="192"><span>${g}</span></button>`).join('');
+  $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}${+g === +S.home ? ', your grade' : ''}" aria-pressed="${!!S.home && +g === +S.grade}"><img src="images/nadia-${g}-face.webp?v=2" alt="" width="192" height="192"><span>${g}${+g === +S.home ? ' <em>You</em>' : ''}</span></button>`).join('');
 }
 function drawLearn() {
   const b = BANDS[bandOf(S.grade)], g = GRADES[S.grade];
@@ -89,8 +132,7 @@ function drawLearn() {
     return `<div class="out" data-code="${code}" tabindex="-1">${mark(s.all)}<div>${esc(t)}<small>${meter(s)}${code}. ${stateOf(s)}</small>
       <div class="todo">${s.a.map(x => `<button type="button" class="${x.key === s.next ? 'again' : x.done ? 'did' : ''}" ${x.play ? `data-play="${x.play}"` : `data-open="${x.scene}"`}><span>${x.key === s.next ? 'Practise again' : x.done ? 'Done' : x.kind}</span>${esc(x.title)}</button>`).join('')}</div></div></div>`;
   }).join('')}</div>`).join('');
-  const all = ['A', 'K', 'S'].flatMap(k => g[k].map((_, i) => status(S.grade + k + (i + 1)))), most = all.filter(s => s.level === 3).length, ready = all.filter(s => s.ready).length;
-  $('tally').textContent = `${all.filter(s => s.all).length} of ${all.length} outcomes achieved${most ? `, ${most} at strongest` : ''}.${ready ? ` ${ready} ready to strengthen today.` : ''}`;
+  drawTrail();
   drawLesson();
 }
 function drawLesson() {
@@ -102,19 +144,25 @@ function drawLesson() {
   $('lesson').innerHTML = `<ol class="steps">
     <li><h3>Name the facts</h3>${facts}<p class="note"><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a>, read ${esc(s.read)}. Check for updates before class.</p></li>
     <li><h3>Examine it</h3><p class="ask">${esc(t.ask)}</p></li>
-    <li><h3>Work out what we can do</h3><ul>${codeLine(t.codes)}</ul></li>
+    <li><h3>Work out what we can do</h3>${split(t.codes, some => `<ul>${codeLine(some)}</ul>`)}</li>
     <li><h3>Show it</h3><p>${esc(t.make)}</p><p><b>Grade ${S.grade} news task:</b> ${esc(GRADES[S.grade].apply)}</p>
     ${linked.length ? `<div class="acts">${linked.map(c => `<button type="button" class="go" data-play="${c.id}">${S.won[c.id] ? 'Replay' : 'Play'}: ${esc(c.title)}</button>`).join('')}</div>` : ''}</li></ol>`;
 }
 function drawBoard() {
-  const won = CHALLENGES.filter(c => S.won[c.id]);
-  $('score').textContent = `${won.reduce((n, c) => n + points(c), 0)} points, ${won.length} of ${CHALLENGES.length} flags`;
-  $('meter').value = won.length; $('meter').max = CHALLENGES.length;
-  $('board').innerHTML = `<div class="row heads"><div></div>${CATEGORIES.map(c => `<div class="cat">${flag(c.id)}${c.name}</div>`).join('')}</div>` +
-    [1, 2, 3, 4].map(b => `<div class="row ${b === bandOf(S.grade) ? 'now' : ''}"><div><b>${BANDS[b].name}</b><span>${BANDS[b].grades}</span></div>${CATEGORIES.map(cat => {
-      const c = CHALLENGES.find(x => x.band === b && x.cat === cat.id), w = S.won[c.id];
-      return `<button type="button" class="tile ${w ? 'won' : ''}" data-play="${c.id}" aria-label="${cat.name}, ${BANDS[b].grades}: ${esc(c.title)}, ${points(c)} points, builds ${c.codes.join(', ')}${w ? ', captured' : ''}">${w ? flag(cat.id) : ''}<i>${points(c)}</i>${esc(c.title)}<small>Builds ${c.codes.join(', ')}</small></button>`;
-    }).join('')}</div>`).join('');
+  const band = bandOf(S.grade), own = CHALLENGES.filter(c => c.band === band), won = own.filter(c => S.won[c.id]);
+  const total = CHALLENGES.filter(c => S.won[c.id]).reduce((n, c) => n + points(c), 0), fit = own.filter(c => c.codes.some(isMine)).length;
+  $('score').textContent = `${won.length} of ${own.length} flags for ${BANDS[band].grades.toLowerCase()}, ${total} points in all`;
+  $('meter').value = won.length; $('meter').max = own.length;
+  $('board-note').textContent = fit ? `${fit === 1 ? 'The flag' : `The ${fit} flags`} marked “For Grade ${S.grade}” ${fit === 1 ? 'builds' : 'build'} your outcomes. The others are good extra practice at your level.` :
+    `These flags are good extra practice at your level. Your Grade ${S.grade} outcomes are built in practice activities and Nadia’s day.`;
+  const heads = `<div class="row heads"><div></div>${CATEGORIES.map(c => `<div class="cat">${flag(c.id)}${c.name}</div>`).join('')}</div>`;
+  const row = b => `<div class="row ${b === band ? 'now' : ''}"><div><b>${BANDS[b].name}</b><span>${BANDS[b].grades}</span></div>${CATEGORIES.map(cat => {
+    const c = CHALLENGES.find(x => x.band === b && x.cat === cat.id), w = S.won[c.id], mine = c.codes.some(isMine);
+    const tag = mine ? `For Grade ${S.grade}` : b === band ? 'Extra practice' : '';
+    return `<button type="button" class="tile ${w ? 'won' : ''} ${mine ? 'mine' : ''}" data-play="${c.id}" aria-label="${cat.name}, ${BANDS[b].grades}: ${esc(c.title)}, ${points(c)} points${tag ? `, ${tag}` : ''}${w ? ', captured' : ''}">${w ? flag(cat.id) : ''}<i>${points(c)}</i>${esc(c.title)}${tag ? `<small>${tag}</small>` : ''}</button>`;
+  }).join('')}</div>`;
+  $('board').innerHTML = heads + row(band);
+  $('board-more').innerHTML = heads + [1, 2, 3, 4].filter(b => b !== band).map(row).join('');
 }
 
 // One open challenge at a time.
@@ -148,8 +196,13 @@ function draw() {
     <div id="hint">${S.hints[c.id] && !won ? `<p><b>Hint:</b> ${esc(c.hint)}</p>` : solved ? '' : `<button type="button" class="quiet" data-act="hint" style="margin:0">Show a hint${s && !won ? ` (costs ${BANDS[c.band].pts / 4} points)` : ''}</button>`}</div>
     <div id="after">${solved ? debrief(c) : ''}</div>`;
 }
+// The way on after an activity. It stays in the grade on screen, and prefers the same kind of activity.
+const onward = kind => {
+  const x = nextUp(kind);
+  return x && !x.done ? `<button type="button" class="go" data-act="next">${nextLabel(x)}</button>` : canMoveUp() ? `<button type="button" class="go" data-act="up">Move up to Grade ${+S.home + 1}</button>` : x ? `<button type="button" class="go" data-act="next">${nextLabel(x)}</button>` : '';
+};
 const debrief = c => `<div class="won-box">${c.story ? flag(c.cat) : ''}<h3>${c.story ? 'Flag captured' : 'Practice complete'}</h3><p>${esc(c.learn)}</p><p><b>Talk about it:</b> ${esc(c.talk)}</p><p><b>Your outcomes now</b></p>${goals(c.codes, c.id, true)}
-  <div class="acts">${c.story ? '<button type="button" class="go" data-act="lesson">See the news lesson</button><button type="button" class="quiet" data-act="next">Next challenge</button>' : '<button type="button" class="go" data-act="close">Back to my outcomes</button>'}</div></div>`;
+  <div class="acts">${c.story ? '<button type="button" class="quiet" data-act="lesson">See the news lesson</button>' : '<button type="button" class="quiet" data-act="close">Back to my outcomes</button>'}${onward(c.story ? 'CTF' : 'Practice')}</div></div>`;
 function open(id) {
   C = PLAY.find(c => c.id === id);
   A = C.kind === 'order' ? C.items.map((_, i) => i) : C.items ? C.items.map(() => C.kind === 'sort' ? null : false) : null;
@@ -185,14 +238,17 @@ function check() {
 let D = null, T = [], redo = false; // redo: practising a finished scene again
 const scenes = () => DAY.filter(d => d.levels[levelOf(S.grade)]);
 const seen = d => S.day[d.id + levelOf(S.grade)];
+const forMe = d => d.levels[levelOf(S.grade)].codes.some(isMine);
 const hour = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
 const at = t => ((hour(t) - 2) / 21 * 100).toFixed(2) + '%';
 const para = list => list.map(t => `<p>${esc(t)}</p>`).join('');
 
 function drawDay() {
   const list = scenes(), n = k => list.filter(d => d.kind === k).length;
-  if (!list.includes(D)) { D = list.find(d => !seen(d)) || list[0]; T = []; redo = false; }
+  if (!list.includes(D)) { D = list.find(d => forMe(d) && !seen(d)) || list.find(d => !seen(d)) || list[0]; T = []; redo = false; }
   $('hello').innerHTML = para(NADIA[levelOf(S.grade)].map(t => t.replace('{g}', S.grade)));
+  const mine = list.filter(forMe);
+  $('mine').innerHTML = mine.length ? `<h3>Start with these for Grade ${S.grade}</h3><div class="todo">${mine.map(d => `<button type="button" class="${seen(d) ? 'did' : ''}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''}><span>${seen(d) ? 'Done' : d.time}</span>${esc(d.title)}</button>`).join('')}</div><h3>The whole day, if you want more</h3>` : '';
   $('clock').innerHTML = `<p class="rest" style="left:${at(REST.from)};width:${(hour(REST.to) - hour(REST.from)) / 21 * 100}%">${esc(REST.text)}</p>` + list.map(d =>
     `<button type="button" class="${d.kind} ${seen(d) ? 'seen' : ''}" style="left:${at(d.time)}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''} aria-label="${d.time}, ${esc(d.title)}${seen(d) ? ', done' : ''}">${d.time}<span>${esc(d.title)}</span></button>`).join('');
   $('share').textContent = `${list.filter(seen).length} of ${list.length} moments done. ${n('build') + n('watch')} happen before an incident or while I’m watching for one, and ${n('respond')} happen during one.`;
@@ -211,7 +267,7 @@ function drawScene() {
       ${bandOf(S.grade) === 4 && v.pro ? `<p><b>Try the professional’s version.</b> ${esc(v.pro)}</p>` : ''}
       <h3>Your outcomes now</h3>${goals(v.codes, key, true)}
       <p class="note"><b>Real life behind this scene.</b> ${esc(D.real[0])} <a href="${esc(D.real[2])}" rel="noopener">${esc(D.real[1])}</a></p></div>` : ''}</div>
-    ${done ? `<div class="acts"><button type="button" class="go" data-next="${next ? next.id : ''}">${next ? `Next: ${next.time}, ${esc(next.title)}` : 'Hear my advice on getting started'}</button><button type="button" class="quiet" data-redo="1">Practise this again</button></div>` : ''}`;
+    ${done ? `<div class="acts">${onward('Nadia’s day')}<button type="button" class="quiet" data-next="${next ? next.id : ''}">${next ? `Later that day: ${next.time}, ${esc(next.title)}` : 'Hear my advice on getting started'}</button><button type="button" class="quiet" data-redo="1">Practise this again</button></div>` : ''}`;
 }
 function drawAdvice() {
   const b = bandOf(S.grade), a = ADVICE.start[b];
@@ -227,17 +283,20 @@ function drawAdvice() {
 
 const VIEWS = ['learn', 'ctf', 'day'];
 function show(view) {
-  for (const v of VIEWS) { $(v).hidden = v !== view; $('to-' + v).setAttribute('aria-pressed', v === view); }
+  if (view !== shown) { shown = view; drawTrail(); }
+  for (const v of VIEWS) { $(v).hidden = !S.home || v !== view; $('to-' + v).setAttribute('aria-pressed', v === view); }
 }
 const route = () => { const v = location.hash.slice(1); show(VIEWS.includes(v) ? v : 'learn'); };
 const go = view => { if (location.hash !== '#' + view) location.hash = view; show(view); };
 
 for (const v of VIEWS) $('to-' + v).onclick = () => go(v);
 const openScene = (id, again) => { D = DAY.find(d => d.id === id); T = []; redo = !!again && !!seen(D); drawDay(); $('scene').scrollIntoView(); $('scene').focus({ preventScroll: true }); };
-$('clock').onclick = e => { const b = e.target.closest('[data-scene]'); if (b) openScene(b.dataset.scene); };
+$('clock').onclick = $('mine').onclick = e => { const b = e.target.closest('[data-scene]'); if (b) openScene(b.dataset.scene); };
 $('scene').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.goal) return showGoal(b.dataset.goal);
+  if (b.dataset.act === 'next') return start(nextUp('Nadia’s day'));
+  if (b.dataset.act === 'up') return moveUp();
   if (b.dataset.redo) return openScene(D.id, true);
   if (b.dataset.try) {
     const i = +b.dataset.try;
@@ -248,19 +307,39 @@ $('scene').onclick = e => {
   else $('advice').scrollIntoView();
 };
 addEventListener('hashchange', route);
-$('grades').onclick = e => { const b = e.target.closest('[data-grade]'); if (!b) return; const g = b.dataset.grade; if (levelOf(+g) !== levelOf(S.grade)) D = null; S.grade = +g; save(); T = []; redo = false; drawGrades(); drawLearn(); drawBoard(); drawDay(); document.querySelector(`[data-grade="${g}"]`).focus(); };
+// Show another grade. The learner's own grade changes only when settle is true.
+function setGrade(g, settle) {
+  S.grade = +g; if (settle) S.home = +g;
+  D = null; T = []; redo = false; picking = false; save();
+  drawGrades(); drawLearn(); drawBoard(); drawDay(); route();
+}
+const land = () => $('trail-title').focus({ preventScroll: true });
+function start(x) {
+  if (!x) return;
+  if (x.play) return open(x.play);
+  $('play').close(); go('day'); openScene(x.scene, true);
+}
+function moveUp() { $('play').close(); C = null; setGrade(+S.home + 1, true); go('learn'); scrollTo(0, 0); land(); }
+$('grades').onclick = e => { const b = e.target.closest('[data-grade]'); if (b) { setGrade(b.dataset.grade, !S.home); land(); } };
+$('trail').onclick = e => {
+  const b = e.target.closest('[data-to]'); if (!b) return;
+  const to = b.dataset.to;
+  if (to === 'next') return start(nextUp(VIEW_KIND[shown]));
+  if (to === 'up') return moveUp();
+  if (to === 'pick') { picking = !picking; drawTrail(); return document.querySelector('[data-to="pick"]').focus(); }
+  setGrade(to === 'back' ? S.home : S.grade, to === 'settle'); land();
+};
 $('outcomes').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.play) open(b.dataset.play); else { go('day'); openScene(b.dataset.open, true); } };
 function showGoal(code) {
   $('play').close(); C = null;
-  S.grade = parseInt(code); D = null; T = []; redo = false; save();
-  drawGrades(); drawLearn(); drawBoard(); drawDay(); go('learn');
+  setGrade(parseInt(code)); go('learn');
   const o = document.querySelector(`.out[data-code="${code}"]`);
   o.classList.add('here'); o.scrollIntoView({ block: 'center' }); o.focus({ preventScroll: true });
 }
 // Solving an activity redraws the outcomes, so put the focus back on the button that opened it.
-$('play').addEventListener('close', () => { const b = C && [...document.querySelectorAll(`[data-play="${C.id}"]`)].find(x => x.offsetParent); if (b) b.focus({ preventScroll: true }); });
+$('play').addEventListener('close', () => { const b = C && [...document.querySelectorAll(`[data-play="${C.id}"]`)].find(x => x.offsetParent); (b || document.querySelector('[data-to]')).focus({ preventScroll: true }); });
 $('story').onchange = e => { S.story = e.target.value; save(); drawLesson(); };
-for (const id of ['lesson', 'board']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
+for (const id of ['lesson', 'board', 'board-more']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
 let sure = false;
 $('reset').onclick = e => {
   if (!sure) { sure = true; e.target.textContent = 'Tap again to clear all progress'; return; }
@@ -291,14 +370,12 @@ $('play').onclick = async e => {
   else if (d.act === 'hint') { if (!S.won[C.id]) { S.hints[C.id] = true; save(); drawBoard(); } $('hint').innerHTML = `<p><b>Hint:</b> ${esc(C.hint)}</p>`; }
   else if (d.act === 'lesson') {
     const story = C.story, band = C.band;
-    if (bandOf(S.grade) !== band) S.grade = band * 3;
     if (STORIES.find(s => s.id === story).bands[band]) S.story = story;
-    save(); $('play').close(); drawGrades(); drawLearn(); drawBoard(); drawDay(); go('learn');
+    $('play').close(); setGrade(bandOf(S.grade) === band ? S.grade : band * 3); go('learn');
     document.querySelector('.lesson').scrollIntoView();
   } else if (d.act === 'next') {
-    const at = CHALLENGES.indexOf(C), rest = [...CHALLENGES.slice(at + 1), ...CHALLENGES.slice(0, at)].find(c => !S.won[c.id]);
-    if (rest) open(rest.id); else $('play').close();
-  }
+    start(nextUp(C.story ? 'CTF' : 'Practice'));
+  } else if (d.act === 'up') moveUp();
 };
 $('play').oninput = e => { if (e.target.id === 'shift') { $('by').textContent = e.target.value; $('plain').textContent = shift(C.cipher, +e.target.value); } };
 $('play').onsubmit = e => {

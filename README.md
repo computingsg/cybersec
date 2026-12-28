@@ -6,6 +6,8 @@ A cybersecurity learning pathway for grades 1 to 12, led by recent news. The sit
 - **CTF game:** 20 simulated capture the flag challenges, five for each grade band.
 - **Cyber professional:** Nadia, a student, imagines one day in her future job as an incident responder. Students make up to ten decisions with her, then read her advice on getting started.
 
+Learners pick their own grade once. All three views then stay on that grade and suggest one next step. Other grades are folded away under “Other grades” and “Explore flags for other grades”. Exploring one never changes the learner's own grade, and a button leads back.
+
 Nadia leads the whole site. She grows up with the chosen grade, from grade 1 to grade 12.
 
 Open `index.html` in a browser. There is nothing to install or build.

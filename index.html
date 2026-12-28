@@ -23,19 +23,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="band">
   <div class="top">
     <h1>Cyber news pathway</h1>
-    <div class="toggle" role="group" aria-label="Choose a view">
+    <div class="toggle" id="views" role="group" aria-label="Choose a view">
       <button id="to-learn" type="button">Learning pathway</button>
       <button id="to-ctf" type="button">CTF game</button>
       <button id="to-day" type="button">Cyber professional</button>
     </div>
   </div>
-  <fieldset class="grades"><legend>Choose a grade</legend><div id="grades"></div></fieldset>
+  <div id="trail"></div>
+  <fieldset class="grades" id="picker"><legend id="picker-title"></legend><p id="picker-note"></p><div id="grades"></div></fieldset>
 </header>
 
 <main id="learn">
@@ -44,7 +45,6 @@
       <img id="who" class="portrait" width="523" height="523" alt="">
       <div><h2 id="band-name"></h2><p id="band-line" class="lead"></p><blockquote><p id="says"></p><footer>Nadia</footer></blockquote></div>
     </div>
-    <p id="tally" role="status"></p>
     <div id="outcomes" class="three"></div>
     <p class="note">An outcome ticks itself when you finish every activity listed under it. Finish one of its activities again on a later day to make it stronger. A tick shows practice on this site. Your teacher can check how you use the skill in real life.</p>
   </section>
@@ -60,8 +60,10 @@
   <section class="band">
     <div class="open"><div><h2>Capture the flag</h2>
     <p class="lead">Each challenge comes from a real news story, but every message, log and account is invented. Solve it to raise its flag.</p>
-    <p id="score" role="status"></p><progress id="meter" value="0" max="20" aria-label="Flags captured"></progress></div><img src="images/flags.webp" alt="" width="610" height="441"></div>
+    <p id="score" role="status"></p><progress id="meter" value="0" max="5" aria-label="Flags captured"></progress></div><img src="images/flags.webp" alt="" width="610" height="441"></div>
+    <p id="board-note"></p>
     <div id="board"></div>
+    <details id="beyond" class="more"><summary>Explore flags for other grades</summary><div id="board-more"></div></details>
   </section>
   <section class="band rules">
     <h2>Rules of play</h2>
@@ -81,6 +83,7 @@
       <img id="who-day" class="portrait" width="523" height="523" alt="">
       <div><h2>Life as a cybersecurity professional</h2><div id="hello" class="lead"></div></div>
     </div>
+    <div id="mine"></div>
     <nav id="clock" aria-label="Nadia’s day"></nav>
     <p id="share" class="note"></p>
   </section>
@@ -102,6 +105,6 @@
 <script src="challenges.js?v=4"></script>
 <script src="practice.js?v=4"></script>
 <script src="day.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
