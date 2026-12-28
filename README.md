@@ -48,7 +48,7 @@ If you add an outcome, link at least one activity to it, or it can never be tick
 
 ## Publish a change
 
-Browsers keep old files for up to four hours. When you change a script, the stylesheet or a portrait, raise the `?v=` number on it in `index.html` or `app.js`, so visitors get the new file at once.
+Browsers keep old files for up to four hours. When you change a script, the stylesheet or a portrait, raise the `?v=` number on it in `index.html` or `app.js`, so visitors get the new file at once. Wait until the new `index.html` is live before you open the numbered files, or the site’s cache may keep the old copy under the new number.
 
 ## Limits
 
