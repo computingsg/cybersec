@@ -60,7 +60,7 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 
 # The site in five minutes
 @id site
-@lead There are four views. A student picks a grade once, and all four stay on it.
+@lead There are five views. A student picks a grade once, and all five stay on it.
 
 @@shot map The Play lab for grade 5. The boat shows where the student is.
 
@@ -70,6 +70,7 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 | **Learning pathway** | The outcomes for the grade, the activities that build them, and a news lesson | Planning, and checking progress |
 | **CTF game** | Capture the flag challenges. “CTF” means solving a puzzle to win a flag. | Applying an idea |
 | **Cyber professional** | One imagined day in the future job of Nadia, a student who grows up with the grade | Discussion, careers, values |
+| **My portfolio** | A record of outcomes and the student’s own explanations, saved as a file | Reflection, and keeping work for later |
 
 ## How progress works
 
@@ -79,6 +80,16 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 - Hints are free, and wrong answers cost nothing.
 
 > **What a tick does not tell you.** It shows that a student finished the activities, perhaps with help. It does not prove a real-life skill. [Plan and assess](#plan) shows how to look for that.
+
+## A portfolio students keep
+
+“My portfolio” saves a student’s outcomes, dates and own explanations as a file. It needs no account, opens in any browser and stays theirs after they leave school. The site can also read it back on another device.
+
+- Ask students to save after each visit. Some browsers clear saved work after a week away.
+- Have them keep two copies, such as one at home.
+- In grades 1 to 3, a grown-up can type the child’s words.
+- Remind them to leave out names, their school and passwords.
+- The file can be edited, so treat it as a personal record and not as proof for a grade.
 
 ## What you need
 
@@ -276,8 +287,8 @@ Each activity page lists its own errors. These are the ideas that come back ever
 
 | Problem | Likely cause | What to do |
 | --- | --- | --- |
-| Progress has vanished | A different browser, a private window, or cleared history | Progress cannot be recovered. Keep to one browser, and note finished activities on paper. |
-| Another student’s progress shows | A shared device | Open the CTF game, scroll to “Rules of play” and choose “Clear my progress”. This cannot be undone. |
+| Progress has vanished | A different browser, a private window, or cleared history | Open the student’s portfolio file, if they saved one. Without it, progress cannot be recovered. Save after each visit from now on. |
+| Another student’s progress shows | A shared device | Open “My portfolio”. Let the other student save their file first, then choose “Clear this browser”. This cannot be undone. |
 | The page looks old after an update | The browser kept an earlier copy | Refresh. If that fails, wait a few hours or use another browser. |
 | The site is blocked | The school’s web filter | Ask your IT team to allow computing.sg. The page also loads its lettering from Google Fonts, but works without it. |
 | “Read it to me” is silent or odd | The device has no English voice, or the sound is off | Check the volume and the device’s speech settings. Read aloud yourself. |

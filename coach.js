@@ -350,7 +350,7 @@ const coach = (() => {
       if (!e || before !== warm) return '';
       const q = e.check, reply = tried.length ? q.a[tried.at(-1)][2] : '';
       return `<h3>${before ? 'Before you start, what do you remember?' : 'Same idea, new place'}</h3><p class="ask">${text(q.q)}</p>${options(q, tried, 'check')}
-        <p class="reply" role="status">${text(reply)}</p>${before || !done(q, tried) ? '' : '<p><b>Now teach it, away from the screen.</b> Explain the idea aloud to someone in your own words. There is nothing to type here, and it does not change your outcomes.</p>'}`;
+        <p class="reply" role="status">${text(reply)}</p>${before || !done(q, tried) ? '' : '<p><b>Now teach it, away from the screen.</b> Explain the idea aloud to someone in your own words. Then you can write it in your portfolio. This does not change your outcomes.</p>'}`;
     }
   };
 })();

@@ -1,13 +1,14 @@
 # Cyber news pathway
 
-A cybersecurity learning pathway for grades 1 to 12, led by recent news. The site has one toggle with four views that share the same outcomes:
+A cybersecurity learning pathway for grades 1 to 12, led by recent news. The site has one toggle with five views that share the same outcomes:
 
 - **Play lab:** where every learner starts. Five big questions, each with one small simulation for each grade band, 20 in all.
 - **Learning pathway:** outcomes for each grade, and a four-step news lesson for each story.
 - **CTF game:** 25 simulated capture the flag challenges: five for each grade band, and five more for grade 12.
 - **Cyber professional:** Nadia, a student, imagines one day in her future job as an incident responder. Students make up to ten decisions with her, then read her advice on getting started.
+- **My portfolio:** the outcomes and the student's own explanations, saved as a file that the student keeps.
 
-Learners pick their own grade once. All four views then stay on that grade and suggest one next step. Other grades are folded away under “Other grades” and “Explore flags for other grades”. Exploring one never changes the learner's own grade, and a button leads back.
+Learners pick their own grade once. All five views then stay on that grade and suggest one next step. Other grades are folded away under “Other grades” and “Explore flags for other grades”. Exploring one never changes the learner's own grade, and a button leads back.
 
 Nadia leads the whole site. She grows up with the chosen grade, from grade 1 to grade 12.
 
@@ -31,6 +32,7 @@ This is a design draft that has not yet been tried in classrooms.
 | `curriculum/life-as-a-cybersecurity-professional.md` | Plan and teacher guide for Nadia’s day |
 | `play.js` | The 20 simulations and the plain meanings of technical words |
 | `curriculum/play-lab.md` | Why the Play lab works the way it does, with sources and notes for teachers |
+| `folio.js` | The portfolio file: how it is written, checked, read back and joined with other work |
 | `app.js`, `style.css`, `index.html` | The site |
 | `guide/` | The teachers’ guide: a web book (`index.html`) and a print book (`teachers-guide.pdf`), both made by `build.js` |
 
@@ -71,6 +73,16 @@ Edit `guide/book.md` for the chapters, or `guide/activities.js` for the notes on
 
 To link to one activity, use `https://computing.sg/cybersec/#open-` and its id, such as `#open-b2-scams`.
 
+## The portfolio file
+
+“My portfolio” saves a student's outcomes, dates and own explanations as one web page file. It opens in any browser without this site, and the site can read it back on another device. A student can use the same file from grade 1 until after they leave school.
+
+- **Private:** the site has no server and receives nothing. The file does not ask for a name or school.
+- **Growing:** writing from each day is kept, so earlier explanations stay beside later ones.
+- **Not a certificate:** anyone can edit the file.
+- **Safe to open:** the file runs no scripts, and the site keeps only the parts that it expects from a file.
+- **Built to last:** the site keeps activity ids that it does not know. If you remove or rename an activity `id` or an outcome code, older files lose the link to it, so avoid doing that. If you change what is stored, make sure that `clean()` in `folio.js` still reads version 1.
+
 ## Publish a change
 
 Browsers keep old files for up to four hours. When you change a script, the stylesheet or a portrait, raise the `?v=` number on it in `index.html` or `app.js`, so visitors get the new file at once. Wait until the new `index.html` is live before you open the numbered files, or the site’s cache may keep the old copy under the new number.
@@ -79,7 +91,7 @@ Browsers keep old files for up to four hours. When you change a script, the styl
 
 - A tick shows that the learner finished the simulated activities. It does not prove a real-world skill, such as setting up two-step login on their own account.
 
-- Progress is saved only in each student's browser. There are no accounts and no class scoreboard.
+- Progress is saved only in each student's browser, and in the portfolio file if they save one. There are no accounts and no class scoreboard.
 - Challenge answers can be found in the page's code, so use the game for practice and not for graded tests.
 - All messages, logs and accounts in the challenges and in Nadia’s day are invented. So are Nadia, her team and the organisations they protect.
 - Nadia is not a real child. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana).

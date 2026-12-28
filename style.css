@@ -288,3 +288,13 @@ blockquote p{margin:0;font-size:22px;line-height:1.35;font-weight:500}blockquote
 /* Guiding questions */
 .coach:not(:empty){margin:14px 0}.coach .ask{font-size:20px;font-weight:500;margin:0 0 8px}.coach>.quiet{margin:0}.coach .tries{margin-bottom:4px}
 #hint:has(p),#recall:not(:empty),#transfer:not(:empty){border-left:5px solid var(--sun);background:var(--tint);border-radius:0 8px 8px 0;padding:14px 18px}
+/* Portfolio */
+.entry{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--line);max-width:860px}.entry h4{margin:0;font-size:18px;font-weight:600}.entry small{display:block;font-size:14px;color:var(--soft)}
+.entry label,#portfolio .rules>label,#start-file label{display:block;font-weight:600;margin:12px 0 6px}
+textarea{font:inherit;color:inherit;width:100%;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;resize:vertical}
+#portfolio input[type=file],#start-open{max-width:100%;padding:8px 0}
+.entry blockquote{margin:10px 0;padding:10px 16px;background:var(--tint);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}.entry blockquote footer{font-size:14px;color:var(--soft)}
+#folio-ask:not(:empty){border:3px solid var(--sun);border-radius:var(--round);padding:18px 22px;margin:16px 0}
+#folio-save:disabled{opacity:.5}#portfolio .rules .quiet{margin:0}#folio-words h2{margin-top:32px}#start-file{margin-top:18px}
+[data-write]{margin:0}
+.toggle button:last-child:nth-child(odd){grid-column:1/-1}

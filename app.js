@@ -12,7 +12,7 @@ const bandOf = g => Math.ceil(g / 3);
 const returning = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
 
 // S.home is the learner's own grade. S.grade is the grade on screen, which differs while they explore.
-let S = { home: 0, grade: 6, story: 'maybank', won: {}, hints: {}, day: {}, log: {}, toys: {} };
+let S = { home: 0, grade: 6, story: 'maybank', won: {}, hints: {}, day: {}, log: {}, toys: {}, words: {}, saved: null };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
 if (!GRADES[S.grade]) S.grade = 6;
 if (!GRADES[S.home]) S.home = returning() ? +S.grade : 0; // Learners from before S.home existed keep their grade.
@@ -77,7 +77,7 @@ function status(code) {
   const ready = level < 3 && today() > last;
   // Suggest the activity that was left alone the longest.
   const next = ready ? a[logs.map((l, i) => [l.at(-1), i]).sort()[0][1]].key : null;
-  return { a, n, all, level, ready, next };
+  return { a, n, all, level, ready, next, since: first };
 }
 const mark = on => `<svg class="mark ${on ? 'full' : ''}" viewBox="0 0 24 24" role="img" aria-label="${on ? 'Achieved' : 'Not achieved yet'}"><rect x="1.5" y="1.5" width="21" height="21" rx="4"/>${on ? '<path d="M6 12.5l4 4 8-9"/>' : ''}</svg>`;
 // Square steps are activities. Round steps are later practice.
@@ -126,6 +126,7 @@ let picking = false; // the grade picker is open
 function drawTrail() {
   $('views').hidden = $('trail').hidden = !S.home;
   $('picker').hidden = !!S.home && !picking;
+  $('start-file').hidden = !!S.home;
   $('picker-title').textContent = S.home ? 'Explore another grade' : 'Which grade are you in?';
   $('picker-note').textContent = S.home ? `Have a look around. Grade ${S.home} stays your grade, and your progress is kept.` : 'You will see one grade at a time. You can explore the others whenever you like.';
   if (!S.home) return;
@@ -137,7 +138,7 @@ function drawTrail() {
     <div class="where"><b id="trail-title" tabindex="-1">${away ? `You are exploring Grade ${S.grade}` : `Your grade: Grade ${S.grade}`}</b><span id="tally" role="status">${say}</span></div>
     <div class="ways">${away ? `<button type="button" class="go" data-to="back">Back to Grade ${S.home}</button><button type="button" class="quiet" data-to="settle">Make Grade ${S.grade} my grade</button>` :
     `${x && !(shown === 'play-lab' && (nextToy() || unraised())) ? `<button type="button" class="go" data-to="next"><small>${x.done ? 'Practise again to strengthen' : 'Your next step'}</small>${esc(x.title)}</button>` : ''}${canMoveUp() ? `<button type="button" class="${x ? 'quiet' : 'go'}" data-to="up">Move up to Grade ${+S.home + 1}</button>` : ''}`}
-    <button type="button" class="quiet" data-to="pick" aria-expanded="${picking}" aria-controls="picker">Other grades</button></div>`;
+    <button type="button" class="quiet" data-to="pick" aria-expanded="${picking}" aria-controls="picker">Other grades</button>${shown !== 'portfolio' && saveDue() ? '<button type="button" class="quiet" data-to="folio">Save my portfolio</button>' : ''}</div>`;
 }
 function drawGrades() {
   $('grades').innerHTML = Object.keys(GRADES).map(g => `<button type="button" data-grade="${g}" aria-label="Grade ${g}${+g === +S.home ? ', your grade' : ''}" aria-pressed="${!!S.home && +g === +S.grade}"><img src="images/nadia-${g}-face.webp?v=2" alt="" width="192" height="192"><span>${g}${+g === +S.home ? ' <em>You</em>' : ''}</span></button>`).join('');
@@ -227,7 +228,7 @@ const onward = kind => {
   const x = nextUp(kind);
   return x && !x.done ? `<button type="button" class="go" data-act="next">${nextLabel(x)}</button>` : canMoveUp() ? `<button type="button" class="go" data-act="up">Move up to Grade ${+S.home + 1}</button>` : x ? `<button type="button" class="go" data-act="next">${nextLabel(x)}</button>` : '';
 };
-const debrief = c => `<div class="won-box">${c.story ? flag(c.cat) : ''}<h3>${c.story ? 'Flag captured' : 'Practice complete'}</h3><p>${gloss(c.learn)}</p><div class="coach" id="transfer">${coach.checkHtml(gloss, false)}</div><p><b>Talk about it:</b> ${esc(c.talk)}</p><p><b>Your outcomes now</b></p>${goals(c.codes, c.id, true)}
+const debrief = c => `<div class="won-box">${c.story ? flag(c.cat) : ''}<h3>${c.story ? 'Flag captured' : 'Practice complete'}</h3><p>${gloss(c.learn)}</p><div class="coach" id="transfer">${coach.checkHtml(gloss, false)}</div><p><b>Talk about it:</b> ${esc(c.talk)}</p><p><button type="button" class="quiet" data-write="${c.codes.find(isMine) || c.codes[0]}">Write my explanation in my portfolio</button></p><p><b>Your outcomes now</b></p>${goals(c.codes, c.id, true)}
   <div class="acts">${c.story ? '<button type="button" class="quiet" data-act="lesson">See the news lesson</button>' : '<button type="button" class="quiet" data-act="close">Back to my outcomes</button>'}${onward(c.story ? 'CTF' : 'Practice')}</div></div>`;
 // The simulation that prepares for an activity: the same question at the same level, or else one that shares an outcome.
 const warmUp = c => TOYS.find(t => t.band === c.band && t.cat === c.cat) || TOYS.find(t => t.band === c.band && t.codes.some(x => c.codes.includes(x)));
@@ -300,6 +301,7 @@ function drawScene() {
     <div id="told" role="status">${done ? `<div class="after"><p class="lead">${gloss(v.after)}</p>
       <p class="tip"><b>You can do this too.</b> ${esc(v.tip)}</p>
       ${bandOf(S.grade) === 4 && v.pro ? `<p><b>Try the professional’s version.</b> ${esc(v.pro)}</p>` : ''}
+      <p><button type="button" class="quiet" data-write="${v.codes.find(isMine) || v.codes[0]}">Write what I learned in my portfolio</button></p>
       <h3>Your outcomes now</h3>${goals(v.codes, key, true)}
       <p class="note"><b>Real life behind this scene.</b> ${esc(D.real[0])} <a href="${esc(D.real[2])}" rel="noopener">${esc(D.real[1])}</a></p></div>` : ''}</div>
     ${done ? `<div class="acts">${onward('Nadia’s day')}<button type="button" class="quiet" data-next="${next ? next.id : ''}">${next ? `Later that day: ${next.time}, ${esc(next.title)}` : 'Hear my advice on getting started'}</button><button type="button" class="quiet" data-redo="1">Practise this again</button></div>` : ''}`;
@@ -316,9 +318,9 @@ function drawAdvice() {
     <h3>Meet some real professionals</h3><p>I’m a made-up character, but these women are real: <a href="https://www.deloitte.com/cy/en/about/people/blogs/women-in-cyber-sasha-cheah.html">Sasha Cheah</a>, an ethical hacker, <a href="https://www.deloitte.com/in/en/about/people/blogs/women-in-cyber-edna-yap.html">Edna Yap</a>, who leads cyber strategy work, and <a href="https://www.schoolbag.edu.sg/story/securing-more-women-for-the-cyber-force">Mapel Yap</a>, who worked in network and systems administration before she became a lecturer.</p>` : '<p class="note">Nadia is a made-up character. The day she imagines is based on what real cyber defenders do.</p>'}`;
 }
 
-const VIEWS = ['play-lab', 'learn', 'ctf', 'day'];
+const VIEWS = ['play-lab', 'learn', 'ctf', 'day', 'portfolio'];
 function show(view) {
-  if (view !== shown) { shown = view; drawTrail(); }
+  if (view !== shown) { shown = view; drawTrail(); if (view === 'portfolio') drawFolio(); }
   for (const v of VIEWS) { $(v).hidden = !S.home || v !== view; $('to-' + v).setAttribute('aria-pressed', v === view); }
 }
 const route = () => {
@@ -349,6 +351,7 @@ $('scene').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.dataset.word || b.dataset.read) return;
   if (b.dataset.goal) return showGoal(b.dataset.goal);
   if (b.dataset.left) return startLeft(b.dataset.left);
+  if (b.dataset.write) return openWords(b.dataset.write);
   if (b.dataset.toy) return openToy(b.dataset.toy);
   if (b.dataset.act === 'next') return start(nextUp('Nadia’s day'));
   if (b.dataset.act === 'up') return moveUp();
@@ -366,7 +369,7 @@ addEventListener('hashchange', route);
 function setGrade(g, settle) {
   S.grade = +g; if (settle) S.home = +g;
   D = null; T = []; redo = false; picking = false; save();
-  drawGrades(); drawLearn(); drawBoard(); drawDay(); drawMap(); route();
+  drawGrades(); drawLearn(); drawBoard(); drawDay(); drawMap(); if (shown === 'portfolio') drawFolio(); route();
 }
 const land = () => $('trail-title').focus({ preventScroll: true });
 function start(x) {
@@ -381,6 +384,7 @@ $('trail').onclick = e => {
   const to = b.dataset.to;
   if (to === 'next') return start(nextUp(VIEW_KIND[shown]));
   if (to === 'up') return moveUp();
+  if (to === 'folio') return go('portfolio');
   if (to === 'pick') { picking = !picking; drawTrail(); return document.querySelector('[data-to="pick"]').focus(); }
   setGrade(to === 'back' ? S.home : S.grade, to === 'settle'); land();
 };
@@ -396,14 +400,15 @@ function showGoal(code) {
   o.classList.add('here'); o.scrollIntoView({ block: 'center' }); o.focus({ preventScroll: true });
 }
 // Solving an activity redraws the outcomes, so put the focus back on the button that opened it.
-$('play').addEventListener('close', () => { const b = C && [...document.querySelectorAll(`[data-play="${C.id}"]`)].find(x => x.offsetParent); (b || document.querySelector('[data-to]')).focus({ preventScroll: true }); });
+// C is null when the learner went somewhere else, and that place has the focus.
+$('play').addEventListener('close', () => { if (!C) return; const b = [...document.querySelectorAll(`[data-play="${C.id}"]`)].find(x => x.offsetParent); (b || document.querySelector('[data-to]')).focus({ preventScroll: true }); });
 $('story').onchange = e => { S.story = e.target.value; save(); drawLesson(); };
 for (const id of ['lesson', 'board', 'board-more']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
 let sure = false;
 $('reset').onclick = e => {
-  if (!sure) { sure = true; e.target.textContent = 'Tap again to clear all progress'; return; }
+  if (!sure) { sure = true; e.target.textContent = 'Tap again to clear all progress and writing'; return; }
   sure = false; e.target.textContent = 'Clear my progress';
-  S.won = {}; S.hints = {}; S.day = {}; S.log = {}; S.toys = {}; T = []; redo = false; save(); drawLearn(); drawBoard(); drawDay(); drawMap();
+  S.won = {}; S.hints = {}; S.day = {}; S.log = {}; S.toys = {}; S.words = {}; S.saved = null; T = []; redo = false; save(); drawLearn(); drawBoard(); drawDay(); drawMap();
 };
 $('play').onclick = async e => {
   if (e.target === $('play')) return $('play').close();
@@ -412,6 +417,7 @@ $('play').onclick = async e => {
   if (d.word || d.read) return;
   if (d.goal) return showGoal(d.goal);
   if (d.left) return startLeft(d.left);
+  if (d.write) return openWords(d.write);
   if (d.set) {
     const [i, j] = d.set.split(':').map(Number);
     if (C.kind === 'sort') A[i] = j;
@@ -527,5 +533,93 @@ document.addEventListener('click', e => {
 });
 $('word').onclick = () => $('word').close();
 $('play').addEventListener('close', hush);
+// The portfolio view. The record stays in this browser until the student saves it as a file.
+const unsaved = () => !folio.empty(S) && (!S.saved || S.saved.stamp !== folio.stamp(S));
+// Remind a learner to save after three activities, then a week after the last save.
+const saveDue = () => unsaved() && (S.saved ? (Date.parse(today()) - Date.parse(S.saved.day)) / 864e5 >= 7 : Object.keys(S.log).length > 2);
+const codesOf = g => ['A', 'K', 'S'].flatMap(k => GRADES[g][k].map((_, i) => g + k + (i + 1)));
+const begun = code => !!S.words[code] || status(code).n > 0;
+let found = null; // a file that was opened while this browser already holds work
+
+function drawSaved() {
+  $('folio-saved').textContent = folio.empty(S) ? 'Finish an activity and it will appear here.' : unsaved() ? `${S.saved ? `You last saved on ${folio.nice(S.saved.day)}. There is new work since then.` : 'You have not saved this as a file yet.'}` : `Saved on ${folio.nice(S.saved.day)}. Everything here is in your file.`;
+}
+const older = code => (S.words[code] || []).slice(0, -1).reverse();
+function wordsOf(code) {
+  const l = S.words[code] || [], s = status(code), young = parseInt(code) < 4;
+  return `<div class="entry" data-entry="${code}">${mark(s.all)}<div><h4>${gloss(outcome(code))}</h4><small>${meter(s)}${code}. ${s.all ? `Achieved on ${folio.nice(s.since)}. ` : ''}${stateOf(s)}</small>
+    <label for="w-${code}">${young ? 'Say what you learned. A grown-up can type your words.' : l.length ? 'My own words. Can you explain it better now?' : 'Explain it in your own words, with an example you made up.'}</label>
+    <textarea id="w-${code}" data-words="${code}" rows="4" maxlength="${folio.LONGEST}">${esc(l.length ? l.at(-1)[1] : '')}</textarea>
+    ${older(code).length ? `<details class="more"><summary>What I wrote before</summary>${older(code).map(([d, t]) => `<blockquote>${esc(t)}<footer>${folio.nice(d)}</footer></blockquote>`).join('')}</details>` : ''}</div></div>`;
+}
+function drawFolio() {
+  const mine = codesOf(S.grade).filter(begun), rest = Object.keys(GRADES).filter(g => +g !== +S.grade).map(g => [g, codesOf(g).filter(begun)]).filter(x => x[1].length);
+  drawSaved();
+  $('folio-save').disabled = folio.empty(S);
+  $('folio-ask').innerHTML = found ? `<h3>This browser already holds some work</h3><p>Your file was saved${found.saved ? ` on ${folio.nice(found.saved)}` : ''}. Whose work is in this browser?</p>
+    <div class="acts"><button type="button" class="go" data-folio="join">It is mine too. Put them together</button><button type="button" class="quiet" data-folio="replace">It is someone else’s. Show only my file</button><button type="button" class="quiet" data-folio="cancel">Cancel</button></div>
+    <p class="note">“Show only my file” removes the other work from this browser. If its owner may still need it, cancel and let them save it first.</p>` : '';
+  $('folio-words').innerHTML = `<h2>Grade ${S.grade}</h2>${mine.length ? mine.map(wordsOf).join('') : `<p class="lead">Your Grade ${S.grade} outcomes will appear here when you finish an activity for them.</p>`}
+    ${rest.map(([g, codes]) => `<details class="more"><summary>Grade ${g}: ${codes.length} ${codes.length === 1 ? 'outcome' : 'outcomes'}</summary>${codes.map(wordsOf).join('')}</details>`).join('')}`;
+}
+// Each day's writing is kept, so a student can see an explanation grow over the years.
+function write(code, text) {
+  const l = S.words[code] || [], last = l.at(-1), mine = last && last[0] === today();
+  if (!text.trim()) { if (mine) l.pop(); else return; }
+  else if (mine) last[1] = text;
+  else if (!last || last[1] !== text) l.push([today(), text]);
+  if (l.length) S.words[code] = l; else delete S.words[code];
+  save(); drawSaved(); $('folio-save').disabled = folio.empty(S);
+}
+function openWords(code) {
+  $('play').close(); C = null; go('portfolio'); drawFolio();
+  const box = $('w-' + code), fold = box.closest('details'); if (fold) fold.open = true;
+  box.scrollIntoView({ block: 'center' }); box.focus({ preventScroll: true });
+}
+function saveFile() {
+  const grades = Object.keys(GRADES).map(g => ({ grade: g, name: BANDS[bandOf(g)].name, items: codesOf(g).filter(begun).map(code => { const s = status(code); return { code, text: outcome(code), state: s.all ? LEVELS[s.level].toLowerCase() : `Started. ${stateOf(s)}`, since: s.since, words: S.words[code] || [] }; }) })).filter(g => g.items.length);
+  const next = codesOf(S.home).filter(c => !status(c).all || status(c).level < 3).slice(0, 5).map(outcome);
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([folio.page(S, today(), grades, next)], { type: 'text/html' }));
+  a.href = url; a.download = `my-cyber-portfolio-${today()}.html`; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  S.saved = { day: today(), stamp: folio.stamp(S) }; save(); drawSaved(); say('Look for the file in your downloads. Then keep a second copy somewhere safe, or give one to a parent.');
+}
+const say = (text, bad) => { $('folio-msg').className = 'msg' + (bad ? ' wrong' : ''); $('folio-msg').textContent = text; };
+function take(file, together) {
+  const now = together ? folio.join(folio.clean(folio.record(S), today()), file) : file;
+  Object.assign(S, { home: now.home || S.home || 6, won: now.won, day: now.day, toys: now.toys, log: now.log, words: now.words, hints: {} });
+  for (const key of [...Object.keys(S.won), ...Object.keys(S.day)]) if (!S.log[key]) record(key);
+  S.saved = together ? null : { day: file.saved || today(), stamp: folio.stamp(S) };
+  found = null; setGrade(S.home, true); go('portfolio'); drawFolio();
+  say(together ? 'Your work is together now. Save a new file to keep it all.' : 'Your portfolio is open. Carry on where you stopped.');
+}
+$('folio-open').onchange = $('start-open').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const first = !S.home;
+  try {
+    if (f.size > folio.BIGGEST) throw new Error('too big');
+    const file = folio.read(await f.text(), today());
+    if (folio.empty(S)) take(file); else { found = file; drawFolio(); say(''); $('folio-ask').scrollIntoView({ block: 'center' }); $('folio-ask').focus({ preventScroll: true }); }
+  } catch (err) {
+    const why = 'That file is not a portfolio from this site, or it is damaged. Nothing here has changed. Try your other copy.';
+    if (first) $('start-msg').textContent = why; else say(why, true);
+  }
+  e.target.value = '';
+};
+let leaving = false;
+const calm = () => { leaving = false; $('folio-leave').textContent = 'Clear this browser'; };
+$('portfolio').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.word) return;
+  if (b.id === 'folio-save') { calm(); return saveFile(); }
+  if (b.id === 'folio-leave') {
+    if (!leaving) { leaving = true; b.textContent = unsaved() ? 'Your new work is not saved. Tap again to delete it' : 'Tap again to clear this browser'; return; }
+    try { localStorage.removeItem(KEY); } catch (err) { /* private mode */ }
+    history.replaceState(null, '', location.pathname); return location.reload();
+  }
+  const d = b.dataset.folio;
+  if (d === 'cancel') { found = null; drawFolio(); $('folio-save').focus(); }
+  else if (d) take(found, d === 'join');
+};
+$('portfolio').oninput = e => { if (e.target.dataset.words) { calm(); write(e.target.dataset.words, e.target.value); } };
 drawGrades(); drawLearn(); drawBoard(); drawDay(); drawMap(); route();
 }

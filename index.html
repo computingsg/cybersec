@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="band">
@@ -35,10 +35,12 @@
       <button id="to-learn" type="button">Learning pathway</button>
       <button id="to-ctf" type="button">CTF game</button>
       <button id="to-day" type="button">Cyber professional</button>
+      <button id="to-portfolio" type="button">My portfolio</button>
     </div>
   </div>
   <div id="trail"></div>
-  <fieldset class="grades" id="picker"><legend id="picker-title"></legend><p id="picker-note"></p><div id="grades"></div></fieldset>
+  <fieldset class="grades" id="picker"><legend id="picker-title"></legend><p id="picker-note"></p><div id="grades"></div>
+    <div id="start-file"><label for="start-open">Been here before? Open my portfolio file</label><input id="start-open" type="file" accept=".html,text/html"><p id="start-msg" class="msg" role="status"></p></div></fieldset>
 </header>
 
 <main id="play-lab" hidden>
@@ -106,10 +108,35 @@
   <section class="band" id="advice"></section>
 </main>
 
+<main id="portfolio" hidden>
+  <section class="band">
+    <h2>My portfolio</h2>
+    <p class="lead">This is a record of what you can do, in your own words. Save it as a file, and it is yours to keep after you leave school.</p>
+    <p id="folio-saved" role="status"></p>
+    <div class="acts"><button type="button" class="go" id="folio-save">Save my portfolio</button></div>
+    <p class="msg" id="folio-msg" role="status"></p>
+    <div id="folio-ask" tabindex="-1"></div>
+    <div id="folio-words"></div>
+  </section>
+  <section class="band rules">
+    <h2>Look after your file</h2>
+    <label for="folio-open">Open my portfolio on this device</label>
+    <input id="folio-open" type="file" accept=".html,text/html">
+    <ul>
+      <li>Keep two copies in different places. If the file is lost, nobody can get it back for you.</li>
+      <li>Do not write names, your school, passwords or phone numbers in it.</li>
+      <li>Your writing stays in this browser and in your file. This site does not receive it.</li>
+      <li>Some browsers clear saved work after a week away, so save after each visit.</li>
+    </ul>
+    <p><b>Is this a shared computer?</b> Save your file first, then clear your work from this browser.</p>
+    <button type="button" class="quiet" id="folio-leave">Clear this browser</button>
+  </section>
+</main>
+
 <footer class="band foot">
   <h2 id="teachers">For teachers</h2>
   <p>The <a href="guide/">teachers’ guide</a> explains every activity: its purpose, how to think it through, the answer, other ways to teach it and what may go wrong. It also has lesson plans, books, websites and communities. You can read it here or <a href="guide/teachers-guide.pdf">download the PDF book</a>.</p>
-  <p>This is a design draft that has not yet been tried in classrooms. Progress is saved only in this browser. News facts were checked on the date shown with each story.</p>
+  <p>This is a design draft that has not yet been tried in classrooms. Progress is saved only in this browser, unless the student saves a portfolio file. News facts were checked on the date shown with each story.</p>
   <p>Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana).</p>
 </footer>
 
@@ -123,7 +150,8 @@
 <script src="practice.js?v=4"></script>
 <script src="day.js?v=2"></script>
 <script src="play.js?v=2"></script>
-<script src="coach.js?v=2"></script>
-<script src="app.js?v=10"></script>
+<script src="coach.js?v=3"></script>
+<script src="folio.js?v=1"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
