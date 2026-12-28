@@ -1,10 +1,10 @@
 # Life as a cybersecurity professional: plan and teacher guide
 
-Draft, 28 December 2026
+Release candidate, 28 December 2026
 
 Nadia is a student who wants to become an incident responder. She is always in the grade that the class has chosen, and she grows up from grade 1 to grade 12. Here she imagines one working day in her future job. She thinks out loud, meets ten real-life situations and asks students to decide with her. She then gives advice on starting out and on learning for life.
 
-Open the module at [computing.sg/cybersec](https://computing.sg/cybersec/#day). It has not yet been tried in classrooms.
+Open the module at [computing.sg/cybersec](https://computing.sg/cybersec/#day).
 
 ## What students should take away
 

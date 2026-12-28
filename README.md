@@ -14,7 +14,7 @@ Nadia leads the whole site. She grows up with the chosen grade, from grade 1 to 
 
 Open `index.html` in a browser. There is nothing to install or build.
 
-This is a design draft that has not yet been tried in classrooms.
+This is a release candidate.
 
 ## Files
 

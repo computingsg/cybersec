@@ -1,6 +1,6 @@
 # Guiding learners with questions
 
-How the site helps a stuck learner to think, without handing over the answer. This is a design draft that has not yet been tried in classrooms.
+How the site helps a stuck learner to think, without handing over the answer. This is a release candidate.
 
 ## Where the idea comes from
 

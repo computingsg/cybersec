@@ -2,7 +2,7 @@
 
 The Play lab is the first thing a learner sees after choosing a grade. It holds 20 small simulations that run in any browser, including on a phone.
 
-This is a design draft that has not yet been tried in classrooms.
+This is a release candidate.
 
 ## What gets in the way, and what the site does about it
 

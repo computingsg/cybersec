@@ -1,10 +1,10 @@
 # News-led cybersecurity pathway for grades 1–12
 
-Draft, 28 December 2026
+Release candidate, 28 December 2026
 
 Students meet cybersecurity through the news. Each recent story is mapped to one attitude, one piece of knowledge and one skill that suits their grade, and they finish by doing something with it. The pathway has four bands, 73 learning outcomes and a routine that works for any story.
 
-This is a design draft. The outcomes draw on published curricula and research, but they have not yet been tried in classrooms.
+This is a release candidate. The outcomes draw on published curricula and research.
 
 ## What the world teaches
 
