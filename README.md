@@ -34,11 +34,21 @@ This is a design draft that has not yet been tried in classrooms.
 3. For each suitable grade band, add a question, a task and outcome codes.
 4. Set `read` to the date you checked the source.
 
-## How outcomes are ticked
+## How outcomes and activities are linked
 
-An outcome is ticked only when the learner has finished every activity linked to it. There is no manual tick. Activities are linked by the outcome codes in `challenges.js`, `practice.js` and `day.js`. News lessons happen in class, so the site cannot detect them and they do not count.
+The outcome codes in `challenges.js`, `practice.js` and `day.js` make the links. Each outcome lists its activities, and each activity shows the outcomes it builds towards.
 
-If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had completed it will need to do the new activity too.
+- **Progress:** an outcome fills up as its activities are finished.
+- **Achieved:** the outcome is ticked only when every linked activity is finished. There is no manual tick.
+- **Stronger, then strongest:** the learner finishes any linked activity again on a later day, then again on another later day. Practice on the same day does not count, because recalling something after a gap is what strengthens it.
+
+News lessons happen in class, so the site cannot detect them and they do not count.
+
+If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had achieved it will need to do the new activity too.
+
+## Publish a change
+
+Browsers keep old files for up to four hours. When you change a script, the stylesheet or a portrait, raise the `?v=` number on it in `index.html` or `app.js`, so visitors get the new file at once.
 
 ## Limits
 

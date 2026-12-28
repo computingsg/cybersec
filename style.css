@@ -40,7 +40,19 @@ header{background:var(--head);color:var(--head-ink)}
 .todo button{display:flex;gap:10px;align-items:baseline;text-align:left;border:2px solid var(--line);background:var(--bg);padding:7px 12px;line-height:1.3;font-weight:500}
 .todo button:hover{border-color:var(--ink)}.todo span{flex:none;font-size:14px;font-weight:400;color:var(--soft)}
 .todo .did{background:var(--tint);border-color:var(--tint)}.todo .did span{color:var(--ok);font-weight:600}
-li em{font-style:normal;color:var(--soft)}li.full em{color:var(--ok);font-weight:600}
+.todo .again{border-color:var(--fill)}.todo .again span{color:var(--blue);font-weight:600}
+.out:focus{outline:0}.out.here{box-shadow:0 0 0 3px var(--sun);border-radius:4px}
+.steps-bar{display:inline-flex;gap:3px;margin-right:8px;vertical-align:-1px}
+.steps-bar i{width:14px;height:12px;border:2px solid var(--soft);border-radius:2px}
+.steps-bar .dot{width:12px;border-radius:50%}.steps-bar .dot:not(.dot~.dot){margin-left:4px}
+.steps-bar .fill{background:var(--ok);border-color:var(--ok)}
+#tally{font-weight:600;font-size:18px;margin-top:24px}
+.aim{border:2px solid var(--line);border-radius:8px;padding:14px 18px;margin:16px 0;background:var(--bg)}.aim h3{font-size:20px}
+.goals,.after .goals{list-style:none;padding:0;margin:8px 0}.goals li{display:grid;grid-template-columns:24px 1fr;gap:10px;margin:10px 0}
+.goals small{display:block;font-size:14px;color:var(--soft)}
+.goals button{min-height:28px;padding:0 6px;border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:600}
+.won-box .mark{width:24px;height:24px;animation:none}
+.tile small{font-size:13px;font-weight:400;opacity:.85}
 .lesson{background:var(--tint)}
 .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(20px,4vw,56px);align-items:center}
 .open img{width:100%;height:auto;display:block;border-radius:var(--round)}
