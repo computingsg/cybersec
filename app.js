@@ -33,6 +33,7 @@ const flag = cat => `<svg viewBox="-1 -1 62 42" aria-hidden="true">${FLAGS[cat]}
 const outcome = code => { const m = /^(\d+)([AKS])(\d)$/.exec(code); return GRADES[m[1]][m[2]][m[3] - 1]; };
 const codeLine = codes => codes.map(c => `<li><b>${c}</b> ${esc(outcome(c))}</li>`).join('');
 const PLAY = [...CHALLENGES, ...PRACTICE];
+const gradesOf = c => c.grade ? `Grade ${c.grade}` : BANDS[c.band].grades;
 const points = c => BANDS[c.band].pts * (S.hints[c.id] ? 0.75 : 1);
 const levelOf = g => Math.min(bandOf(g), 3);
 
@@ -139,7 +140,7 @@ function drawLesson() {
   const band = bandOf(S.grade), list = STORIES.filter(s => s.bands[band]);
   const s = list.find(x => x.id === S.story) || list[0], t = s.bands[band];
   $('story').innerHTML = list.map(x => `<option value="${x.id}" ${x === s ? 'selected' : ''}>${esc(x.title)} (${esc(x.when)})</option>`).join('');
-  const linked = CHALLENGES.filter(c => c.band === band && c.story === s.id);
+  const linked = CHALLENGES.filter(c => c.band === band && c.story === s.id && (!c.grade || c.grade === +S.grade));
   const facts = band === 1 ? `<p class="ask">${esc(s.simple)}</p>` : `<ul>${s.known.map(k => `<li>${esc(k)}</li>`).join('')}</ul><p><b>Not known yet:</b> ${esc(s.unknown.join('. '))}.</p>`;
   $('lesson').innerHTML = `<ol class="steps">
     <li><h3>Name the facts</h3>${facts}<p class="note"><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a>, read ${esc(s.read)}. Check for updates before class.</p></li>
@@ -149,20 +150,23 @@ function drawLesson() {
     ${linked.length ? `<div class="acts">${linked.map(c => `<button type="button" class="go" data-play="${c.id}">${S.won[c.id] ? 'Replay' : 'Play'}: ${esc(c.title)}</button>`).join('')}</div>` : ''}</li></ol>`;
 }
 function drawBoard() {
-  const band = bandOf(S.grade), own = CHALLENGES.filter(c => c.band === band), won = own.filter(c => S.won[c.id]);
+  const band = bandOf(S.grade), own = CHALLENGES.filter(c => c.band === band && (!c.grade || c.grade === +S.grade)), won = own.filter(c => S.won[c.id]);
   const total = CHALLENGES.filter(c => S.won[c.id]).reduce((n, c) => n + points(c), 0), fit = own.filter(c => c.codes.some(isMine)).length;
-  $('score').textContent = `${won.length} of ${own.length} flags for ${BANDS[band].grades.toLowerCase()}, ${total} points in all`;
+  $('score').textContent = `${won.length} of ${own.length} flags for ${own.some(c => c.grade) ? `grade ${S.grade}` : BANDS[band].grades.toLowerCase()}, ${total} points in all`;
   $('meter').value = won.length; $('meter').max = own.length;
   $('board-note').textContent = fit ? `${fit === 1 ? 'The flag' : `The ${fit} flags`} marked “For Grade ${S.grade}” ${fit === 1 ? 'builds' : 'build'} your outcomes. The others are good extra practice at your level.` :
     `These flags are good extra practice at your level. Your Grade ${S.grade} outcomes are built in practice activities and Nadia’s day.`;
   const heads = `<div class="row heads"><div></div>${CATEGORIES.map(c => `<div class="cat">${flag(c.id)}${c.name}</div>`).join('')}</div>`;
-  const row = b => `<div class="row ${b === band ? 'now' : ''}"><div><b>${BANDS[b].name}</b><span>${BANDS[b].grades}</span></div>${CATEGORIES.map(cat => {
-    const c = CHALLENGES.find(x => x.band === b && x.cat === cat.id), w = S.won[c.id], mine = c.codes.some(isMine);
-    const tag = mine ? `For Grade ${S.grade}` : b === band ? 'Extra practice' : '';
-    return `<button type="button" class="tile ${w ? 'won' : ''} ${mine ? 'mine' : ''}" data-play="${c.id}" aria-label="${cat.name}, ${BANDS[b].grades}: ${esc(c.title)}, ${points(c)} points${tag ? `, ${tag}` : ''}${w ? ', captured' : ''}">${w ? flag(cat.id) : ''}<i>${points(c)}</i>${esc(c.title)}${tag ? `<small>${tag}</small>` : ''}</button>`;
+  // One row for each band, and one for each grade that has flags of its own.
+  const rows = [...new Set(CHALLENGES.map(c => c.grade).filter(Boolean))].map(g => ({ b: bandOf(g), g })).concat([1, 2, 3, 4].map(b => ({ b })));
+  const isOwn = r => r.b === band && (!r.g || r.g === +S.grade);
+  const row = r => `<div class="row ${isOwn(r) ? 'now' : ''}"><div><b>${BANDS[r.b].name}</b><span>${r.g ? `Grade ${r.g}` : BANDS[r.b].grades}</span></div>${CATEGORIES.map(cat => {
+    const c = CHALLENGES.find(x => x.band === r.b && x.grade === r.g && x.cat === cat.id), w = S.won[c.id], mine = c.codes.some(isMine);
+    const tag = mine ? `For Grade ${S.grade}` : isOwn(r) ? 'Extra practice' : '';
+    return `<button type="button" class="tile ${w ? 'won' : ''} ${mine ? 'mine' : ''}" data-play="${c.id}" aria-label="${cat.name}, ${gradesOf(c)}: ${esc(c.title)}, ${points(c)} points${tag ? `, ${tag}` : ''}${w ? ', captured' : ''}">${w ? flag(cat.id) : ''}<i>${points(c)}</i>${esc(c.title)}${tag ? `<small>${tag}</small>` : ''}</button>`;
   }).join('')}</div>`;
-  $('board').innerHTML = heads + row(band);
-  $('board-more').innerHTML = heads + [1, 2, 3, 4].filter(b => b !== band).map(row).join('');
+  $('board').innerHTML = heads + rows.filter(isOwn).map(row).join('');
+  $('board-more').innerHTML = heads + rows.filter(r => !isOwn(r)).sort((a, b) => a.b - b.b || (a.g || 0) - (b.g || 0)).map(row).join('');
 }
 
 // One open challenge at a time.
@@ -189,7 +193,7 @@ function bodyOf(c) {
 }
 function draw() {
   const c = C, s = STORIES.find(x => x.id === c.story), won = S.won[c.id];
-  $('play-body').innerHTML = `<div class="bar">${s ? flag(c.cat) : ''}<div><h2 id="play-title">${esc(c.title)}</h2><p>${s ? `${BANDS[c.band].grades}, ${points(c)} points. Inspired by: ${esc(s.title)}` : `Grade ${parseInt(c.codes[0])} practice`}</p></div><button type="button" class="quiet" data-act="close" style="margin:0">Close</button></div>
+  $('play-body').innerHTML = `<div class="bar">${s ? flag(c.cat) : ''}<div><h2 id="play-title">${esc(c.title)}</h2><p>${s ? `${gradesOf(c)}, ${points(c)} points. Inspired by: ${esc(s.title)}` : `Grade ${parseInt(c.codes[0])} practice`}</p></div><button type="button" class="quiet" data-act="close" style="margin:0">Close</button></div>
     <p class="lead">${esc(c.brief)}</p>${solved ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(c.codes, c.id)}</div>`}<div id="task">${bodyOf(c)}</div>
     ${c.kind === 'flag' ? `<form id="answer"><label for="flag">Your flag (${esc(c.format)})<input id="flag" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FLAG{...}"></label><button class="go">Submit flag</button></form>` : '<div class="acts"><button type="button" class="go" data-act="check">Check my answer</button></div>'}
     <p class="msg" id="msg" role="status"></p>

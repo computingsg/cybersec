@@ -3,7 +3,7 @@
 A cybersecurity learning pathway for grades 1 to 12, led by recent news. The site has one toggle with three views that share the same outcomes:
 
 - **Learning pathway:** outcomes for each grade, and a four-step news lesson for each story.
-- **CTF game:** 20 simulated capture the flag challenges, five for each grade band.
+- **CTF game:** 25 simulated capture the flag challenges: five for each grade band, and five more for grade 12.
 - **Cyber professional:** Nadia, a student, imagines one day in her future job as an incident responder. Students make up to ten decisions with her, then read her advice on getting started.
 
 Learners pick their own grade once. All three views then stay on that grade and suggest one next step. Other grades are folded away under “Other grades” and “Explore flags for other grades”. Exploring one never changes the learner's own grade, and a button leads back.
@@ -21,7 +21,7 @@ This is a design draft that has not yet been tried in classrooms.
 | `curriculum/k12-news-led-cybersecurity-pathway.md` | The full pathway, research and sources |
 | `outcomes.js` | The 73 learning outcomes |
 | `stories.js` | News stories, mapped to grade bands and outcomes |
-| `challenges.js` | CTF challenges |
+| `challenges.js` | CTF challenges. Add `grade` to one to give it a row for that grade alone |
 | `practice.js` | Ten short activities for outcomes that the CTF game and Nadia’s day do not cover |
 | `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
