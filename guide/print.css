@@ -1,32 +1,34 @@
-/* The look of the print book. It follows the H2, G3 and G0 Computing books. build.js adds a page style for each chapter. */
-@font-face{font-family:"Source Serif 4";font-weight:400;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
-@font-face{font-family:"Source Serif 4";font-weight:600;src:url(fonts/source-serif-4-latin-600-normal.woff2)}
-@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;src:url(fonts/source-serif-4-latin-400-italic.woff2)}
-@font-face{font-family:"Source Serif 4";font-weight:600;font-style:italic;src:url(fonts/source-serif-4-latin-600-italic.woff2)}
+/* The look of the print book. It follows the H2, G3 and G0 Computing books. build.js adds a page style for each chapter.
+   Three typefaces, each with one job: Poppins for headings and number badges, Source Sans 3 for everything that is read, and
+   JetBrains Mono for logs and codes. Text is 12.5pt (12pt on short practice pages), tables are 11pt, and only long web addresses are smaller than 9pt. */
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;src:url(fonts/source-sans-3-latin-400-normal.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;src:url(fonts/source-sans-3-latin-400-italic.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;src:url(fonts/source-sans-3-latin-600-normal.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:italic;src:url(fonts/source-sans-3-latin-600-italic.woff2)}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}
-:root{--navy:#16305c;--ink:#141c2b;--soft:#5b6675;--line:#cfd6df;--row:#f3f5f8;--sun:#ffd21f;--part:#16305c;--red:#e4002b}
-@page{size:A4;margin:24mm 21mm 22mm;
- @top-left{font:400 8pt Poppins;color:#5b6675;border-bottom:.5pt solid #cfd6df;vertical-align:bottom;padding-bottom:1.4mm;margin-bottom:5mm;text-align:left}
- @top-right{content:"Cyber News Pathway: Teachers’ Guide";font:400 8pt Poppins;color:#5b6675;border-bottom:.5pt solid #cfd6df;vertical-align:bottom;padding-bottom:1.4mm;margin-bottom:5mm;text-align:right}
+:root{--navy:#16305c;--ink:#141c2b;--soft:#46536a;--line:#cfd6df;--row:#f3f5f8;--sun:#ffd21f;--part:#16305c;--red:#e4002b}
+@page{size:A4;margin:22mm 19mm 19mm;
+ @top-left{font:400 9.5pt "Source Sans 3";color:#46536a;border-bottom:.5pt solid #cfd6df;vertical-align:bottom;padding-bottom:1.4mm;margin-bottom:5mm;text-align:left}
+ @top-right{content:"Cyber News Pathway: Teachers’ Guide";font:400 9.5pt "Source Sans 3";color:#46536a;border-bottom:.5pt solid #cfd6df;vertical-align:bottom;padding-bottom:1.4mm;margin-bottom:5mm;text-align:right}
  @bottom-left{vertical-align:middle;text-align:left;width:26mm}
- @bottom-center{font:400 7.5pt Poppins;color:#5b6675;text-align:left;vertical-align:middle}
- @bottom-right{content:counter(page);font:600 8.5pt Poppins;color:#fff;background:#16305c;border-radius:1.3mm;width:11mm;height:5.4mm;margin:8.3mm 0;text-align:center;vertical-align:middle}
+ @bottom-center{font:400 9pt "Source Sans 3";color:#46536a;text-align:left;vertical-align:middle}
+ @bottom-right{content:counter(page);font:600 9.5pt Poppins;color:#fff;background:#16305c;border-radius:1.3mm;width:11mm;height:5.4mm;margin:6.8mm 0;text-align:center;vertical-align:middle}
 }
 @page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-center{content:none}@bottom-right{content:none}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;color:var(--ink);font:400 10.6pt/1.48 "Source Serif 4",Georgia,serif}
+body{margin:0;color:var(--ink);font:400 12.5pt/1.42 "Source Sans 3",Arial,sans-serif}
 p{margin:0 0 6pt;orphans:3;widows:3}
-ul,ol{margin:0 0 7pt;padding-left:5.5mm}li{margin:0 0 2.5pt;padding-left:.8mm}li::marker{color:var(--part);font-family:Poppins;font-weight:600;font-size:.9em}
+ul,ol{margin:0 0 7pt;padding-left:5.5mm}li{margin:0 0 2.5pt;padding-left:.8mm}li::marker{color:var(--part);font-weight:600}
 a{color:#0b4ea2;text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:1.5pt}
-b{font-weight:600}.cap{break-after:avoid;margin-top:8pt;font:600 9.6pt Poppins;color:var(--navy)}
+b{font-weight:600}.cap{break-after:avoid;margin-top:8pt;font:600 12pt "Source Sans 3";color:var(--navy)}
 h1,h2,h3,h4,h5{font-family:Poppins,sans-serif;color:var(--navy);line-height:1.2;margin:0;break-after:avoid;text-wrap:balance}
-.chapter>h2{font-size:15pt;font-weight:700;color:var(--part);margin:16pt 0 5pt}
-.chapter>h3{font-size:11.5pt;font-weight:600;margin:12pt 0 4pt}
-h4{font-size:10.4pt;font-weight:600;margin:10pt 0 3pt}
-.small{font:400 8pt/1.4 Poppins;color:var(--soft)}
-code{font:8.4pt "JetBrains Mono"}.hash{overflow-wrap:anywhere;font-size:7.5pt}
-.pg{font:400 7.6pt Poppins;color:var(--soft);white-space:nowrap}
+.chapter>h2{font-size:16pt;font-weight:700;color:var(--part);margin:13pt 0 4pt}
+.chapter>h3{font-size:13pt;font-weight:600;margin:12pt 0 4pt}
+h4{font-size:12pt;font-weight:600;margin:10pt 0 3pt}
+.small{font-size:10pt;line-height:1.4;color:var(--soft)}
+code{font:9.5pt "JetBrains Mono"}.hash{overflow-wrap:anywhere;font-size:9pt}
+.pg{white-space:nowrap}
 
 /* Cover */
 .cover{page:cover;position:relative;height:297mm;overflow:hidden;color:#fff;background:linear-gradient(#5fb0e4,#1f6fbb 45%,#0c3f86 75%,#0a2550);break-after:page}
@@ -44,79 +46,84 @@ code{font:8.4pt "JetBrains Mono"}.hash{overflow-wrap:anywhere;font-size:7.5pt}
 /* Contents and finder */
 .front{break-after:page}
 .front>h2{font-size:23pt;font-weight:700;margin-bottom:6pt}.front>h3{font-size:12pt;font-weight:600;margin:14pt 0 5pt}
-.toc h3{font-size:11.5pt;font-weight:600;color:var(--part);margin:8pt 0 3pt}
+.toc h3{font-size:11.5pt;font-weight:600;color:var(--part);margin:6pt 0 2pt}
 .toc section{break-inside:avoid}
 .toc ul{list-style:none;padding:0;margin:0}.toc li{margin:0}
-.toc a{display:grid;grid-template-columns:7mm 1fr auto;gap:3.5mm;align-items:center;color:inherit;text-decoration:none;padding:1.4pt 0;font-family:Poppins}
-.toc .no{background:var(--part);color:#fff;font-weight:600;font-size:8.5pt;height:6.6mm;border-radius:1mm;display:grid;place-items:center}
-.toc b{display:block;font-size:9.4pt;line-height:1.25;color:var(--navy)}.toc small{display:block;font-size:7.4pt;line-height:1.3;color:var(--soft)}
-.toc em{font-style:normal;font-size:9pt;color:var(--navy);font-weight:500}
-.finder th{white-space:normal}.finder .flag{width:9mm;display:block;margin-bottom:1mm}
-.lists{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6mm}.lists h3{font-size:10pt;font-weight:600;margin:10pt 0 3pt}.lists ul{list-style:none;padding:0;margin:0;font:400 8pt/1.35 Poppins}
-.key{list-style:none;padding:0}.key li{break-inside:avoid;display:grid;grid-template-columns:47mm 1fr;gap:3mm;background:var(--row);border-left:1.2mm solid var(--c);border-radius:1mm;padding:4pt 8pt;margin-bottom:3pt;font-size:9.4pt;line-height:1.35}
-.key b{font:600 9pt/1.5 Poppins;color:var(--navy)}
+.toc a{display:grid;grid-template-columns:7mm 1fr auto;gap:3.5mm;align-items:center;color:inherit;text-decoration:none;padding:.4pt 0;font-size:11pt}
+.toc .no{background:var(--part);color:#fff;font-weight:600;font:600 9.5pt Poppins;height:7mm;border-radius:1mm;display:grid;place-items:center}
+.toc b{display:block;font-size:11.5pt;line-height:1.2;color:var(--navy)}.toc small{display:block;font-size:9.2pt;line-height:1.25;color:var(--soft)}
+.toc em{font-style:normal;font-size:11.5pt;color:var(--navy);font-weight:600}
+.finder th{white-space:nowrap}.finder .flag{width:9mm;display:block;margin-bottom:1mm}
+.lists{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6mm}.lists h3{font-size:11pt;font-weight:600;margin:10pt 0 3pt}.lists ul{list-style:none;padding:0;margin:0;font-size:10pt;line-height:1.35}
+.key{list-style:none;padding:0}.key li{break-inside:avoid;display:grid;grid-template-columns:47mm 1fr;gap:3mm;background:var(--row);border-left:1.2mm solid var(--c);border-radius:1mm;padding:2.5pt 8pt;margin-bottom:2.5pt;font-size:10.5pt;line-height:1.32}
+.key b{color:var(--navy)}
 
 /* Chapters */
 .chapter{break-before:page}
-.banner{display:grid;grid-template-columns:18mm 1fr auto;gap:6mm;align-items:center;background:var(--navy);border-radius:1.6mm;overflow:hidden;padding-left:6mm;min-height:36mm;margin-bottom:10pt}
+.banner{display:grid;grid-template-columns:18mm 1fr auto;gap:6mm;align-items:center;background:var(--navy);border-radius:1.6mm;overflow:hidden;padding-left:6mm;min-height:32mm;margin-bottom:9pt}
 .banner .no{background:var(--part);color:#fff;font:700 22pt Poppins;width:18mm;height:18mm;border-radius:1.4mm;display:grid;place-items:center;box-shadow:0 0 0 .4mm #ffffff55}
-.banner p{font:500 8.6pt Poppins;color:#cfe0f2;margin:0 0 2pt}.banner h2{font-size:21pt;font-weight:700;color:#fff;line-height:1.15}
-.banner img{width:50mm;height:36mm;object-fit:cover;object-position:50% 20%}
+.banner p{font:400 11pt "Source Sans 3";color:#dce9f6;margin:0 0 2pt}.banner h2{font-size:21pt;font-weight:700;color:#fff;line-height:1.15}
+.banner img{width:48mm;height:32mm;object-fit:cover;object-position:50% 20%}
 .plain{min-height:23mm}.plain .no{height:14mm;width:14mm;font-size:17pt}
-.lead{font:400 12pt/1.45 Poppins;color:var(--part);margin-bottom:9pt}
-.inside{background:color-mix(in srgb,var(--part) 9%,#fff);border-radius:1.4mm;padding:6pt 10pt;margin:0 0 9pt;font:400 9pt/1.4 Poppins;break-inside:avoid}
+.lead{font-size:14pt;line-height:1.4;color:var(--part);margin-bottom:9pt}
+.inside{background:color-mix(in srgb,var(--part) 9%,#fff);border-radius:1.4mm;padding:6pt 10pt;margin:0 0 9pt;font-size:11pt;line-height:1.4;break-inside:avoid}
 .inside b{color:var(--part)}.inside ul{columns:2;column-gap:8mm;list-style:none;padding:0;margin:2pt 0 0}.inside li{margin:0 0 1.5pt;break-inside:avoid}.inside a{color:var(--ink);text-decoration:none}
 
 /* Tables: navy head, quiet stripes, no upright lines */
 .wide{margin:3pt 0 9pt}
-table{border-collapse:collapse;width:100%;font:400 8.7pt/1.42 Poppins}
+table{border-collapse:collapse;width:100%;font-size:11pt;line-height:1.35}
 thead{display:table-header-group}tr{break-inside:avoid}
 thead th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:4pt 7pt;vertical-align:bottom}
-td,tbody th{padding:4.2pt 7pt;vertical-align:top;text-align:left}tbody th{font-weight:600;color:var(--navy)}
+td,tbody th{padding:3.2pt 7pt;vertical-align:top;text-align:left}tbody th{font-weight:600;color:var(--navy)}
 tbody tr:nth-child(even){background:var(--row)}tbody{border-bottom:.9pt solid var(--navy)}
 td b{color:var(--navy)}
-.data table{width:auto;min-width:60%}.data td{padding-block:1.8pt}.data table{font-size:8.2pt}.long td{padding-block:.7pt}.long table{font-size:7.8pt}
+.data table{width:auto;min-width:60%}.data td{padding-block:1.8pt}.data table{font-size:10pt}.long td{padding-block:.2pt}.long table{line-height:1.25}
 
 /* Boxes: a colour on the left edge says what kind */
 blockquote,.answer,.term{break-inside:avoid;border-radius:1.2mm}
 blockquote{margin:7pt 0 9pt;padding:7pt 11pt 2pt;background:#eaf2fa;border-left:1.2mm solid #0b4ea2}
 .answer{background:#e4f3f0;border-left:1.2mm solid #0f766e;padding:6pt 11pt 2pt;margin:7pt 0}
-.answer summary{list-style:none;font:600 9.6pt Poppins;color:#0f766e;margin-bottom:2pt}.answer p{margin-bottom:4pt}
-.term{background:#fff6cf;border-left:1.2mm solid var(--sun);font:400 8.4pt/1.42 Poppins;padding:5pt 7pt;margin:0}
-pre{background:#eef2f7;border-left:1.2mm solid #64748b;border-radius:1.2mm;font:400 7.7pt/1.5 "JetBrains Mono";padding:6pt 9pt;margin:4pt 0 7pt;white-space:pre-wrap;break-inside:avoid}
-figure{margin:0;break-inside:avoid}.big img{width:100%;border-radius:1.6mm}figcaption{font:400 8.2pt Poppins;color:var(--soft);margin:3pt 0 8pt}
+.answer summary{list-style:none;font:600 12pt Poppins;color:#0f766e;margin-bottom:2pt}.answer p{margin-bottom:4pt}
+.term{background:#fff6cf;border-left:1.2mm solid var(--sun);font-size:11pt;line-height:1.4;padding:5pt 8pt;margin:0}
+pre{background:#eef2f7;border-left:1.2mm solid #64748b;border-radius:1.2mm;font:400 9pt/1.45 "JetBrains Mono";padding:6pt 9pt;margin:4pt 0 7pt;white-space:pre-wrap;break-inside:avoid}
+figure{margin:0;break-inside:avoid}.big img{width:100%;border-radius:1.6mm}figcaption{font-size:10pt;color:var(--soft);margin:3pt 0 8pt}
 
 /* Activities: one page to use with students, one page for the teacher */
 .act{break-before:page;--part:#0b4ea2}
-.tabs{display:flex;gap:1.2mm;margin-bottom:8pt}.tabs a{flex:1;text-align:center;background:#e9eef5;color:#46536a;font:500 7.1pt/1 Poppins;padding:4pt 2pt;border-radius:1mm;text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:1.2mm;margin-bottom:8pt}.tabs a{flex:1;text-align:center;background:#e9eef5;color:#46536a;font-size:9.4pt;line-height:1;padding:4pt 1pt;border-radius:1mm;text-decoration:none;white-space:nowrap}
 .tabs .on{background:var(--part);color:#fff;font-weight:600}
 .act>header{display:flex;align-items:center;gap:4.5mm;margin-bottom:8pt}
 .act>header .no{background:var(--part);color:#fff;font:700 13pt Poppins;border-radius:5mm;padding:2mm 4mm}
-.act>header div{flex:1}.act>header h3{font-size:19pt;font-weight:700}.act>header p{font:400 9.4pt Poppins;color:var(--soft);margin:0}
+.act>header div{flex:1}.act>header h3{font-size:19pt;font-weight:700}.act>header p{font-size:11.5pt;color:var(--soft);margin:0}
 .act>header .flag{width:17mm;flex:none}
-.why{font:400 10.4pt/1.5 Poppins;color:var(--navy);margin-bottom:8pt}
-.step{margin-bottom:7pt;border-top:.7pt solid var(--line);padding-top:7pt}
-.step h4{margin:0 0 5pt;font-size:11.6pt;display:flex;align-items:center;gap:2.2mm}
+.why{font-size:12.5pt;line-height:1.42;color:var(--navy);margin-bottom:8pt}
+.step{margin-bottom:5pt;border-top:.7pt solid var(--line);padding-top:6pt}
+.step h4{margin:0 0 4pt;font-size:12.5pt;display:flex;align-items:center;gap:2.2mm}
 .step h4 i{font-style:normal;background:var(--navy);color:#fff;width:5.6mm;height:5.6mm;border-radius:1mm;display:grid;place-items:center;font-size:9pt}
-.sim{display:grid;grid-template-columns:60mm 1fr 34mm;gap:5mm}.sim img{width:100%;max-height:82mm;object-fit:contain;object-position:left top;border-radius:1mm}
-.task{display:grid;grid-template-columns:1fr 34mm;gap:5mm}
+.sim{display:grid;grid-template-columns:62mm 1fr;gap:6mm}.sim .qr{display:flex;gap:3mm;align-items:center;margin-top:3mm}.sim .qr svg{margin:0;flex:none}.sim img{display:block;width:100%;max-height:62mm;object-fit:contain;object-position:left top;border-radius:1mm}
+.task{display:grid;grid-template-columns:1fr 30mm;gap:5mm}
 aside{display:grid;gap:3mm;align-content:start}
-.qr{display:block;text-decoration:none;font:500 7.6pt/1.35 Poppins;color:var(--navy)}.qr svg{width:21mm;height:21mm;display:block;margin-bottom:2.6mm}
-.items{columns:2;column-gap:6mm;font-size:10pt}.items li{break-inside:avoid}
+.qr{display:block;text-decoration:none;font-size:10pt;line-height:1.3;color:var(--navy)}.qr svg{width:21mm;height:21mm;display:block;margin-bottom:2.6mm}
+.items{columns:2;column-gap:6mm;font-size:12pt}.items li{break-inside:avoid}
 .goals{list-style:none;padding:0;margin:2pt 0 0}.goals li{margin:0}.goals b{color:var(--part)}
-.builds{background:#eaf2fa;border-radius:1.4mm;padding:6pt 10pt;font:400 8.7pt/1.45 Poppins;break-inside:avoid;margin-top:8pt}.builds>b{color:var(--navy)}
+.builds{background:#eaf2fa;border-radius:1.4mm;padding:5pt 10pt;font-size:10.5pt;line-height:1.35;break-inside:avoid;margin-top:6pt}.builds>b{color:var(--navy)}
 .notes{break-before:page}.notes>h3{font-size:15pt;font-weight:700;color:var(--part);margin:2pt 0 4pt}
 p.on{margin-top:6pt}
 
 /* Nadia's day, news and pages to copy */
 .scene{display:grid;grid-template-columns:46mm 1fr;gap:6mm;break-inside:avoid;margin:0 0 9pt;padding-top:8pt;border-top:.7pt solid var(--line)}
-.pic img{width:100%;border-radius:1.4mm;display:block;margin-bottom:2.5mm}.eyebrow{font:600 8.4pt Poppins;color:var(--part);margin:0}.scene h3{font-size:12.5pt;font-weight:600;margin:0 0 4pt}
+.pic img{width:100%;border-radius:1.4mm;display:block;margin-bottom:2.5mm}.eyebrow{font-size:10.5pt;font-weight:600;color:var(--part);margin:0}.scene h3{font-size:14pt;font-weight:600;margin:0 0 4pt}
 .scene .qr{display:flex;gap:3mm;align-items:center}.scene .qr svg{width:14mm;height:14mm;margin:0}.scene>div>p:last-child{margin:0}
-.story{break-inside:avoid;margin-bottom:12pt}.story h3{font-size:12.5pt;font-weight:600;margin:0 0 2pt}
-.u{display:none}#learn .u{display:block;font-size:6.9pt;line-height:1.35;color:var(--soft);overflow-wrap:anywhere}#learn td:first-child{width:44%}
+.story{break-inside:avoid;margin-bottom:12pt}.story h3{font-size:14pt;font-weight:600;margin:0 0 2pt}
+.u{display:none}#learn .u{display:block;font-size:8.5pt;line-height:1.3;color:var(--soft);overflow-wrap:anywhere}#learn td:first-child{width:44%}
 #answers .answer{break-inside:auto;background:none;border:0;padding:0}#answers .answer summary{font-size:13pt;color:var(--part);break-after:avoid}
 .sheet~.sheet{break-before:page}.sheet h2{font-size:15pt;color:var(--part);margin:14pt 0 5pt}.sheet td{height:11mm}.sheet td+td{border-left:.5pt solid var(--line)}
-.sheet blockquote{font-size:11.5pt}
-.end{font:400 8pt/1.45 Poppins;color:var(--soft);border-top:.5pt solid var(--line);padding-top:6pt;margin-top:14pt}
+.sheet blockquote{font-size:12.5pt}
+.end{font-size:9.5pt;line-height:1.4;color:var(--soft);border-top:.5pt solid var(--line);padding-top:6pt;margin-top:14pt}
 /* Each short practice fits one page */
-.extra{font-size:10pt;line-height:1.42}.extra h4{margin:7pt 0 2pt}.extra .items{font-size:9.6pt}.extra .answer{margin:5pt 0;padding-top:4pt}.extra p{margin-bottom:4pt}.extra .wide{margin-bottom:5pt}
+.extra,.extra .why{font-size:12pt;line-height:1.34}.extra .tabs{margin-bottom:6pt}.extra>header,.extra .why{margin-bottom:5pt}.extra li{margin-bottom:1pt}.extra .builds{padding-block:3pt;margin-top:4pt}.extra ol,.extra ul{margin-bottom:4pt}.extra td{padding-block:2.6pt}.extra .items{font-size:11.5pt}.extra .task .small{margin:0}.extra h4{margin:5pt 0 1.5pt}.extra .answer{margin:4pt 0;padding:3pt 11pt 0}.extra p{margin-bottom:4pt}.extra .wide{margin-bottom:5pt}
+/* These would leave a few lines alone on a last page, so they are set a little closer */
+#why,#errors,#words{line-height:1.36}:is(#why,#errors,#words) :is(td,tbody th){padding-block:2.2pt}:is(#why,#errors,#words) table{line-height:1.28}:is(#why,#errors,#words) .lead{margin-bottom:6pt}
+#a-4-scams .sim img{max-height:48mm}#a-4-scams p{margin-bottom:4pt}
+/* Grade 12 logs have long lines, so they take the full width and the QR code goes below */
+.act:not(.stop) .task:has(pre){display:block}.act:not(.stop) .task:has(pre) .qr{display:flex;gap:3mm;align-items:center}.act:not(.stop) .task:has(pre) .qr svg{margin:0}

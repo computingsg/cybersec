@@ -134,7 +134,7 @@ function stopPage(band, cat) {
   if (PRINT) return `<article class="act stop" id="${id}" style="page:${id}">${tabs(band, cat)}
   <header><span class="no">${no}</span><div><h3>${esc(t.title)}</h3><p>${IDEAS[cat].ask}</p></div>${flag(cat)}</header>
   <p class="why">${inline(n.why)}</p>
-  <section class="step"><h4><i>1</i>Warm up: the simulation</h4><div class="sim">${picture}<div><p><b>Goal:</b> ${esc(t.goal)}</p><p><b>One way through:</b> ${inline(n.sim)}</p><p><b>The idea:</b> ${esc(t.aha)}</p></div><aside>${try_(t.id, 'Open the simulation')}${term}</aside></div></section>
+  <section class="step"><h4><i>1</i>Warm up: the simulation</h4><div class="sim"><div>${picture}${try_(t.id, 'Open the simulation')}</div><div><p><b>Goal:</b> ${esc(t.goal)}</p><p><b>One way through:</b> ${inline(n.sim)}</p><p><b>The idea:</b> ${esc(t.aha)}</p>${term}</div></div></section>
   <section class="step"><h4><i>2</i>Apply it: “${esc(c.title)}”</h4><div class="task"><div><p>${esc(c.brief)}</p>${evidence(c)}</div><aside>${try_(c.id, 'Open the CTF challenge')}</aside></div></section>
   <section class="step"><h4><i>3</i>Talk about it</h4><p>${esc(c.talk)}</p></section>${builds(c)}
   <div class="notes">${tabs(band, cat)}<h3>Teaching notes: ${esc(t.title)}</h3>${teach(c, n)}${n.more ? `<h4>Go further</h4><p>${inline(n.more)}</p>` : ''}</div></article>`;
@@ -221,7 +221,7 @@ const page = () => `<!DOCTYPE html>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="guide.css?v=2">
+<link rel="stylesheet" href="guide.css?v=3">
 </head>
 <body>
 <!-- Made by guide/build.js. Edit book.md or activities.js, not this file. -->
@@ -269,7 +269,7 @@ function printBook(pages) {
   PRINT = true;
   const chs = book(), at = id => pages[id] || '000', acts = b => bandActs(b);
   const style = chs.map(c => pageStyle('c-' + c.id, `${c.no}  ${c.title}`, COLOURS[c.part])).join('') + [1, 2, 3, 4].flatMap(b => acts(b).map((a, i) => pageStyle(a.id, `${actNo(b, i)}  ${a.title}`, COLOURS[2]))).join('');
-  const line = c => `<li><a href="#${c.id}"><span class="no">${c.no}</span><span><b>${esc(c.title)}</b><small>${inline(c.lead.length < 125 ? c.lead : c.lead.split(/(?<=[.?!”]) (?=[A-Z])/)[0])}</small></span><em>${at(c.id)}</em></a></li>`;
+  const line = c => `<li><a href="#${c.id}"><span class="no">${c.no}</span><span><b>${esc(c.title)}</b><small>${inline(c.lead.length < 96 ? c.lead : c.lead.split(/(?<=[.?!”]) (?=[A-Z])/)[0])}</small></span><em>${at(c.id)}</em></a></li>`;
   const toc = chs.map(c => `${c.first ? `${c.part ? '</ul></section>' : ''}<section style="--part:${COLOURS[c.part]}"><h3>Part ${c.part + 1}: ${c.name}</h3><ul>` : ''}${line(c)}`).join('') + '</ul></section>';
   const cell = a => `<a href="#${a.id}">${esc(a.title)}</a>`, bands = [1, 2, 3, 4].map(acts);
   const finder = `<table class="finder"><thead><tr><th>The question</th>${Object.values(BANDS).map(b => `<th>${b.grades}</th>`).join('')}</tr></thead><tbody>${CATS.map((cat, i) => `<tr><th>${flag(cat)}${IDEAS[cat].ask}</th>${bands.map(b => `<td>${cell(b[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -297,7 +297,9 @@ ${chs.map(c => `<section class="chapter" id="${c.id}" style="page:c-${c.id};--pa
     else if (inside(c)) [...c.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].forEach(x => marks.push([2, x[2].replace(/&amp;/g, '&'), at(x[1])]));
   });
   // On paper a link cannot be tapped, so links inside the text also give the page.
-  const body = html.replace(/(<section class="chapter"|<nav class="(?:tabs|inside)">[\s\S]*?<\/nav>)|<a href="#([\w-]+)">([^<]*)<\/a>/g, (m, skip, id, t) => skip ? m : `${m}<span class="pg"> p. ${at(id)}</span>`)
+  // The reference is set like the words around it: "(page 15)" in a sentence, "p. 15" in a table or list, where space is short.
+  const refs = (h, form) => h.replace(/(<section class="chapter"|<nav class="(?:tabs|inside)">[\s\S]*?<\/nav>)|<a href="#([\w-]+)">([^<]*)<\/a>/g, (m, skip, id) => skip ? m : `${m}<span class="pg">${form(at(id))}</span>`);
+  const body = html.split(/(<table[\s\S]*?<\/table>|<div class="lists">[\s\S]*?<\/ul><\/div><\/div>)/).map((h, i) => refs(h, i % 2 ? n => `, p. ${n}` : n => ` (page ${n})`)).join('')
     .replace(/<details/g, '<details open').replace(/ loading="lazy"/g, '').replace(/Show the (answer|sound choice)/g, (_, x) => x === 'answer' ? 'Answer' : 'Sound choice')
     .replace(/src="([^"]+\.webp)"/g, (_, f) => `src="data:image/webp;base64,${fs.readFileSync(path.join(__dirname, f)).toString('base64')}"`);
   return { html: body, marks };
