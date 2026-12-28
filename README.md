@@ -1,12 +1,13 @@
 # Cyber news pathway
 
-A cybersecurity learning pathway for grades 1 to 12, led by recent news. The site has one toggle with three views that share the same outcomes:
+A cybersecurity learning pathway for grades 1 to 12, led by recent news. The site has one toggle with four views that share the same outcomes:
 
+- **Play lab:** where every learner starts. Five big questions, each with one small simulation for each grade band, 20 in all.
 - **Learning pathway:** outcomes for each grade, and a four-step news lesson for each story.
 - **CTF game:** 25 simulated capture the flag challenges: five for each grade band, and five more for grade 12.
 - **Cyber professional:** Nadia, a student, imagines one day in her future job as an incident responder. Students make up to ten decisions with her, then read her advice on getting started.
 
-Learners pick their own grade once. All three views then stay on that grade and suggest one next step. Other grades are folded away under “Other grades” and “Explore flags for other grades”. Exploring one never changes the learner's own grade, and a button leads back.
+Learners pick their own grade once. All four views then stay on that grade and suggest one next step. Other grades are folded away under “Other grades” and “Explore flags for other grades”. Exploring one never changes the learner's own grade, and a button leads back.
 
 Nadia leads the whole site. She grows up with the chosen grade, from grade 1 to grade 12.
 
@@ -27,6 +28,8 @@ This is a design draft that has not yet been tried in classrooms.
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
 | `images/preview.jpg`, `favicon.*`, `apple-touch-icon.png` | Link preview picture for chat apps, and the site icon |
 | `curriculum/life-as-a-cybersecurity-professional.md` | Plan and teacher guide for Nadia’s day |
+| `play.js` | The 20 simulations and the plain meanings of technical words |
+| `curriculum/play-lab.md` | Why the Play lab works the way it does, with sources and notes for teachers |
 | `app.js`, `style.css`, `index.html` | The site |
 
 ## Add a news story
@@ -47,6 +50,12 @@ The outcome codes in `challenges.js`, `practice.js` and `day.js` make the links.
 News lessons happen in class, so the site cannot detect them and they do not count.
 
 If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had achieved it will need to do the new activity too.
+
+Simulations in the Play lab are warm-ups. They never tick an outcome and are not needed for one. Their `codes` only show what they prepare a learner for.
+
+## Explain a technical word
+
+Add it to `WORDS` in `play.js`, with a plain meaning and a comparison. The site then underlines its first use in each passage, and a tap explains it. In a script, use `gloss(text)` in place of `esc(text)` to turn this on. Never use it inside a button.
 
 ## Publish a change
 
