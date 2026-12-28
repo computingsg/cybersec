@@ -63,7 +63,7 @@ figure img{width:100%;height:auto;display:block;border-radius:var(--round)}
 .builds{background:var(--tint);border-radius:var(--round);padding:12px 18px;margin-top:16px;font-size:16px}
 .goals{list-style:none;padding:0;margin:4px 0}
 .scene{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin:32px 0}
-.scene>img{width:100%;height:auto;border-radius:var(--round)}
+.pic img{width:100%;height:auto;border-radius:var(--round)}
 .scene h3{margin:2px 0 6px;font-size:26px}
 footer{font-size:15px;color:var(--soft)}
 @media(max-width:900px){
@@ -86,42 +86,14 @@ footer{font-size:15px;color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Print book */
-@page{size:A4;margin:18mm 17mm 20mm;@bottom-center{content:counter(page);font:10pt Barlow,sans-serif;color:#4a5769}}
-@page cover{margin:0;@bottom-center{content:none}}
+/* Printing the web page. The PDF book has its own look, in print.css. */
 @media print{
  :root{color-scheme:light}
- body{font-size:10.5pt;line-height:1.5}
- .layout{display:block;max-width:none;padding:0}
- #contents{position:static;max-height:none;overflow:visible;padding:0;break-after:page;font-size:11.5pt}
- html:not(.print) #contents,.back,.get,.get+.small{display:none}
- #contents a{display:flex;align-items:baseline;gap:6px;color:inherit;padding:3.5pt 0}
- #contents i{flex:1;border-bottom:1.5px dotted #8a97a6}#contents em{font-style:normal}
- .part{font-size:10.5pt;color:var(--soft)}
- .cover{page:cover;break-after:page;height:297mm;padding:38mm 20mm 20mm;print-color-adjust:exact}
- .cover h1{font-size:64pt}.cover .sub{font-size:17pt;max-width:140mm;margin:0}
- .faces{margin:26mm 0 30mm}.faces img{width:36mm}
- .chapter{break-before:page;padding:0;margin:0;border:0}#start{break-before:auto}
- h2{font-size:28pt}.chapter>h2~h2,.chapter>h3{font-size:16pt;margin:18pt 0 4pt}
- h4{font-size:10.5pt;margin:11pt 0 2pt}
- .lead{font-size:13pt}
+ body{font-size:10.5pt}
+ .layout{display:block;padding:0}
+ #contents,.back,.get,.get+.small{display:none}
+ .chapter,.act{break-before:page}
  h1,h2,h3,h4{break-after:avoid}
- table{font-size:9.5pt;line-height:1.4}th,td{padding:4.5pt 7pt}td{height:auto}.data table{font-size:9pt}
- thead{display:table-header-group}tr,blockquote,figure,pre,.term,.answer,.builds{break-inside:avoid}
- #answers .answer{break-inside:auto}
- p,li{orphans:3;widows:3}
- .wide{overflow:visible;margin:7pt 0;padding-right:1px}
- #contents ul{max-width:none}
- pre{font-size:8pt;white-space:pre-wrap;background:#eef5f9;color:#0f1b2d;padding:7pt 10pt;overflow:visible}
- .small,.eyebrow,figcaption,footer{font-size:9pt}
- .act{break-before:page;margin:0;padding-top:12pt}.act h3{font-size:22pt}.why{font-size:11.5pt}.flag{width:46pt}
- .act.extra{break-before:auto;margin-top:22pt}.act.extra>header{break-inside:avoid;break-after:avoid}
- #learn a[data-u]::after{content:" " attr(data-u);display:block;font-size:7.5pt;color:var(--soft);overflow-wrap:anywhere}
- .sim{grid-template-columns:54mm 1fr;gap:7mm;margin:9pt 0}
- .sim figure img{max-height:88mm;object-fit:contain;object-position:left top}
- .items,.builds{font-size:9.5pt}.items{margin:4pt 0}
- .answer{margin:8pt 0}.answer summary{list-style:none;padding:5pt 10pt 0;min-height:0}.answer>div{padding:0 10pt 4pt}
- .scene{break-inside:avoid;grid-template-columns:42mm 1fr;gap:6mm;margin:14pt 0}.scene h3{font-size:15pt}
- .story{break-inside:avoid}
- .sheet~.sheet{break-before:page}.sheet td{height:34pt}.sheet blockquote{font-size:11.5pt;padding:12pt 18pt}
+ tr,blockquote,figure,.answer,.builds,.scene{break-inside:avoid}
+ pre{white-space:pre-wrap}
 }

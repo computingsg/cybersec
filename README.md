@@ -63,12 +63,13 @@ Add it to `WORDS` in `play.js`, with a plain meaning and a comparison. The site 
 
 ## Change the teachers’ guide
 
-Edit `guide/book.md` for the chapters, or `guide/activities.js` for the notes on each activity. Then run `node guide/build.js`. It makes the web book and the PDF again. It needs Node with Playwright, and `pdftotext`.
+Edit `guide/book.md` for the chapters, or `guide/activities.js` for the notes on each activity. Then run `node guide/build.js`. It makes the web book and the PDF again. It needs Node with Playwright, and Python with `pypdf` and `segno` (`pip install pypdf segno`).
 
 - Do not edit `guide/index.html`. The next build replaces it.
 - Tasks, answers, outcomes, words, stories and guiding questions come from the site’s own files. Run the build again after you change any of those.
 - A new activity needs notes in `activities.js`. The build stops if they are missing, or if a typed answer does not match the site.
 - If a simulation looks different, run `node guide/build.js --shots` to take its pictures again.
+- The PDF has its own look, in `guide/print.css`. It follows the H2, G3 and G0 Computing books: numbered banners, a running header, page numbers in the colour of the part, tabs, page references, QR codes and bookmarks. The build warns you if an activity no longer fits its one or two pages.
 - If you change `guide.css`, raise its `?v=` number in `build.js`.
 
 To link to one activity, use `https://computing.sg/cybersec/#open-` and its id, such as `#open-b2-scams`.
