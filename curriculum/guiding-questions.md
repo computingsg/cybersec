@@ -44,7 +44,7 @@ Questions work when the learner can reason their way to the answer from what is 
 
 Nadia's day is unchanged. She already thinks aloud after each choice.
 
-In the Play lab, the first “I’m stuck” nudge is now a question in 18 of the 20 simulations. The second nudge is still a plain direction, and the third tap still shows how it is done.
+In the Play lab, the first “I’m stuck” nudge is a question in 19 of the 20 simulations. The second nudge is still a plain direction, and the third tap still shows how it is done.
 
 ## What the evidence says
 
