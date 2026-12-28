@@ -284,3 +284,6 @@ blockquote p{margin:0;font-size:22px;line-height:1.35;font-weight:500}blockquote
 }
 .crowd .art{width:100%;height:auto}
 .goals .word{padding:0;font-weight:inherit;color:inherit;text-decoration:underline dotted 2px;text-decoration-color:var(--blue)}
+/* Guiding questions */
+.coach:not(:empty){margin:14px 0}.coach .ask{font-size:20px;font-weight:500;margin:0 0 8px}.coach>.quiet{margin:0}.coach .tries{margin-bottom:4px}
+#hint:has(p),#recall:not(:empty),#transfer:not(:empty){border-left:5px solid var(--sun);background:var(--tint);border-radius:0 8px 8px 0;padding:14px 18px}

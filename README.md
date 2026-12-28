@@ -24,6 +24,7 @@ This is a design draft that has not yet been tried in classrooms.
 | `stories.js` | News stories, mapped to grade bands and outcomes |
 | `challenges.js` | CTF challenges. Add `grade` to one to give it a row for that grade alone |
 | `practice.js` | Ten short activities for outcomes that the CTF game and Nadia’s day do not cover |
+| `coach.js` | Guiding questions for learners who are stuck. `curriculum/guiding-questions.md` explains the method, its source and how to add more |
 | `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
 | `images/preview.jpg`, `favicon.*`, `apple-touch-icon.png` | Link preview picture for chat apps, and the site icon |

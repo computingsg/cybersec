@@ -212,10 +212,10 @@ function bodyOf(c) {
 function draw() {
   const c = C, s = STORIES.find(x => x.id === c.story), won = S.won[c.id];
   $('play-body').innerHTML = `<div class="bar">${s ? flag(c.cat) : ''}<div><h2 id="play-title">${esc(c.title)}</h2><p>${s ? `${gradesOf(c)}, ${points(c)} points. Inspired by: ${esc(s.title)}` : `Grade ${parseInt(c.codes[0])} practice`}</p></div><button type="button" class="quiet" data-act="close" style="margin:0">Close</button></div>
-    <p class="lead">${gloss(c.brief)}</p>${tools(c)}${solved ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(c.codes, c.id)}</div>`}<div id="task">${bodyOf(c)}</div>
+    <p class="lead">${gloss(c.brief)}</p>${tools(c)}${solved ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(c.codes, c.id)}</div><div class="coach" id="recall">${coach.checkHtml(gloss, true)}</div>`}<div id="task">${bodyOf(c)}</div>
     ${c.kind === 'flag' ? `<form id="answer"><label for="flag">Your flag (${esc(c.format)})<input id="flag" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FLAG{...}"></label><button class="go">Submit flag</button></form>` : '<div class="acts"><button type="button" class="go" data-act="check">Check my answer</button></div>'}
     <p class="msg" id="msg" role="status"></p>
-    <div id="hint">${S.hints[c.id] && !won ? `<p><b>Hint:</b> ${esc(c.hint)}</p>` : solved ? '' : `<button type="button" class="quiet" data-act="hint" style="margin:0">Show a hint</button>`}</div>
+    <div class="coach" id="hint" role="group" aria-label="Help with this activity" tabindex="-1">${solved ? '' : coach.helpHtml(gloss)}</div>
     <div id="after">${solved ? debrief(c) : ''}</div>`;
 }
 // The way on after an activity. It stays in the grade on screen, and prefers the same kind of activity.
@@ -225,7 +225,7 @@ const onward = kind => {
   const x = nextUp(kind);
   return x && !x.done ? `<button type="button" class="go" data-act="next">${nextLabel(x)}</button>` : canMoveUp() ? `<button type="button" class="go" data-act="up">Move up to Grade ${+S.home + 1}</button>` : x ? `<button type="button" class="go" data-act="next">${nextLabel(x)}</button>` : '';
 };
-const debrief = c => `<div class="won-box">${c.story ? flag(c.cat) : ''}<h3>${c.story ? 'Flag captured' : 'Practice complete'}</h3><p>${gloss(c.learn)}</p><p><b>Talk about it:</b> ${esc(c.talk)}</p><p><b>Your outcomes now</b></p>${goals(c.codes, c.id, true)}
+const debrief = c => `<div class="won-box">${c.story ? flag(c.cat) : ''}<h3>${c.story ? 'Flag captured' : 'Practice complete'}</h3><p>${gloss(c.learn)}</p><div class="coach" id="transfer">${coach.checkHtml(gloss, false)}</div><p><b>Talk about it:</b> ${esc(c.talk)}</p><p><b>Your outcomes now</b></p>${goals(c.codes, c.id, true)}
   <div class="acts">${c.story ? '<button type="button" class="quiet" data-act="lesson">See the news lesson</button>' : '<button type="button" class="quiet" data-act="close">Back to my outcomes</button>'}${onward(c.story ? 'CTF' : 'Practice')}</div></div>`;
 // The simulation that prepares for an activity: the same question at the same level, or else one that shares an outcome.
 const warmUp = c => TOYS.find(t => t.band === c.band && t.cat === c.cat) || TOYS.find(t => t.band === c.band && t.codes.some(x => c.codes.includes(x)));
@@ -235,14 +235,18 @@ const tools = c => { const t = warmUp(c); return `<div class="help">${t && !solv
 function open(id) {
   C = PLAY.find(c => c.id === id);
   A = C.kind === 'order' ? C.items.map((_, i) => i) : C.items ? C.items.map(() => C.kind === 'sort' ? null : false) : null;
-  solved = false; draw();
+  solved = false; coach.start(C, S.won[id]); draw();
   if (!$('play').open) $('play').showModal();
   $('play').scrollTop = 0;
 }
-function judge(ok, why) {
+function judge(ok, why, tried = true) {
   $('msg').className = 'msg' + (ok ? '' : ' wrong');
   $('msg').textContent = ok ? 'Correct.' : why;
-  if (!ok) return;
+  if (!ok) {
+    // An unfinished answer is not a wrong one, so it needs no help yet.
+    if (tried) { coach.missed(A, C.kind === 'flag' ? norm($('flag').value) : ''); $('hint').innerHTML = coach.helpHtml(gloss); $('hint').scrollIntoView({ block: 'nearest' }); }
+    return;
+  }
   S.won[C.id] = true; record(C.id); solved = true; drawBoard(); drawLearn(); drawDay(); drawMap();
   draw(); $('msg').textContent = 'Correct.';
   $('after').scrollIntoView({ block: 'nearest' });
@@ -250,15 +254,15 @@ function judge(ok, why) {
 function check() {
   const c = C;
   if (c.kind === 'sort') {
-    if (A.includes(null)) return judge(false, 'Place every item first.');
+    if (A.includes(null)) return judge(false, 'Place every item first.', false);
     const n = c.items.filter((x, i) => x[1] === A[i]).length;
-    return judge(n === c.items.length, `${n} of ${c.items.length} are in the right group. Look again.`);
+    return judge(n === c.items.length, `${n} of ${c.items.length} are in the right group.`);
   }
   if (c.kind === 'pick') {
     const need = c.items.filter(x => x[1]).length, right = c.items.filter((x, i) => x[1] && A[i]).length, extra = c.items.filter((x, i) => !x[1] && A[i]).length;
     return judge(right === need && !extra, `You found ${right} of ${need}${extra ? `, and ${extra} of your choices should not be there` : ''}.`);
   }
-  if (c.kind === 'order') return judge(c.answer.every((n, i) => n === A[i]), 'Not in the right order yet. What must happen before anything else?');
+  if (c.kind === 'order') return judge(c.answer.every((n, i) => n === A[i]), 'Not in the right order yet.');
   const cost = c.items.reduce((n, x, i) => n + (A[i] ? x[1] : 0), 0), cut = c.items.reduce((n, x, i) => n + (A[i] ? x[2] : 0), 0);
   judge(cost <= c.budget && cut === c.target, cost > c.budget ? 'That is over budget.' : 'A better set of controls fits this budget.');
 }
@@ -398,7 +402,13 @@ $('play').onclick = async e => {
     } catch (err) { out.textContent = 'This browser cannot compute hashes here. Open the site over https.'; }
   } else if (d.act === 'close') $('play').close();
   else if (d.act === 'check') check();
-  else if (d.act === 'hint') { if (!S.won[C.id]) { S.hints[C.id] = true; save(); } $('hint').innerHTML = `<p><b>Hint:</b> ${gloss(C.hint)}</p>`; }
+  else if (d.coach) {
+    const [act] = d.coach.split(':'), box = b.closest('.coach').id;
+    if (act === 'hint' || act === 'tell') { S.hints[C.id] = true; save(); }
+    coach.press(d.coach);
+    $(box).innerHTML = box === 'hint' ? coach.helpHtml(gloss) : coach.checkHtml(gloss, box === 'recall');
+    ($(box).querySelector(`[data-coach="${d.coach}"]`) || $(box).querySelector('button') || $(box)).focus();
+  }
   else if (d.toy) { if (solved) $('play').close(); openToy(d.toy); }
   else if (d.act === 'lesson') {
     const story = C.story, band = C.band;
@@ -413,8 +423,8 @@ $('play').oninput = e => { if (e.target.id === 'shift') { $('by').textContent = 
 $('play').onsubmit = e => {
   e.preventDefault();
   const v = $('flag').value;
-  if (!norm(v)) return judge(false, 'Type an answer first.');
-  judge(fnv(v) === C.hash, 'That is not the flag. Check the evidence again.');
+  if (!norm(v)) return judge(false, 'Type an answer first.', false);
+  judge(fnv(v) === C.hash, 'That is not the flag yet.');
 };
 
 // Play lab: the map, and one simulation at a time in its own window.
