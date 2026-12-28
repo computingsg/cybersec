@@ -1,3 +1,9 @@
+/* Barlow is served from this site (SIL Open Font License, fonts/OFL-barlow.txt), so no visit is reported to a font service. */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--ok:light-dark(#116b3a,#7fd8a4);--bg:light-dark(#fff,#0b1828);--ink:light-dark(#0f1b2d,#f2f5f8);--soft:light-dark(#4a5769,#b6c2cf);--line:light-dark(#cbd6df,#38495d);--head:light-dark(#b9d6e3,#10294a);--head-ink:light-dark(#0f1b2d,#fff);--blue:light-dark(#0b4ea2,#8fc1ff);--fill:light-dark(#16305c,#2a69b8);--red:light-dark(#c8202f,#ff8a8f);--tint:light-dark(#eef5f9,#11243a);--sun:#ffd21f;--round:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -16,6 +22,9 @@ button,select,input{font:inherit;font-size:16px;color:inherit;min-height:44px;bo
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{background:var(--head);color:var(--head-ink)}
+#start{background:var(--head);color:var(--head-ink);padding-top:20px}#start .grades{margin-top:0}header:has(+ #start:not([hidden])){padding-bottom:0}
+/* Words for screen readers only. */
+.sr{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;background:none!important}
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .for-teachers{order:1;color:inherit;font-weight:600;padding:10px 0}
 .toggle{display:flex;background:light-dark(#fff,#0c1a2b);border:2px solid light-dark(#10151c,#fff);border-radius:8px;overflow:hidden;color:var(--ink)}
@@ -225,7 +234,7 @@ blockquote p{margin:0;font-size:22px;line-height:1.35;font-weight:500}blockquote
 .lock{display:grid;justify-items:center}.lock i{width:92px;height:62px;border:15px solid #5b6b80;border-bottom:0;border-radius:50px 50px 0 0}
 .lock div{display:flex;gap:6px;background:#e0a800;border-radius:16px;padding:20px 16px}
 .lock button{width:50px;height:64px;padding:0;border:0;background:#0f1b2d;color:#fff;font:700 36px "Barlow Condensed",sans-serif}
-.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;list-style:none;padding:0}
 .door{border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px}.door b{color:#0f1b2d;font-size:16px}
 .leaf{display:grid;place-items:center end;width:100%;max-width:110px;height:140px;background:currentColor;border:5px solid #16305c;border-bottom-width:0;border-radius:10px 10px 0 0;transform-origin:left;transition:transform .5s}
 .leaf em{margin-right:6px;width:28px;height:28px;border-radius:50%;background:#16305c;color:#fff;font:700 18px/28px Barlow,sans-serif}

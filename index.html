@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Cyber news pathway</title>
-<meta name="claude:search" content="Cybersecurity learning site for school grades 1 to 12, led by recent news. A play lab of 20 small simulations explains one idea and one word at a time. A toggle also opens a learning pathway, with outcomes and a news lesson for each grade, a simulated capture the flag (CTF) game of 25 challenges, and a first-person day in which Nadia, a student who grows up from grade 1 to grade 12, imagines her future job as a cybersecurity professional. Bright signal-flag look with photographs.">
+<meta name="claude:search" content="Cybersecurity learning site for school grades 1 to 12, led by recent news. A play lab of 20 small simulations explains one idea and one word at a time. A toggle also opens a learning pathway, with outcomes and a news lesson for each grade, a simulated capture the flag (CTF) game of 25 challenges, a first-person day in which Nadia, a student who grows up from grade 1 to grade 12, imagines her future job as a cybersecurity professional, and a portfolio file that the student keeps. Bright signal-flag look with photographs.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn cyber safety from real news, grades 1 to 12: a learning pathway, a capture the flag game, and a day in the life of a cybersecurity professional.">
+<meta name="description" content="Learn cyber safety from real news, grades 1 to 12: small simulations, a learning pathway, a capture the flag game, a day in the life of a cybersecurity professional, and a portfolio you keep.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ComputingSG">
 <meta property="og:title" content="Cyber news pathway">
-<meta property="og:description" content="Learn cyber safety from real news, grades 1 to 12: a learning pathway, a capture the flag game, and a day in the life of a cybersecurity professional.">
+<meta property="og:description" content="Learn cyber safety from real news, grades 1 to 12: small simulations, a learning pathway, a capture the flag game, a day in the life of a cybersecurity professional, and a portfolio you keep.">
 <meta property="og:url" content="https://computing.sg/cybersec/">
 <meta property="og:image" content="https://computing.sg/cybersec/images/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,9 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cyber news pathway: Nadia, an AI-generated student, in grades 1, 5, 8 and 12">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="band">
@@ -39,9 +37,12 @@
     </div>
   </div>
   <div id="trail"></div>
+</header>
+<!-- The grade picker. On a first visit it is the main content of the page, so app.js gives it that role. -->
+<div class="band" id="start">
   <fieldset class="grades" id="picker"><legend id="picker-title"></legend><p id="picker-note"></p><div id="grades"></div>
     <div id="start-file"><label for="start-open">Been here before? Open my portfolio file</label><input id="start-open" type="file" accept=".html,text/html"><p id="start-msg" class="msg" role="status"></p></div></fieldset>
-</header>
+</div>
 
 <main id="play-lab" hidden>
   <section class="sea" aria-labelledby="lab-title">
@@ -136,22 +137,24 @@
 <footer class="band foot">
   <h2 id="teachers">For teachers</h2>
   <p>The <a href="guide/">teachers’ guide</a> explains every activity: its purpose, how to think it through, the answer, other ways to teach it and what may go wrong. It also has lesson plans, books, websites and communities. You can read it here or <a href="guide/teachers-guide.pdf">download the PDF book</a>.</p>
-  <p>Progress is saved only in this browser, unless the student saves a portfolio file. News facts were checked on the date shown with each story.</p>
+  <p>Progress is saved only in this browser, unless the student saves a portfolio file. Nothing a student does or writes is sent anywhere. Cloudflare, which delivers this site, counts page visits without cookies.</p>
+  <p>News facts were checked on the date shown with each story. Found a mistake? Write to <a href="mailto:hello@computing.sg">hello@computing.sg</a>.</p>
   <p>Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana).</p>
+  <p>© 2026 ComputingSG. A community guide, not official advice. Text and pictures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Code: <a href="https://github.com/computingsg/cybersec/blob/main/LICENSE-CODE.txt">MIT</a>.</p>
 </footer>
 
 <dialog id="lab" aria-labelledby="toy-title"><div id="toy-body"></div></dialog>
 <dialog id="word" aria-label="What this word means"><div id="word-body"></div></dialog>
 <dialog id="play" aria-labelledby="play-title"><div id="play-body"></div></dialog>
 
-<script src="outcomes.js?v=2"></script>
-<script src="stories.js?v=2"></script>
-<script src="challenges.js?v=6"></script>
-<script src="practice.js?v=4"></script>
+<script src="outcomes.js?v=3"></script>
+<script src="stories.js?v=3"></script>
+<script src="challenges.js?v=7"></script>
+<script src="practice.js?v=5"></script>
 <script src="day.js?v=2"></script>
-<script src="play.js?v=2"></script>
-<script src="coach.js?v=3"></script>
+<script src="play.js?v=3"></script>
+<script src="coach.js?v=4"></script>
 <script src="folio.js?v=1"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

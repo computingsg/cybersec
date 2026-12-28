@@ -4,7 +4,7 @@ const GRADES = {
   "1": {
     "A": [
       "Tell a trusted adult when something on a screen feels wrong, without fear of blame.",
-      "Treat other people’s devices and accounts as their belongings."
+      "Treat other people’s devices and accounts as theirs. Ask before you use them."
     ],
     "K": [
       "Name things that are private, and who may know them.",
@@ -38,7 +38,7 @@ const GRADES = {
     ],
     "K": [
       "Give examples of proving who you are: something you know, have or are.",
-      "Know that banks, hospitals and schools keep information on computers that people work to protect."
+      "Know that banks, hospitals and schools keep facts about us on computers. People work to keep them safe."
     ],
     "S": [
       "Make a long passphrase you can remember, and keep it private.",
@@ -48,7 +48,7 @@ const GRADES = {
   },
   "4": {
     "A": [
-      "Question surprising messages and headlines before believing or forwarding them.",
+      "Stop and question a surprising message or headline before you believe it or pass it on.",
       "Own up to a mistake quickly, because early reporting limits harm."
     ],
     "K": [
@@ -78,12 +78,12 @@ const GRADES = {
   },
   "6": {
     "A": [
-      "Weigh convenience against safety.",
-      "Help younger children and older relatives respectfully."
+      "Weigh what is easy against what is safe.",
+      "Help younger children and older relatives, and do it with respect."
     ],
     "K": [
-      "Describe how a device, an app and a company’s server connect, and where information could be exposed.",
-      "Explain keeping data secret, correct and available, with everyday examples."
+      "Describe how a device, an app and a company’s server are joined, and where someone could see the data.",
+      "Explain why data should stay secret, stay correct and be there when needed. Give everyday examples."
     ],
     "S": [
       "Back up and restore a file, and install an update.",

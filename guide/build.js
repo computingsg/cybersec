@@ -32,7 +32,7 @@ const inline = s => esc(s)
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g, '<i>$1</i>');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const list = (tag, items) => `<${tag}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>`;
-const table = (head, rows, cls = '') => `<div class="wide ${cls}"><table><thead><tr>${head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(head[i] || '')}">${c.html || inline(c)}${PRINT && c.match ? [...c.matchAll(/\]\((https?:[^)]+)\)/g)].map(u => `<small class="u">${esc(u[1].replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</small>`).join('') : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (head, rows, cls = '') => `<div class="wide ${cls}"${!PRINT && cls.includes('data') ? ' tabindex="0"' : ''}><table><thead><tr>${head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(head[i] || '')}">${c.html || inline(c)}${PRINT && c.match ? [...c.matchAll(/\]\((https?:[^)]+)\)/g)].map(u => `<small class="u">${esc(u[1].replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</small>`).join('') : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const flag = cat => `<svg class="flag" viewBox="-1 -1 62 42" aria-hidden="true">${FLAGS[cat]}<path fill="none" stroke="#10151c" stroke-width="1.5" d="M0 0h60v40H0z"/></svg>`;
 let PRINT = false; // true while the print book is being made
 const QR = {};
@@ -99,8 +99,8 @@ function answer(c, note) {
 }
 function evidence(c) {
   let h = '';
-  if (c.cipher) h += `<pre>${esc(c.cipher)}</pre>`;
-  if (c.log) h += `<pre>${esc(c.log.join('\n'))}</pre>`;
+  if (c.cipher) h += `<pre tabindex="0">${esc(c.cipher)}</pre>`;
+  if (c.log) h += `<pre tabindex="0">${esc(c.log.join('\n'))}</pre>`;
   if (c.table) h += table(c.table.head, c.table.rows, c.table.rows.length > 8 ? 'data long' : 'data');
   if (c.notices) h += `<ol type="A">${c.notices.map(n => `<li>${esc(n)}</li>`).join('')}</ol><p class="small">Published SHA-256 hash: <code class="hash">${c.published}</code></p>`;
   if (c.kind === 'budget') h += table(['Control', 'Cost', 'Risk removed'], c.items.map(x => x.map(String)), 'data');
@@ -150,10 +150,12 @@ function stopPage(band, cat) {
 function extraPage(c) {
   const n = EXTRA[c.id]; if (!n) stop('no notes for ' + c.id);
   const no = actNo(c.band, CATS.length + extras(c.band).indexOf(c)), kind = c.grade ? `Grade ${c.grade} CTF challenge` : `Practice for grade ${[...new Set(c.codes.map(x => parseInt(x)))].join(' and ')}`;
-  if (PRINT) return `<article class="act${c.grade ? '' : ' extra'}" id="${anchor(c)}" style="page:${anchor(c)}">${tabs(c.band, 'more')}
+  // A practice with long notes (two: true in activities.js) is set out on two pages, like a grade 12 challenge.
+  const two = c.grade || n.two;
+  if (PRINT) return `<article class="act${two ? '' : ' extra'}" id="${anchor(c)}" style="page:${anchor(c)}">${tabs(c.band, 'more')}
   <header><span class="no">${no}</span><div><h3>${esc(c.title)}</h3><p>${kind}</p></div>${c.cat ? flag(c.cat) : ''}</header>
   <p class="why">${inline(n.why)}</p><div class="task"><div><p>${esc(c.brief)}</p>${evidence(c)}</div><aside>${try_(c.id, 'Open the activity')}</aside></div>
-  ${c.grade ? `<section class="step"><h4>Talk about it</h4><p>${esc(c.talk)}</p></section>${builds(c)}<div class="notes">${tabs(c.band, 'more')}<h3>Teaching notes: ${esc(c.title)}</h3>${teach(c, n)}${n.more ? `<h4>Go further</h4><p>${inline(n.more)}</p>` : ''}</div>` : `${teach(c, n)}${talk(c, n)}${builds(c)}`}</article>`;
+  ${two ? `<section class="step"><h4>Talk about it</h4><p>${esc(c.talk)}</p></section>${builds(c)}<div class="notes">${tabs(c.band, 'more')}<h3>Teaching notes: ${esc(c.title)}</h3>${teach(c, n)}${n.more ? `<h4>Go further</h4><p>${inline(n.more)}</p>` : ''}</div>` : `${teach(c, n)}${talk(c, n)}${builds(c)}`}</article>`;
   return `<article class="act extra" id="${anchor(c)}">
   <header>${c.cat ? flag(c.cat) : ''}<div><p class="eyebrow">${no} · ${kind}</p><h3>${esc(c.title)}</h3></div></header>
   <p class="why"><b>Why it matters:</b> ${inline(n.why)}</p><p>${esc(c.brief)}</p>${evidence(c)}<p>${try_(c.id, 'Open the activity')}</p>
@@ -161,7 +163,7 @@ function extraPage(c) {
 }
 const extras = b => [...PRACTICE, ...CHALLENGES.filter(c => c.grade)].filter(c => c.band === b);
 const bandActs = b => [...CATS.map(cat => ({ id: `a-${b}-${cat}`, title: TOYS.find(t => t.band === b && t.cat === cat).title, html: stopPage(b, cat) })),
-  ...extras(b).map(c => ({ id: anchor(c), title: c.title, html: extraPage(c) }))];
+  ...extras(b).map(c => ({ id: anchor(c), title: c.title, two: !!(c.grade || EXTRA[c.id].two), html: extraPage(c) }))];
 
 // ---------- Directives in book.md ----------
 function directive(line) {
@@ -219,9 +221,18 @@ const page = () => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A plain guide for teachers: how to teach cybersecurity to grades 1 to 12 with the Cyber news pathway, activity by activity.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
-<link rel="stylesheet" href="guide.css?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ComputingSG">
+<meta property="og:title" content="Cyber news pathway: teachers’ guide">
+<meta property="og:description" content="A plain guide for teachers: how to teach cybersecurity to grades 1 to 12 with the Cyber news pathway, activity by activity.">
+<meta property="og:url" content="${SITE}guide/">
+<meta property="og:image" content="${SITE}images/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber news pathway: Nadia, an AI-generated student, in grades 1, 5, 8 and 12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="guide.css?v=4">
 </head>
 <body>
 <!-- Made by guide/build.js. Edit book.md or activities.js, not this file. -->
@@ -242,7 +253,7 @@ ${chapters.map(c => `<section class="chapter" id="${c.id}"><p class="eyebrow num
 ${c.body}
 </section>`).join('\n')}
 <!--/email_off-->
-<footer><p>Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p><p><a href="#contents">Back to contents</a> · <a href="../">Open the site</a></p></footer>
+<footer><p>Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p><p>© 2026 ComputingSG. A community guide, not official advice. Text and pictures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Code: <a href="https://github.com/computingsg/cybersec/blob/main/LICENSE-CODE.txt">MIT</a>. Found a mistake? Write to <a href="mailto:hello@computing.sg">hello@computing.sg</a>.</p><p><a href="#contents">Back to contents</a> · <a href="../">Open the site</a></p></footer>
 </main>
 </div>
 <script>
@@ -264,6 +275,8 @@ const DARK_LOGO = 'data:image/svg+xml;base64,' + Buffer.from(LOGO.replace(/#ffff
 // A page style for each chapter and activity: its name in the running header, and the page number on the colour of its part.
 const pageStyle = (name, left, colour) => `@page ${name}{@top-left{content:"${left.replace(/"/g, '\\"')}"}@bottom-right{background:${colour}}}`;
 const banner = c => `<header class="banner${PICTURES[c.id] ? '' : ' plain'}"><span class="no">${c.no}</span><div><p>Part ${c.part + 1}: ${c.name}</p><h2>${esc(c.title)}</h2></div>${PICTURES[c.id] ? `<img src="../images/${PICTURES[c.id]}.webp" alt="">` : ''}</header>`;
+// A PDF bookmark needs a place that some link points to. Short chapters have no “In this chapter” list, so they get unseen links.
+const dests = c => { const h = [...c.body.matchAll(/<h2 id="([^"]+)">/g)]; return c.band || c.id === 'nadia' || inside(c) || h.length < 2 ? '' : `<span class="dests" aria-hidden="true">${h.map(x => `<a href="#${x[1]}" tabindex="-1"></a>`).join('')}</span>`; };
 const inside = c => { const h = [...c.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]; return c.band || h.length < 4 ? '' : `<nav class="inside"><b>In this chapter</b><ul>${h.map(x => `<li><a href="#${x[1]}">${x[2]}</a></li>`).join('')}</ul></nav>`; };
 function printBook(pages) {
   PRINT = true;
@@ -285,7 +298,7 @@ ${[[2, 14, 196, 40], [5, 62, 164, 46], [8, 107, 122, 52], [11, 147, 66, 56]].map
 <section class="front"><h2>Contents</h2><div class="toc">${toc}</div></section>
 <section class="front" id="find"><h2>Find an activity</h2><p>Read across for one question at every age, or down for everything in one grade band.</p>${finder}<div class="lists"><div><h3>Short practice</h3>${some(/^a-p-/)}</div><div><h3>Grade 12 challenges</h3>${some(/^a-g12-/)}</div><div><h3>Scenes in Nadia’s day</h3>${scenes}</div></div>
 <h3>How each activity is set out</h3><ul class="key"><li style="--c:#0b4ea2"><b>First page: with students</b><span>The simulation, the challenge and a question to discuss. The answers are not on it, so you can show or copy it. The picture and “One way through” do show how to finish the simulation.</span></li><li style="--c:#16305c"><b>Second page: for you</b><span>The reasoning, the answer, questions for a stuck student, what may go wrong, and another way to teach it.</span></li><li style="--c:#ffd21f"><b>New word</b><span>One technical word for each simulation, with a comparison.</span></li><li style="--c:#0f766e"><b>Answer</b><span>Checked against the site when this book was made.</span></li><li style="--c:#64748b"><b>QR code</b><span>Scan it to open that activity on a phone or tablet.</span></li></ul></section>
-${chs.map(c => `<section class="chapter" id="${c.id}" style="page:c-${c.id};--part:${COLOURS[c.part]}">${banner(c)}<p class="lead">${inline(c.lead)}</p>${inside(c)}${c.body}${c.id === 'sources' ? '<p class="end">Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p>' : ''}</section>`).join('\n')}
+${chs.map(c => `<section class="chapter" id="${c.id}" style="page:c-${c.id};--part:${COLOURS[c.part]}">${banner(c)}<p class="lead">${inline(c.lead)}</p>${inside(c)}${dests(c)}${c.body}${c.id === 'sources' ? '<p class="end">Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p><p class="end">© 2026 ComputingSG. A community guide, not official advice. Text and pictures: CC BY-NC-SA 4.0. Code: MIT.</p>' : ''}</section>`).join('\n')}
 </body></html>`;
   PRINT = false;
   const marks = [[0, 'Contents', 2], [0, 'Find an activity', at('find')]];
@@ -294,7 +307,7 @@ ${chs.map(c => `<section class="chapter" id="${c.id}" style="page:c-${c.id};--pa
     marks.push([1, `${c.no}  ${c.title}`, at(c.id)]);
     if (c.band) acts(c.band).forEach((a, i) => marks.push([2, `${actNo(c.band, i)}  ${a.title}`, at(a.id)]));
     else if (c.id === 'nadia') DAY.forEach(d => marks.push([2, `${d.time}  ${d.title}`, at('s-' + d.id)]));
-    else if (inside(c)) [...c.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].forEach(x => marks.push([2, x[2].replace(/&amp;/g, '&'), at(x[1])]));
+    else { const h = [...c.body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]; if (h.length > 1) h.forEach(x => marks.push([2, x[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'), at(x[1])])); }
   });
   // On paper a link cannot be tapped, so links inside the text also give the page.
   // The reference is set like the words around it: "(page 15)" in a sentence, "p. 15" in a table or list, where space is short.
@@ -331,9 +344,9 @@ let count = 0;
     }
     const lost = [...made.html.matchAll(/href="#([\w-]+)"/g)].map(m => m[1]).filter(id => !pages[id]);
     if (lost.length) stop('links to nowhere: ' + [...new Set(lost)].join(', '));
-    // Every simulation has two pages, like every grade 12 challenge. A short practice has one.
+    // Every simulation has two pages, like every grade 12 challenge and every practice marked two. Any other practice has one.
     const starts = [1, 2, 3, 4].flatMap(b => [...bandActs(b), { id: b < 4 ? 'band' + (b + 1) : 'nadia' }]);
-    starts.forEach((a, i) => { const want = /^a-(\d|g12)-/.test(a.id) ? 2 : 1, n = a.title && pages[starts[i + 1].id] - pages[a.id]; if (a.title && n !== want) console.warn(`${a.title} takes ${n} pages, not ${want}`); });
+    starts.forEach((a, i) => { const want = /^a-\d-/.test(a.id) || a.two ? 2 : 1, n = a.title && pages[starts[i + 1].id] - pages[a.id]; if (a.title && n !== want) console.warn(`${a.title} takes ${n} pages, not ${want}`); });
     python(['finish', pdf], { title: 'Cyber News Pathway: Teachers’ Guide', subject: 'How to teach cybersecurity to grades 1 to 12 with real news', marks: made.marks });
   } finally { fs.rmSync(tmp, { force: true }); await browser.close(); }
   fs.writeFileSync(path.join(__dirname, 'index.html'), page());

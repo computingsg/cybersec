@@ -16,7 +16,7 @@ Open the module at [computing.sg/cybersec](https://computing.sg/cybersec/#day).
 
 ## How the day works
 
-In the day she imagines, Nadia is grown up and trained, and she has no fixed hours. Tell younger students that children do not do this work at night. An alert wakes her at 02:40, she hands over and sleeps, and she starts again at 10:30. Each scene has five parts: her thoughts, the evidence on her screen (from grade 4), a decision, her reasoning about each option, and one thing students can do themselves. Students can try every option, and nothing is scored.
+In the day she imagines, Nadia is grown up and trained, and she has no fixed hours. Tell younger students that children do not do this work at night. An alert wakes her at 02:40, she hands over and sleeps, and she starts again at 10:30. Each scene has five parts: her thoughts, the evidence on her screen (from grade 4), a decision, her reasoning about each option, and one thing students can do themselves. Students can try every option to read her reasoning, and nothing is scored. A scene is finished when the first choice of a visit is the sound one, so a student who chose something else reads why and tries again.
 
 The story changes with the grade. Grades 1–3 get five short scenes, grades 4–6 get nine, and grades 7–12 get all ten. Grades 10–12 also get a professional’s task in each scene.
 

@@ -25,7 +25,7 @@ Five questions return in every grade band. The situation grows, and so does the 
 | Is it really you? | Beat the guessing robot (password) | One key, five doors (two-step login) | The fake login page (passkey) | The copied ticket (session) |
 | Who can see it? | The bear that remembers (private) | The leaky box (data breach) | Postcard or envelope (encryption) | Fingerprint machine (hash) |
 | Is it a trick? | Pop the tricks (scam) | Think like a trickster (phishing) | Link X-ray (domain) | Follow the money (anomaly) |
-| What if it breaks? | Stop the bug (update) | Shields and spare copies (backup) | Wall, gate and shields (firewall) | One hundred attacks (risk) |
+| What if it breaks? | Stop the virus (update) | Shields and spare copies (backup) | Wall, gate and shields (firewall) | One hundred attacks (risk) |
 | How do we know? | The noisy pop-up (pop-up) | How a rumour grows (source) | Night at the library (log) | Was it Omar? (attribution) |
 
 The three grades in a band share the same five simulations.

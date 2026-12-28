@@ -70,7 +70,7 @@ const COACH = {
       { q: 'You know the bank’s real address. How could you use it as a ruler?', a: [['Compare every address in the message with it', 1, 'Yes. Do any of them match it exactly?'], ['Check that the word “harbour” appears', 0, 'Could a scammer type the word “harbour” too?']] },
       { q: 'Which would a real bank never need from you in a message?', a: [['My password and one-time code', 1, 'Right. And why might this message also want you to rush?'], ['A visit to a branch', 0, 'What could someone do with what the message asks you to send?']] }
     ],
-    miss: { 1: 'This line repeats real news. Does it ask you for anything?', 5: 'Could you check this without using the message? Does it ask you for anything?', 0: 'Put this address beside harbourbank.example. What is different?', 3: 'Put this address beside harbourbank.example. What is different?' },
+    miss: { 1: 'This line repeats real news. Does it ask you for anything?', 5: 'Could you check this without using the message? Does it ask you for anything?' },
     tell: 'Test each line in turn. Is an address different from harbourbank.example? Does it rush you? Does it ask for a secret? A line that only states a fact, even a true one, is not a giveaway.',
     check: { q: 'A text about a real parcel delay has a link. What is the safest way to check?', a: [['Open the delivery company’s app myself', 1, 'Yes. You chose the road, not the message.'], ['Tap the link to see if it looks real', 0, 'Who chose where that link goes?'], ['Reply and ask if it is real', 0, 'Who would be answering you?']] }
   },
@@ -91,6 +91,33 @@ const COACH = {
     miss: { 1: 'Has anyone published how it happened? Or is this a question still waiting for an answer?', 5: 'Is this a claim, or a question nobody has answered?', 2: 'Who said this, and what evidence did they give?', 4: 'Does “definitely” come with any evidence?' },
     tell: 'Look at the shape of each statement. A number or date from the bank is confirmed. A “how” or “whether” is a question without a published answer. A quotation that blames someone without evidence is a guess.',
     check: { q: 'A friend says, “The school website is down, so we were hacked.” Which part is known?', a: [['The website is down', 1, 'Yes. The reason still needs evidence.'], ['We were hacked', 0, 'What else could take a website down?']] }
+  },
+  'p-5k1': {
+    ask: [
+      { q: 'The thief has the password. What does a second step ask for that the thief lacks?', a: [['Something Sam has or is, like a phone or a fingerprint', 1, 'Yes. Which accounts ask for something like that?'], ['The password again', 0, 'If the thief typed it once, can the thief type it twice?']] },
+      { q: 'The name of Sam’s pet is on Sam’s public page. Is it a good second lock?', a: [['No, the thief can look it up', 1, 'Right. A second step must be something a stranger cannot find.'], ['Yes, it is a second question', 0, 'Who can read a public page?']] }
+    ],
+    miss: { 3: 'What does the thief already know? Does typing it twice need anything new?', 4: 'Where could the thief find the pet’s name?', 1: 'Where does the code arrive? Does the thief hold Sam’s phone?', 2: 'Can the thief bring Sam’s finger?' },
+    tell: 'For each account, list what it asks for. Cross out anything the thief already has or can look up. If something is left that only Sam has or is, the thief is stopped.',
+    check: { q: 'A “helper” phones and asks Sam to read out the code on Sam’s phone. What happens if Sam does?', a: [['The second lock opens for the caller', 1, 'Yes. A code that you pass on protects nobody.'], ['Nothing, the code is only numbers', 0, 'What could the caller type into the login page next?']] }
+  },
+  'p-5s1': {
+    ask: [
+      { q: 'What is a torch app for?', a: [['Making light', 1, 'Yes. Does making light need a list of your friends?'], ['Knowing who my friends are', 0, 'What do you use a torch for?']] },
+      { q: 'A map shows where you are. What must it be allowed to use?', a: [['My location', 1, 'Right. So that request fits the job.'], ['My microphone', 0, 'How would the map find where you are?']] }
+    ],
+    miss: { 0: 'How does a map show where you are?', 2: 'What does a camera app take photos with?', 4: 'How does a chat app know who you can message?', 1: 'What does a torch need to make light?', 3: 'Does a puzzle need to hear you?', 5: 'Does adding numbers depend on where you are?' },
+    tell: 'Say each app’s job in three words. Then ask if the job is impossible without the thing it wants. If the job still works, the app does not need it.',
+    check: { q: 'A drawing app asks to use your photos and your location. What do you allow?', a: [['Photos, if I want to draw on them, but not location', 1, 'Yes. You can say yes to one and no to the other.'], ['Both, or it might not work', 0, 'Which part of drawing needs to know where you are?'], ['Neither, ever', 0, 'What if you want to draw on a photo?']] }
+  },
+  'p-6k2': {
+    ask: [
+      { q: 'Someone read a message but changed nothing. Which promise broke?', a: [['Secret', 1, 'Yes. Seeing is different from changing.'], ['Correct', 0, 'Is the message still what the writer wrote?']] },
+      { q: 'Nobody saw or changed your files, but you cannot open them. Which promise broke?', a: [['Available', 1, 'Yes. Data that you cannot use is a problem too.'], ['Secret', 0, 'Did anyone read them?']] }
+    ],
+    miss: { 4: 'Did anyone read the photos or change them? What can you no longer do?', 5: 'Was the timetable read, changed or blocked?', 3: 'What happened to the notes: were they seen, changed or blocked?', 1: 'Is the score still true?', 2: 'Can anyone use the platform today?' },
+    tell: 'Use three small questions. Did the wrong person see it? Then it is not secret. Did someone change it? Then it is not correct. Can the right person not use it? Then it is not available.',
+    check: { q: 'A shop’s website shows the wrong prices after a break-in. Which promise broke?', a: [['Correct', 1, 'Yes. The data is there and public, but it is wrong.'], ['Available', 0, 'Can shoppers still open the page?'], ['Secret', 0, 'Were the prices ever private?']] }
   },
   // Grades 7-9
   'b3-identity': {
@@ -114,11 +141,11 @@ const COACH = {
   'b3-scams': {
     ask: [
       { q: 'Two lines describe the button. Which one decides where you land?', a: [['Button link', 1, 'Yes. The other is only a label. Now, where does the host name end?'], ['Button text', 0, 'Could someone write “Library” on the door of a shop?']] },
-      { q: 'In “maps.shop.example/home”, who owns the site?', a: [['shop.example', 1, 'Yes. Read back from the first single slash. Do the same with this link.'], ['maps', 0, 'An owner can put any word in front. Which part must they register?'], ['home', 0, 'That comes after the slash, so it is only a page on the site.']] }
+      { q: 'In “maps.shop.example/home”, who owns the site?', a: [['shop.example', 1, 'Yes. Read back from the first single slash: the ending, then one name. Do the same with this link.'], ['maps', 0, 'An owner can put any word in front. Which part must they register?'], ['home', 0, 'That comes after the slash, so it is only a page on the site.']] }
     ],
-    miss: { northfieldexample: 'The real name does appear in the link. But what comes after it, before the slash?', northfieldexamplelogincheckexample: 'That is the whole host name. Which two names at the end decide who owns it?', northfie1dhelpexample: 'That address is where replies go. The question is about the button.', logincheck: 'Very close. What is the full domain, with its ending?' },
-    tell: 'Ignore the button text. In the link, start after https:// and stop at the next slash. That is the host name. Its last two names show who registered it. Everything before them is decoration that the owner chose.',
-    check: { q: 'Which link really goes to bank.example?', a: [['https://help.bank.example/reset', 1, 'Yes. The two names before the slash are bank.example.'], ['https://bank.example.help.example/reset', 0, 'Which two names come just before the slash?'], ['https://bank-example.example/reset', 0, 'Is a hyphen the same as a dot?']] }
+    miss: { northfieldexample: 'The real name does appear in the link. But what comes after it, before the slash?', northfieldexamplelogincheckexample: 'That is the whole host name. Which part at the end did someone have to register: the ending, and which name before it?', northfie1dhelpexample: 'That address is where replies go. The question is about the button.', logincheck: 'Very close. What is the full domain, with its ending?' },
+    tell: 'Ignore the button text. In the link, start after https:// and stop at the next slash. That is the host name. The owner is the ending plus the one name before it. Here the ending is .example. Some endings have two parts, such as .com.sg, so there you count three names. Everything further in front is decoration that the owner chose.',
+    check: { q: 'Singapore addresses often end in two parts, such as .gov.sg. Which link really goes to police.gov.sg?', a: [['https://www.police.gov.sg/report', 1, 'Yes. The ending is .gov.sg, and the name just before it is police.'], ['https://police.gov.sg.report-help.example/form', 0, 'Find the first single slash. Which ending comes just before it?'], ['https://police-gov.sg/report', 0, 'Is a hyphen the same as a dot? Which name comes just before .sg?']] }
   },
   'b3-systems': {
     ask: [
@@ -155,6 +182,33 @@ const COACH = {
     miss: { 3: 'Who is meant to be impressed here?', 1: 'What does the attacker leave behind, and who is meant to read it?', 4: 'What is the attacker trying to say?', 2: 'What does the attacker get in return for the accounts?' },
     tell: 'Look at what each attacker receives. A payment or a sale points to money. A protest points to a cause. Impressing friends points to status.',
     check: { q: 'A group steals company emails and publishes them, but asks for nothing. What can you say?', a: [['Money looks less likely, but I am not certain', 1, 'Well judged. You gave a view and how sure you are.'], ['It was certainly for money', 0, 'Which part of the case shows a payment?'], ['The motive cannot matter', 0, 'How might motive help you guess their next target?']] }
+  },
+  'p-8k1': {
+    ask: [
+      { q: 'On café Wi-Fi, other people can copy the packets you send. Which protector makes the copies useless?', a: [['Encryption', 1, 'Yes. They can copy the packets but cannot read them.'], ['A firewall', 0, 'A firewall decides what may pass. Does it hide what is inside?']] },
+      { q: 'An attacker uses a flaw in an old app. Which protector removes the flaw itself?', a: [['An update', 1, 'Yes. The other two work around a flaw. This one mends it.'], ['Encryption', 0, 'Does scrambling a message repair the app?']] }
+    ],
+    miss: { 3: 'What stops a stranger on the same Wi-Fi from reading it?', 4: 'What decides which outside connections may come in?', 5: 'What mends the software so that the same trick fails?', 1: 'Is this hiding contents, guarding the way in, or mending software?' },
+    tell: 'Ask what each job does. Hiding the contents is encryption. Deciding what may come in or go out is a firewall. Mending the software is an update.',
+    check: { q: 'A school has a firewall and encrypts everything, but never updates its server. What is still open?', a: [['Known flaws in the server software', 1, 'Yes. Traffic that is allowed through the gate can still use the flaw.'], ['Nothing', 0, 'What does an update do that the other two cannot?']] }
+  },
+  'p-8k2': {
+    ask: [
+      { q: 'Before malware can copy or lock anything, what must happen?', a: [['It must get onto the device and run', 1, 'Yes. Which notes describe that step?'], ['Nothing, it is already everywhere', 0, 'How does a program reach a computer that has never met it?']] },
+      { q: 'Ransomware has locked your files. Which defence still gives them back?', a: [['A backup that was not connected', 1, 'Yes. It works after the other defences have failed.'], ['A stronger password', 0, 'Does a password unlock files that ransomware locked?']] }
+    ],
+    miss: { 2: 'Is the attachment the harm, or the way in?', 4: 'Does the weakness do damage itself, or does it let something in?', 1: 'Is copying passwords a way in, or what happens afterwards?', 3: 'Is this the door or the damage?', 5: 'Does this keep malware out, or describe what malware does?', 6: 'Is this something malware does, or something that takes away its hold?' },
+    tell: 'Put the notes on a timeline. First comes the way in: a download, an attachment or a weakness that was never mended. Then comes the harm: copying passwords or locking files. The defences are the two notes that describe a habit or a spare copy.',
+    check: { q: 'A friend’s password was stolen by malware. They changed it on the same laptop, and it was stolen again. Why?', a: [['The stealer is still on the laptop', 1, 'Yes. Clean the device first, then change passwords from a clean one.'], ['The new password was too short', 0, 'Did the thief guess the password, or copy it?']] }
+  },
+  'p-9s1': {
+    ask: [
+      { q: 'What would the canteen stall be sorry to lose?', a: [['The students’ details and the money', 1, 'Yes. Those are the assets. Every other note is about them.'], ['The scammer', 0, 'Is a scammer something to protect, or something to protect against?']] },
+      { q: 'What is the difference between a threat and a weakness?', a: [['A threat is who or what could do harm. A weakness is the gap it uses', 1, 'Yes. Which notes describe a gap in the stall’s own setup?'], ['They are the same thing', 0, 'Is an open window the same as a burglar?']] }
+    ],
+    miss: { 2: 'Is the shared login an attacker, or a gap that an attacker could use?', 6: 'Does the old tablet attack anyone, or does it leave a gap?', 5: 'Is ransomware part of the stall’s setup, or something that comes from outside?', 1: 'Is the scammer a gap in the stall, or someone who might do harm?', 3: 'Does this let harm in, or keep it out?', 7: 'Does this let harm in, or help the stall recover?' },
+    tell: 'Sort in this order. First find what is worth protecting. Then find who or what could do harm from outside. What is left describes the stall’s own setup: a gap is a weakness, and a fix is a safeguard.',
+    check: { q: 'A club keeps its member list in an online sheet that anyone with the link can open. What is the link setting?', a: [['A weakness', 1, 'Yes. The list is the asset, and the open link is the gap.'], ['A threat', 0, 'Does the setting want to harm anyone? Who might use it?'], ['An asset', 0, 'What is worth protecting here: the list or the setting?']] }
   },
   // Grades 10-12
   'b4-identity': {
@@ -246,6 +300,15 @@ const COACH = {
     miss: { '7march0910': 'You counted from the alert. Does the rule start the clock there?', '8march1100': 'You counted from the draft memo. Was the assessment complete?', '10march1800': 'You counted from the press release. Is that what the rule mentions?', '6march1500': 'You have the start of the clock. What is the deadline?', '9march': 'The day looks right. At what time does the 72 hours end?' },
     tell: 'The rule starts the clock when a completed assessment finds 500 people or more. Only one source is signed, complete and above 500. Take its date and time, then add 72 hours, which is exactly three days.',
     check: { q: 'An organisation delays its assessment for a month, then notifies within 72 hours of finishing. What is the fair criticism?', a: [['It met the deadline but may have delayed the assessment', 1, 'Yes. Those are two separate questions, and both matter.'], ['It missed the 72 hours', 0, 'When did the clock start?'], ['There is nothing to criticise', 0, 'What happened to the people affected during that month?']] }
+  },
+  'p-10k2': {
+    ask: [
+      { q: 'You need to read the data again later. Which tool can be undone with a key?', a: [['Encryption', 1, 'Yes. A hash cannot be turned back into the data.'], ['Hashing', 0, 'Can you rebuild a file from its fingerprint?']] },
+      { q: 'A hash shows that a message changed. What does it not show?', a: [['Who made the message', 1, 'Yes. Anyone can compute a hash. Which tool ties a message to its maker?'], ['Whether one letter changed', 0, 'What happened to the fingerprint when you changed one digit?']] }
+    ],
+    miss: { 1: 'Should the site be able to read your password back? Which tool is one-way?', 2: 'A hash shows change. What also proves who sent it?', 3: 'Do you need to hide the file, or only to see whether it changed?', 5: 'The passkey answers a challenge in a way that only it can. Which tool proves who made something?', 0: 'Must the shop be able to read the number at the end?', 4: 'Must you and the bank be able to read it?' },
+    tell: 'Ask three questions of each job. Must someone read the data later? Then it is encryption. Is it about spotting a change, or storing something nobody should read back? Then it is hashing. Must it prove who made it? Then it is a digital signature.',
+    check: { q: 'A site emails you your old password when you forget it. What does that suggest?', a: [['It stores passwords in a form it can read back, not as hashes', 1, 'Yes. A site that hashes passwords can only reset them.'], ['It uses very strong hashing', 0, 'Can a hash be turned back into the password?']] }
   },
   'p-12s1': {
     ask: [

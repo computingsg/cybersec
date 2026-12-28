@@ -125,7 +125,8 @@ const VIEW_KIND = { ctf: 'CTF', day: 'Nadia’s day' }; // the suggested step st
 let picking = false; // the grade picker is open
 function drawTrail() {
   $('views').hidden = $('trail').hidden = !S.home;
-  $('picker').hidden = !!S.home && !picking;
+  $('picker').hidden = $('start').hidden = !!S.home && !picking;
+  if (S.home) $('start').removeAttribute('role'); else $('start').setAttribute('role', 'main');
   $('start-file').hidden = !!S.home;
   $('picker-title').textContent = S.home ? 'Explore another grade' : 'Which grade are you in?';
   $('picker-note').textContent = S.home ? `Have a look around. Grade ${S.home} stays your grade, and your progress is kept.` : 'You will see one grade at a time. You can explore the others whenever you like.';
@@ -184,13 +185,15 @@ function drawBoard() {
   const row = r => `<div class="row ${isOwn(r) ? 'now' : ''}"><div><b>${BANDS[r.b].name}</b><span>${r.g ? `Grade ${r.g}` : BANDS[r.b].grades}</span></div>${CATEGORIES.map(cat => {
     const c = CHALLENGES.find(x => x.band === r.b && x.grade === r.g && x.cat === cat.id), w = S.won[c.id], mine = c.codes.some(isMine);
     const tag = mine ? `For Grade ${S.grade}` : isOwn(r) ? 'Extra practice' : '';
-    return `<button type="button" class="tile ${w ? 'won' : ''} ${mine ? 'mine' : ''}" data-play="${c.id}" aria-label="${cat.name}, ${gradesOf(c)}: ${esc(c.title)}, ${points(c)} points${tag ? `, ${tag}` : ''}${w ? ', captured' : ''}">${w ? flag(cat.id) : ''}<i>${points(c)}</i>${esc(c.title)}${tag ? `<small>${tag}</small>` : ''}</button>`;
+    // The words for screen readers sit inside the button, so that its spoken name holds the words on screen.
+    return `<button type="button" class="tile ${w ? 'won' : ''} ${mine ? 'mine' : ''}" data-play="${c.id}">${w ? flag(cat.id) : ''}<i>${points(c)}<span class="sr"> points. </span></i>${esc(c.title)}<span class="sr">. ${cat.name}, ${gradesOf(c)}${w ? ', captured' : ''}. </span>${tag ? `<small>${tag}</small>` : ''}</button>`;
   }).join('')}</div>`;
   $('board').innerHTML = heads + rows.filter(isOwn).map(row).join('');
   $('board-more').innerHTML = heads + rows.filter(r => !isOwn(r)).sort((a, b) => a.b - b.b || (a.g || 0) - (b.g || 0)).map(row).join('');
 }
 
 // One open challenge at a time.
+const small = () => matchMedia('(max-width:560px)').matches; // On a phone the task comes before the list of outcomes.
 let C = null, A = null, solved = false; // solved: finished during this visit
 const norm = s => s.toLowerCase().replace(/^\s*flag\s*\{/, '').replace(/[^a-z0-9]/g, '');
 const fnv = s => { let h = 2166136261; for (const ch of norm(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); };
@@ -213,12 +216,12 @@ function bodyOf(c) {
   return h;
 }
 function draw() {
-  const c = C, s = STORIES.find(x => x.id === c.story), won = S.won[c.id];
+  const c = C, s = STORIES.find(x => x.id === c.story), aim = solved ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(c.codes, c.id)}</div>`;
   $('play-body').innerHTML = `<div class="bar">${s ? flag(c.cat) : ''}<div><h2 id="play-title">${esc(c.title)}</h2><p>${s ? `${gradesOf(c)}, ${points(c)} points. Inspired by: ${esc(s.title)}` : `Grade ${parseInt(c.codes[0])} practice`}</p></div><button type="button" class="quiet" data-act="close" style="margin:0">Close</button></div>
-    <p class="lead">${gloss(c.brief)}</p>${tools(c)}${solved ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(c.codes, c.id)}</div><div class="coach" id="recall">${coach.checkHtml(gloss, true)}</div>`}<div id="task">${bodyOf(c)}</div>
+    <p class="lead">${gloss(c.brief)}</p>${tools(c)}${small() ? '' : aim}${solved ? '' : `<div class="coach" id="recall">${coach.checkHtml(gloss, true)}</div>`}<div id="task">${bodyOf(c)}</div>
     ${c.kind === 'flag' ? `<form id="answer"><label for="flag">Your flag (${esc(c.format)})<input id="flag" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FLAG{...}"></label><button class="go">Submit flag</button></form>` : '<div class="acts"><button type="button" class="go" data-act="check">Check my answer</button></div>'}
     <p class="msg" id="msg" role="status"></p>
-    <div class="coach" id="hint" role="group" aria-label="Help with this activity" tabindex="-1">${solved ? '' : coach.helpHtml(gloss)}</div>
+    <div class="coach" id="hint" role="group" aria-label="Help with this activity" tabindex="-1">${solved ? '' : coach.helpHtml(gloss)}</div>${small() ? aim : ''}
     <div id="after">${solved ? debrief(c) : ''}</div>`;
 }
 // The way on after an activity. It stays in the grade on screen, and prefers the same kind of activity.
@@ -239,7 +242,7 @@ function open(id) {
   C = PLAY.find(c => c.id === id);
   A = C.kind === 'order' ? C.items.map((_, i) => i) : C.items ? C.items.map(() => C.kind === 'sort' ? null : false) : null;
   solved = false; coach.start(C, S.won[id]); draw();
-  if (!$('play').open) $('play').showModal();
+  modal($('play'));
   $('play').scrollTop = 0;
 }
 function judge(ok, why, tried = true) {
@@ -270,7 +273,7 @@ function check() {
   judge(cost <= c.budget && cut === c.target, cost > c.budget ? 'That is over budget.' : 'A better set of controls fits this budget.');
 }
 
-// Nadia's day: one open scene at a time. T holds the options tried in this visit.
+// Nadia's day: one open scene at a time. T holds the options tried in this visit, in order.
 let D = null, T = [], redo = false; // redo: practising a finished scene again
 const scenes = () => DAY.filter(d => d.levels[levelOf(S.grade)]);
 const seen = d => S.day[d.id + levelOf(S.grade)];
@@ -286,24 +289,27 @@ function drawDay() {
   const mine = list.filter(forMe);
   $('mine').innerHTML = mine.length ? `<h3>Start with these for Grade ${S.grade}</h3><div class="todo">${mine.map(d => `<button type="button" class="${seen(d) ? 'did' : ''}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''}><span>${seen(d) ? 'Done' : d.time}</span>${esc(d.title)}</button>`).join('')}</div><h3>The whole day, if you want more</h3>` : '';
   $('clock').innerHTML = `<p class="rest" style="left:${at(REST.from)};width:${(hour(REST.to) - hour(REST.from)) / 21 * 100}%">${esc(REST.text)}</p>` + list.map(d =>
-    `<button type="button" class="${d.kind} ${seen(d) ? 'seen' : ''}" style="left:${at(d.time)}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''} aria-label="${d.time}, ${esc(d.title)}${seen(d) ? ', done' : ''}">${d.time}<span>${esc(d.title)}</span></button>`).join('');
+    `<button type="button" class="${d.kind} ${seen(d) ? 'seen' : ''}" style="left:${at(d.time)}" data-scene="${d.id}" ${d === D ? 'aria-current="step"' : ''} aria-label="${d.time}, ${esc(d.title)}${seen(d) ? ', done' : ''}">${d.time} <span>${esc(d.title)}</span></button>`).join('');
   $('share').textContent = `${list.filter(seen).length} of ${list.length} moments done. ${n('build') + n('watch')} happen before an incident or while I’m watching for one, and ${n('respond')} happen during one.`;
   drawScene(); drawAdvice();
 }
 function drawScene() {
   const L = levelOf(S.grade), v = D.levels[L], done = seen(D) && !redo, key = D.id + L, list = scenes(), next = list[list.indexOf(D) + 1];
+  const aim = done ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(v.codes, key)}</div>`, late = !done && T.some(i => v.options[i][1]);
   $('scene').innerHTML = `<div class="open"><div><p class="when"><b>${D.time}</b> ${KINDS[D.kind]}</p><h2 id="scene-title">${esc(D.title)}</h2>${reader ? `<div class="help">${reader}</div>` : ''}</div><img src="images/${D.id}.webp" alt="" width="608" height="440"></div>
-    ${done ? '' : `<div class="aim"><h3>Finishing this builds</h3>${goals(v.codes, key)}</div>`}
+    ${small() ? '' : aim}
     <div class="mind"><div class="think"><h3>Thinking aloud</h3>${para(v.think)}</div>
     ${L > 1 && (D.log || D.table) ? `<div class="desk"><h3>On my screen</h3>${evidence(D)}</div>` : ''}</div>
-    <h3>${esc(v.ask)}</h3>
+    <h3>${esc(v.ask)}</h3>${done ? '' : '<p class="note">Think before you tap. This moment is finished when your first choice is the one I make.</p>'}
     <div class="tries">${v.options.map(([t, ok, why], i) => { const tried = T.includes(i) || (done && ok); return `<button type="button" class="pick ${tried ? (ok ? 'on' : 'off') : ''}" data-try="${i}" aria-pressed="${tried}">${esc(t)}</button>${tried ? `<p class="reply">${ok ? '<b>That’s what I do.</b> ' : '<b>I think it through.</b> '}${esc(why)}</p>` : ''}`; }).join('')}</div>
     <div id="told" role="status">${done ? `<div class="after"><p class="lead">${gloss(v.after)}</p>
       <p class="tip"><b>You can do this too.</b> ${esc(v.tip)}</p>
       ${bandOf(S.grade) === 4 && v.pro ? `<p><b>Try the professional’s version.</b> ${esc(v.pro)}</p>` : ''}
       <p><button type="button" class="quiet" data-write="${v.codes.find(isMine) || v.codes[0]}">Write what I learned in my portfolio</button></p>
       <h3>Your outcomes now</h3>${goals(v.codes, key, true)}
-      <p class="note"><b>Real life behind this scene.</b> ${esc(D.real[0])} <a href="${esc(D.real[2])}" rel="noopener">${esc(D.real[1])}</a></p></div>` : ''}</div>
+      <p class="note"><b>Real life behind this scene.</b> ${esc(D.real[0])} <a href="${esc(D.real[2])}" rel="noopener">${esc(D.real[1])}</a></p></div>` :
+      late ? '<div class="after"><p class="lead"><b>You found it.</b> Now you know why. To finish this moment, try it once more and make that your first choice.</p><div class="acts"><button type="button" class="go" data-redo="1">Try it again</button></div></div>' : ''}</div>
+    ${small() ? aim : ''}
     ${done ? `<div class="acts">${onward('Nadia’s day')}<button type="button" class="quiet" data-next="${next ? next.id : ''}">${next ? `Later that day: ${next.time}, ${esc(next.title)}` : 'Hear my advice on getting started'}</button><button type="button" class="quiet" data-redo="1">Practise this again</button></div>` : ''}`;
 }
 function drawAdvice() {
@@ -342,7 +348,12 @@ function openLink(id) {
   if (scene) openScene(id, true); else if (toy) openToy(id); else open(id);
   return true;
 }
-const go = view => { if (location.hash !== '#' + view) location.hash = view; show(view); };
+// An open activity adds one step to the browser's history, so that Back closes it and the learner stays on the page.
+// Leaving an activity for another view takes that step's place.
+const modal = d => { if (!d.open) d.showModal(); if (!history.state?.modal) history.pushState({ modal: true }, ''); };
+const go = view => { if (history.state?.modal) history.replaceState(null, '', '#' + view); else if (location.hash !== '#' + view) location.hash = view; show(view); };
+addEventListener('popstate', () => { if (!history.state?.modal) for (const d of [$('word'), $('lab'), $('play')]) if (d.open) d.close(); });
+for (const d of [$('play'), $('lab')]) d.addEventListener('close', () => { if (history.state?.modal && !$('play').open && !$('lab').open) history.back(); });
 
 for (const v of VIEWS) $('to-' + v).onclick = () => go(v);
 const openScene = (id, again) => { D = DAY.find(d => d.id === id); T = []; redo = !!again && !!seen(D); drawDay(); $('scene').scrollIntoView(); $('scene').focus({ preventScroll: true }); };
@@ -357,9 +368,10 @@ $('scene').onclick = e => {
   if (b.dataset.act === 'up') return moveUp();
   if (b.dataset.redo) return openScene(D.id, true);
   if (b.dataset.try) {
-    const i = +b.dataset.try;
+    const i = +b.dataset.try, key = D.id + levelOf(S.grade);
     if (!T.includes(i)) T.push(i);
-    if (D.levels[levelOf(S.grade)].options[i][1]) { S.day[D.id + levelOf(S.grade)] = true; record(D.id + levelOf(S.grade)); redo = false; drawLearn(); }
+    // A scene counts when the first choice of a visit is the sound one. After any other choice the learner reads why, then tries again.
+    if (D.levels[levelOf(S.grade)].options[i][1] && T[0] === i) { S.day[key] = true; record(key); redo = false; drawLearn(); }
     drawDay(); document.querySelector(`[data-try="${i}"]`).focus({ preventScroll: true });
   } else if (b.dataset.next) openScene(b.dataset.next);
   else $('advice').scrollIntoView();
@@ -456,7 +468,7 @@ $('play').onsubmit = e => {
   e.preventDefault();
   const v = $('flag').value;
   if (!norm(v)) return judge(false, 'Type an answer first.', false);
-  judge(fnv(v) === C.hash, 'That is not the flag yet.');
+  judge(fnv(v) === C.hash || (C.alt || []).includes(fnv(v)), 'That is not the flag yet.');
 };
 
 // Play lab: the map, and one simulation at a time in its own window.
@@ -489,7 +501,7 @@ function openToy(id) {
     <div id="toy-end"></div>
     <div class="help" id="toy-help"><button type="button" class="quiet" data-act="stuck">I’m stuck</button>${reader}${younger ? `<button type="button" class="quiet" data-toy="${younger.id}">Try an easier one first: ${esc(younger.title)}</button>` : ''}</div>`;
   const live = () => me === visit && $('lab').open;
-  if (!$('lab').open) $('lab').showModal();
+  modal($('lab'));
   $('lab').scrollTop = 0; $('toy-title').focus({ preventScroll: true });
   demo = t.run({ el: $('toy'), live, say: m => { if (live()) $('toy-msg').textContent = m; }, win: m => {
     if (!live() || $('toy-end').innerHTML) return;
@@ -587,10 +599,13 @@ function saveFile() {
 const say = (text, bad) => { $('folio-msg').className = 'msg' + (bad ? ' wrong' : ''); $('folio-msg').textContent = text; };
 function take(file, together) {
   const now = together ? folio.join(folio.clean(folio.record(S), today()), file) : file;
-  Object.assign(S, { home: now.home || S.home || 6, won: now.won, day: now.day, toys: now.toys, log: now.log, words: now.words, hints: {} });
+  Object.assign(S, { home: now.home || S.home || 0, won: now.won, day: now.day, toys: now.toys, log: now.log, words: now.words, hints: {} });
   for (const key of [...Object.keys(S.won), ...Object.keys(S.day)]) if (!S.log[key]) record(key);
   S.saved = together ? null : { day: file.saved || today(), stamp: folio.stamp(S) };
-  found = null; setGrade(S.home, true); go('portfolio'); drawFolio();
+  found = null;
+  // A file that names no grade was changed by hand. Keep its work and ask for the grade.
+  if (!S.home) { save(); drawTrail(); $('start-msg').textContent = 'Your portfolio is open. Now choose your grade.'; return; }
+  setGrade(S.home, true); go('portfolio'); drawFolio();
   say(together ? 'Your work is together now. Save a new file to keep it all.' : 'Your portfolio is open. Carry on where you stopped.');
 }
 $('folio-open').onchange = $('start-open').onchange = async e => {
@@ -607,10 +622,10 @@ $('folio-open').onchange = $('start-open').onchange = async e => {
   e.target.value = '';
 };
 let leaving = false;
-const calm = () => { leaving = false; $('folio-leave').textContent = 'Clear this browser'; };
+const stay = () => { leaving = false; $('folio-leave').textContent = 'Clear this browser'; };
 $('portfolio').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.dataset.word) return;
-  if (b.id === 'folio-save') { calm(); return saveFile(); }
+  if (b.id === 'folio-save') { stay(); return saveFile(); }
   if (b.id === 'folio-leave') {
     if (!leaving) { leaving = true; b.textContent = unsaved() ? 'Your new work is not saved. Tap again to delete it' : 'Tap again to clear this browser'; return; }
     try { localStorage.removeItem(KEY); } catch (err) { /* private mode */ }
@@ -620,6 +635,6 @@ $('portfolio').onclick = e => {
   if (d === 'cancel') { found = null; drawFolio(); $('folio-save').focus(); }
   else if (d) take(found, d === 'join');
 };
-$('portfolio').oninput = e => { if (e.target.dataset.words) { calm(); write(e.target.dataset.words, e.target.value); } };
+$('portfolio').oninput = e => { if (e.target.dataset.words) { stay(); write(e.target.dataset.words, e.target.value); } };
 drawGrades(); drawLearn(); drawBoard(); drawDay(); drawMap(); route();
 }

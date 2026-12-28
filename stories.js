@@ -3,7 +3,7 @@
 // Leave a band out when the story does not suit that age.
 const STORIES = [
   {
-    id: 'maybank', title: 'Maybank Singapore cyberattack', when: 'December 2026', read: '27 December 2026',
+    id: 'maybank', title: 'Maybank Singapore cyberattack', when: 'December 2026', read: '29 December 2026',
     url: 'https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page', source: 'Maybank notice',
     simple: 'Some people’s bank accounts were used without their permission. The bank closed its website while helpers find out what happened. The bank says it will pay people back.',
     known: ['Unusual activity was detected on 24 December, and web banking has been restricted since 25 December.', 'About 1,160 customers had unauthorised activity. Of these, 138 had transfers totalling S$227,000.', 'The bank says it will reimburse customers who had unauthorised transfers.', 'The bank warned of scam messages that offer to restore access.'],
@@ -16,11 +16,11 @@ const STORIES = [
     }
   },
   {
-    id: 'blackboard', title: 'Blackboard learning platform goes offline', when: 'December 2026', read: '27 December 2026',
+    id: 'blackboard', title: 'Blackboard learning platform goes offline', when: 'December 2026', read: '29 December 2026',
     url: 'https://casrai.org/news/blackboard-unauthorised-access-restoration-24-36-hours-2026', source: 'CASRAI report',
     simple: 'A website that many students use for lessons was switched off to keep it safe while experts check it.',
-    known: ['The platform was taken offline worldwide on 26 December as a precaution.', 'The company confirmed that someone gained unauthorised access.', 'Some universities had exams coming up and set up temporary copies of course material.'],
-    unknown: ['Whether personal data was taken', 'Who got in', 'How many institutions are affected'],
+    known: ['The platform was taken offline worldwide on 26 December as a precaution.', 'The company confirmed that someone gained unauthorised access.', 'The company began to restore the service on 27 December, and expected that to take 24 to 36 hours.', 'The company believes that a small group of its customers was directly affected, and says it will contact them.', 'Some universities had exams coming up and set up temporary copies of course material.'],
+    unknown: ['Whether personal data was taken', 'Who got in, and how', 'How many institutions are in the affected group'],
     bands: {
       2: { ask: 'What would you still have if your school platform vanished today?', make: 'List your three most important school files, back one up, then restore it to prove the backup works.', codes: ['6A1', '6K2', '6S1'] },
       3: { ask: 'Who is harmed most when a shared service stops?', make: 'Compare two reports of the outage. Note what each one confirms, and when it was updated.', codes: ['9A2', '9K2', '7S2'] },
@@ -28,11 +28,11 @@ const STORIES = [
     }
   },
   {
-    id: 'nhg', title: 'NHG Health data breach', when: 'December 2026', read: '27 December 2026',
+    id: 'nhg', title: 'NHG Health data breach', when: 'December 2026', read: '29 December 2026',
     url: 'https://www.asiaone.com/singapore/nhg-data-breach', source: 'AsiaOne report',
     simple: 'Someone looked at a list of people’s names and phone numbers kept by a health group. Doctors’ notes were kept somewhere else and were not seen.',
-    known: ['Personal details of about 1.1 million people were accessed in a customer system.', 'They included names, contact details, ID numbers and age.', 'Medical records and bank details were held separately and were not accessed.', 'Early findings point to a weakness linked to a vendor’s survey service and a misused session key.'],
-    unknown: ['Who was responsible', 'Whether the data was copied or misused'],
+    known: ['Personal details of about 1.1 million people were accessed in a customer system.', 'The system was entered three times in August and September 2026. This was found on 22 December.', 'The details included names, contact details, ID numbers, age and administrative codes for chronic diseases.', 'Patient medical records and bank details were held separately and were not accessed.', 'Early findings point to a weakness linked to a vendor’s survey service and a misused session key.', 'Investigators have reported no evidence so far that data was changed or taken out.'],
+    unknown: ['Who was responsible', 'Whether the data has been misused'],
     bands: {
       1: { ask: 'What is private?', make: 'Sort picture cards into share, ask first and keep private.', codes: ['2A2', '1K1', '2S1'] },
       2: { ask: 'How could leaked details make a scam more believable?', make: 'List what a scammer could write using only the leaked details. Then list the signs that would still give it away.', codes: ['4A1', '5K2', '4S1'] },
@@ -41,7 +41,7 @@ const STORIES = [
     }
   },
   {
-    id: 'alert', title: 'Singapore raises its cyber alert level', when: 'December 2026', read: '27 December 2026',
+    id: 'alert', title: 'Singapore raises its cyber alert level', when: 'December 2026', read: '29 December 2026',
     url: 'https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/', source: 'Cyber Security Agency letter',
     simple: 'The people who look after Singapore’s computers asked everyone to be extra careful.',
     known: ['The alert level was raised on 23 December after a surge in incidents.', 'Many incidents came from preventable weaknesses such as unpatched software and weak access controls.', 'The agency says AI has made attacks faster and cheaper.'],
@@ -53,7 +53,7 @@ const STORIES = [
     }
   },
   {
-    id: 'vaud', title: 'Teenager suspected in Swiss school platform intrusion', when: 'October 2026', read: '27 December 2026',
+    id: 'vaud', title: 'Teenager suspected in Swiss school platform intrusion', when: 'October 2026', read: '29 December 2026',
     url: 'https://www.vd.ch/actualites/actualite/news/26762-intrusion-dans-la-plateforme-de-support-informatique-de-lenseignement-postobligatoire-un-mineur-interpelle', source: 'Canton of Vaud (in French)',
     simple: '',
     known: ['A support platform serving about 38,000 students and 3,500 teachers was accessed without permission.', 'Police questioned a 16-year-old suspect and seized his computer equipment.', 'The juvenile court is handling the case.'],
@@ -64,7 +64,7 @@ const STORIES = [
     }
   },
   {
-    id: 'bandai', title: 'Teenager arrested over an anime streaming attack', when: 'July 2026', read: '27 December 2026',
+    id: 'bandai', title: 'Teenager arrested over an anime streaming attack', when: 'July 2026', read: '29 December 2026',
     url: 'https://www.tokyoreporter.com/japan-news/saitama-boy-15-used-chatgpt-to-hack-bandai-anime-streaming-site-force-46000-unsubscriptions/', source: 'Tokyo Reporter',
     simple: '',
     known: ['Tokyo police arrested a 15-year-old over 46,812 cancelled memberships.', 'He allegedly used ChatGPT to build the program.', 'The service was suspended for a time.'],
@@ -75,7 +75,7 @@ const STORIES = [
     }
   },
   {
-    id: 'roblox', title: '610,000 stolen Roblox accounts', when: 'April 2026', read: '27 December 2026',
+    id: 'roblox', title: '610,000 stolen Roblox accounts', when: 'April 2026', read: '29 December 2026',
     url: 'https://www.bleepingcomputer.com/news/security/hackers-arrested-for-hijacking-and-selling-610-000-roblox-accounts/amp/', source: 'BleepingComputer report',
     simple: 'Some players downloaded a pretend game helper. It secretly copied their passwords.',
     known: ['Ukrainian police arrested three people over more than 610,000 hijacked accounts.', 'Password-stealing malware was disguised as a tool to improve the game.', 'Accounts were sorted by value and sold.'],
@@ -87,7 +87,7 @@ const STORIES = [
     }
   },
   {
-    id: 'bondu', title: 'AI plush toy exposes children’s chats', when: 'February 2026', read: '27 December 2026',
+    id: 'bondu', title: 'AI plush toy exposes children’s chats', when: 'February 2026', read: '29 December 2026',
     url: 'https://www.malwarebytes.com/blog/news/2026/02/an-ai-plush-toy-exposed-thousands-of-private-chats-with-children', source: 'Malwarebytes report',
     simple: 'A talking toy saved what children said to it. Strangers could have read it. Two researchers told the company, and the company fixed it.',
     known: ['About 50,000 chat transcripts could be read by anyone with a Google account.', 'They included names, birth dates and family details.', 'The company took the page offline within minutes of being told, then added login checks.'],
@@ -99,7 +99,7 @@ const STORIES = [
     }
   },
   {
-    id: 'scams', title: 'Singapore scam figures', when: 'First half of 2026', read: '27 December 2026',
+    id: 'scams', title: 'Singapore scam figures', when: 'First half of 2026', read: '29 December 2026',
     url: 'https://www.police.gov.sg/docs/spf/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf', source: 'Singapore Police Force brief',
     simple: 'Some people send tricky messages to take money. Being tricked can happen to anyone, and telling someone quickly helps.',
     known: ['There were 16,821 scam cases, with losses of about S$410.6 million.', 'People aged 19 and below were 6.6% of victims.', 'Their top scam types were e-commerce, phishing and job scams.'],

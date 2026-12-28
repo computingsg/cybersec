@@ -22,7 +22,7 @@ const WORDS = {
   source: { w: 'Source', is: 'Where a piece of information first came from.', like: 'the spring where a river begins' },
   passkey: { w: 'Passkey', is: 'A login held by your device that works only on the real website. There is nothing to type, so nothing to give away.', like: 'a key that refuses to turn in a copied lock', find: 'passkeys?' },
   encryption: { w: 'Encryption', is: 'Scrambling a message so that only someone with the key can read it.', like: 'a sealed envelope instead of a postcard', find: 'encryption|encrypt(?:s|ed)?' },
-  domain: { w: 'Domain', is: 'The part of a web address that shows who owns the site.', like: 'the name on the front gate', find: 'domains?' },
+  domain: { w: 'Domain', is: 'The part of a web address that shows who owns the site: the ending, such as .com or .com.sg, and the one name before it.', like: 'the name on the front gate', find: 'domains?' },
   firewall: { w: 'Firewall', is: 'A guard that decides which network traffic may pass.', like: 'a fence with one watched gate', find: 'firewalls?' },
   log: { w: 'Log', is: 'A list of what happened on a computer, with times.', like: 'a visitor book at the front desk', find: 'logs' },
   session: { w: 'Session', is: 'The time you stay logged in. The site remembers you with a secret ticket.', like: 'a wristband at a theme park', find: 'sessions?|session keys?' },
@@ -32,6 +32,7 @@ const WORDS = {
   attribution: { w: 'Attribution', is: 'Saying who was behind an attack. It is hard, because accounts and addresses can be borrowed.', like: 'finding a coat at the scene and asking who wore it' },
   // These are explained wherever they appear. They have no simulation of their own.
   malware: { w: 'Malware', is: 'A program made to do harm.', like: 'a germ for computers', find: 'malware' },
+  virus: { w: 'Virus', is: 'A harmful program that copies itself from one computer to another.', like: 'a cold that passes from person to person', find: 'virus(?:es)?' },
   ransomware: { w: 'Ransomware', is: 'A harmful program that locks files and demands money.', like: 'a thief who changes your locks and sells you the key', find: 'ransomware' },
   server: { w: 'Server', is: 'A computer that other computers ask for things.', like: 'a kitchen that takes orders', find: 'servers?' },
   cipher: { w: 'Cipher', is: 'A rule for turning a message into code.', like: 'a secret alphabet', find: 'ciphers?' },
@@ -60,7 +61,7 @@ const ART = {
   computer: '<rect x="5" y="8" width="54" height="38" rx="4" fill="#16305c"/><path fill="#d7ecf7" d="M10 13h44v28H10z"/><path fill="#5b8db8" d="M26 46h12v8H26z"/><path fill="#16305c" d="M18 54h28v5H18z"/>',
   hospital: '<path fill="#fff" stroke="#16305c" stroke-width="3" d="M8 20h48v39H8z"/><path fill="#d3202f" d="M28 25h8v7h7v8h-7v7h-8v-7h-7v-8h7z"/><path fill="#16305c" d="M4 14h56v7H4z"/>',
   school: '<path fill="#ffd21f" stroke="#16305c" stroke-width="3" d="M8 28h48v31H8z"/><path fill="#d3202f" stroke="#16305c" stroke-width="3" d="M4 28 32 6l28 22z"/><path fill="#16305c" d="M26 42h12v17H26z"/>',
-  bug: '<g stroke="#5e0d16" stroke-width="4" stroke-linecap="round"><path d="M10 22l10 6M8 38h12M12 54l9-7M54 22l-10 6M56 38H44M52 54l-9-7"/></g><ellipse cx="32" cy="38" rx="16" ry="19" fill="#d3202f"/><circle cx="32" cy="17" r="9" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="3" d="M32 26v30"/>',
+  bug: '<path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L32 6"/><circle cx="32" cy="6" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L50.4 13.6"/><circle cx="50.4" cy="13.6" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L58 32"/><circle cx="58" cy="32" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L50.4 50.4"/><circle cx="50.4" cy="50.4" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L32 58"/><circle cx="32" cy="58" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L13.6 50.4"/><circle cx="13.6" cy="50.4" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L6 32"/><circle cx="6" cy="32" r="4.5" fill="#5e0d16"/><path stroke="#5e0d16" stroke-width="4" stroke-linecap="round" d="M32 32L13.6 13.6"/><circle cx="13.6" cy="13.6" r="4.5" fill="#5e0d16"/><circle cx="32" cy="32" r="18" fill="#d3202f"/><circle cx="25.5" cy="29" r="3.2" fill="#fff"/><circle cx="38.5" cy="29" r="3.2" fill="#fff"/><circle cx="25.5" cy="29" r="1.5" fill="#10151c"/><circle cx="38.5" cy="29" r="1.5" fill="#10151c"/><path fill="none" stroke="#5e0d16" stroke-width="2.5" stroke-linecap="round" d="M26 40q6-5 12 0"/>',
   shield: '<path fill="#0b4ea2" stroke="#fff" stroke-width="3" d="M32 4l24 8v18c0 16-10 25-24 30C18 55 8 46 8 30V12z"/><path fill="none" stroke="#fff" stroke-width="6" d="M20 31l9 9 16-18"/>',
   copy: '<path fill="#fff" stroke="#16305c" stroke-width="3" d="M8 6h32v40H8z"/><path fill="#ffd21f" stroke="#16305c" stroke-width="3" d="M24 18h32v40H24z"/><path stroke="#16305c" stroke-width="3" d="M31 30h18M31 38h18M31 46h11"/>',
   key: '<circle cx="19" cy="32" r="14" fill="currentColor" stroke="#16305c" stroke-width="3"/><circle cx="19" cy="32" r="5" fill="#fff" stroke="#16305c" stroke-width="3"/><path fill="currentColor" stroke="#16305c" stroke-width="3" d="M32 28h28v14h-7v-6h-6v6h-7v-6h-8z"/>',
@@ -260,22 +261,23 @@ function trickster(ui) {
   return async () => { if (stage === 1) { on = {}; for (const k of ['hurry', 'name', 'news']) { on[k] = true; draw(); await nap(700); if (!ui.live()) return; } judge(); await nap(1400); } habit = 'app'; draw(); judge(); };
 }
 function linkXray(ui) {
-  const links = [['library.northfield.example', '/books', 'northfield', 'Northfield owns it. “library” is just one of its rooms.'], ['northfield.example.quick-forms.example', '/reset', 'quick-forms', 'The school’s name is only decoration in front. The owner is quick-forms.example.'], ['northfie1d.example', '/login', 'northfie1d', 'This is the owner, but look again: it has the number 1 in place of the letter l. It is a copycat.'], ['safe-northfield.example', '/prize', 'safe-northfield', 'A dash does not split a name. safe-northfield.example is a different owner from northfield.example.']];
+  // [host name, path, how many names make up the ending, what Nadia says]. The .gov.sg address is the real ScamShield site.
+  const links = [['library.northfield.example', '/books', 1, 'Northfield owns it. “library” is just one of its rooms.'], ['northfield.example.quick-forms.example', '/reset', 1, 'The school’s name is only decoration in front. The owner is quick-forms.example.'], ['northfie1d.example', '/login', 1, 'This is the owner, but look again: it has the number 1 in place of the letter l. It is a copycat.'], ['safe-northfield.example', '/prize', 1, 'A dash does not split a name. safe-northfield.example is a different owner from northfield.example.'],
+    ['www.scamshield.gov.sg', '/check', 2, 'Some endings have two parts. Singapore uses .com.sg, .edu.sg, .gov.sg and .org.sg. The owner is the name just before the whole ending: scamshield.gov.sg.'], ['scamshield.gov.sg.claim-help.example', '/refund', 1, 'Here .gov.sg sits in front, so it is only decoration. The ending is .example, and the owner is claim-help.example.']];
   let i = 0, got = false;
-  const parts = () => links[i][0].split('.');
-  const draw = () => paint(ui.el, `<div class="stage"><p class="mini">Link ${i + 1} of ${links.length}. The school’s real site is northfield.example.</p><div class="link">${'<span>https://</span>'}${parts().map((p, n, a) => `${n ? '<span>.</span>' : ''}<button type="button" data-k="${n}" class="${got ? (n >= a.length - 2 ? 'owner' : 'fade') : ''}">${p}</button>`).join('')}<span class="${got ? 'fade' : ''}">${links[i][1]}</span></div></div>
+  const parts = () => links[i][0].split('.'), own = () => parts().length - links[i][2] - 1;
+  const draw = () => paint(ui.el, `<div class="stage"><p class="mini">Link ${i + 1} of ${links.length}. ${i < 4 ? 'The school’s real site is northfield.example.' : 'The real site is scamshield.gov.sg.'}</p><div class="link">${'<span>https://</span>'}${parts().map((p, n) => `${n ? '<span>.</span>' : ''}<button type="button" data-k="${n}" class="${got ? (n >= own() ? 'owner' : 'fade') : ''}">${p}</button>`).join('')}<span class="${got ? 'fade' : ''}">${links[i][1]}</span></div></div>
     ${got && i < links.length - 1 ? `<div class="ctl"><button type="button" class="go" data-k="next">Next link</button></div>` : ''}`);
   const tap = n => {
-    const p = parts();
-    if (n === p.length - 1) return ui.say('That is the ending, like .com or .sg. The owner’s name comes just before the last ending.');
-    if (n !== p.length - 2) return ui.say('Anyone can put a name there. Start at the first single slash and read backwards.');
+    if (n > own()) return ui.say(links[i][2] > 1 ? 'That is part of the ending. This ending has two parts: .gov.sg. The owner’s name comes just before the whole ending.' : 'That is the ending, like .com or .sg. The owner’s name comes just before the ending.');
+    if (n < own()) return ui.say('Anyone can put a name there. Start at the first single slash and read backwards.');
     got = true; draw();
     if (i === links.length - 1) return ui.win(links[i][3]);
     ui.say(links[i][3]);
   };
   draw();
   taps(ui.el, k => { if (k === 'next') { i++; got = false; draw(); return ui.say('Who owns this one?'); } if (!got) tap(+k); });
-  return async () => { for (;;) { if (!got) { await nap(500); tap(parts().length - 2); } if (i === links.length - 1) return; await nap(1700); if (!ui.live()) return; i++; got = false; draw(); } };
+  return async () => { for (;;) { if (!got) { await nap(500); tap(own()); } if (i === links.length - 1) return; await nap(1700); if (!ui.live()) return; i++; got = false; draw(); } };
 }
 function moneyTrail(ui) {
   // [minute after 02:00, sender, account, dollars]
@@ -299,7 +301,7 @@ function moneyTrail(ui) {
 }
 
 // ---- What if it breaks? ----
-// A bug spreads from computer to neighbouring computer. Levels 1 to 3 add shields, then a backup, then a wall.
+// A virus spreads from computer to neighbouring computer. (The code still calls it "bug", its first name.) Levels 1 to 3 add shields, then a backup, then a wall.
 const NETS = {
   1: { w: 4, h: 3, bug: [0, 0], keep: { '3,2': 'hospital' }, shields: 2, demo: ['3,1', '2,2'] },
   2: { w: 5, h: 4, bug: [0, 1], keep: { '4,3': 'hospital', '2,1': 'school' }, shields: 2, backups: 1, demo: ['4,2', '3,3', 'b2,1'] },
@@ -313,11 +315,11 @@ const bugSpread = level => ui => {
   const label = k => m.keep[k] === 'hospital' ? 'hospital' : m.keep[k] === 'school' ? 'school' : 'computer';
   const cell = (x, y) => {
     const k = id(x, y), s = sick.includes(k), start = x === m.bug[0] && y === m.bug[1], saved = s && backup === k && !busy;
-    return `<button type="button" data-k="${k}" class="node ${s ? saved ? 'saved' : 'sick' : ''} ${m.keep[k] ? 'keep' : ''} ${wall === x && wall ? (y === m.gate ? 'gate' : 'wall') : ''}" aria-label="Row ${y + 1}, column ${x + 1}: ${label(k)}${start ? ', where the bug starts' : ''}${shields.includes(k) ? ', shield on' : ''}${backup === k ? ', has a backup' : ''}${s ? saved ? ', brought back' : ', infected' : ''}">${art(m.keep[k] || 'computer', 46)}${start || (s && !saved) ? `<span>${art('bug', 28)}</span>` : shields.includes(k) ? `<span>${art('shield', 28)}</span>` : backup === k ? `<span>${art('copy', 28)}</span>` : ''}</button>`;
+    return `<button type="button" data-k="${k}" class="node ${s ? saved ? 'saved' : 'sick' : ''} ${m.keep[k] ? 'keep' : ''} ${wall === x && wall ? (y === m.gate ? 'gate' : 'wall') : ''}" aria-label="Row ${y + 1}, column ${x + 1}: ${label(k)}${start ? ', where the virus starts' : ''}${shields.includes(k) ? ', shield on' : ''}${backup === k ? ', has a backup' : ''}${s ? saved ? ', brought back' : ', infected' : ''}">${art(m.keep[k] || 'computer', 46)}${start || (s && !saved) ? `<span>${art('bug', 28)}</span>` : shields.includes(k) ? `<span>${art('shield', 28)}</span>` : backup === k ? `<span>${art('copy', 28)}</span>` : ''}</button>`;
   };
   const draw = () => paint(ui.el, `<div class="stage"><div class="net" style="--w:${m.w}">${Array.from({ length: m.h }, (_, y) => Array.from({ length: m.w }, (_, x) => cell(x, y)).join('')).join('')}</div></div>
     <p class="mini">Shields left: ${m.shields - shields.length}. ${m.backups ? `Backups left: ${backup ? 0 : 1}. ` : ''}The ${Object.values(m.keep).join(' and the ')} cannot take a shield, because ${Object.keys(m.keep).length > 1 ? 'they run' : 'it runs'} old machines.${level === 2 ? ' Tap one of them to give it the backup.' : ''}</p>
-    <div class="ctl">${m.walls ? [1, 2, 3, 4, 5].map(n => opt('w' + n, `Wall ${n}`, wall === n)).join('') : ''}${opt('clear', 'Clear')}<button type="button" class="go" data-k="run">Let the bug loose</button></div>`);
+    <div class="ctl">${m.walls ? [1, 2, 3, 4, 5].map(n => opt('w' + n, `Wall ${n}`, wall === n)).join('') : ''}${opt('clear', 'Clear')}<button type="button" class="go" data-k="run">Let the virus loose</button></div>`);
   const run = async () => {
     if (busy) return; busy = true; sick = [id(...m.bug)]; let edge = [m.bug];
     while (edge.length) {
@@ -328,13 +330,13 @@ const bugSpread = level => ui => {
     }
     busy = false; draw();
     const lost = Object.keys(m.keep).filter(k => sick.includes(k) && backup !== k);
-    if (lost.length) return ui.say(`The bug reached the ${lost.map(label).join(' and the ')}. Which computers did it pass through to get there?`);
+    if (lost.length) return ui.say(`The virus reached the ${lost.map(label).join(' and the ')}. Which computers did it pass through to get there?`);
     ui.win(level === 1 ? 'The hospital stayed safe, because its neighbours were mended.' : level === 2 ? 'Shields protected one place. The backup brought the other one back.' : 'The wall had to leave a gate open, so you guarded the gate as well.');
   };
   const set = k => {
     if (k === 'clear') { shields = []; backup = ''; wall = 0; }
     else if (k[0] === 'w') wall = wall === +k[1] ? 0 : +k[1];
-    else if (k === id(...m.bug)) return ui.say('The bug is already here. Protect the computers around it.');
+    else if (k === id(...m.bug)) return ui.say('The virus is already here. Protect the computers around it.');
     else if (m.keep[k]) { if (!m.backups) return ui.say(`The ${label(k)} cannot take a shield. Protect the computers beside it.`); backup = backup === k ? '' : k; }
     else if (shields.includes(k)) shields = shields.filter(x => x !== k);
     else if (shields.length === m.shields) return ui.say('No shields left. Tap a shield to take it back.');
@@ -473,9 +475,9 @@ const TOYS = [
   { band: 1, cat: 'scams', title: 'Pop the tricks', word: 'scam', codes: ['2S2', '2K1', '2A1'], run: popTricks,
     say: 'This message feels exciting and scary at the same time. Let’s pop its balloons.', goal: 'Pop every balloon to see what the message really wants.',
     stuck: ['What is hiding behind the balloons? Tap one.', 'Pop all three. Then read the only line that is left.'], aha: 'Hurry, prizes and secrets hide what a message really asks for.' },
-  { band: 1, cat: 'systems', title: 'Stop the bug', word: 'update', codes: ['3K2', '3A2'], run: bugSpread(1),
-    say: 'A computer bug jumps from one computer to the next. The hospital needs our help!', goal: 'Use two shields to keep the bug away from the hospital.',
-    stuck: ['The bug moves up, down, left and right. Where could it step next?', 'Put a shield on each of the two computers that touch the hospital.'], aha: 'Mending one computer helps to protect its neighbours too.' },
+  { band: 1, cat: 'systems', title: 'Stop the virus', word: 'update', codes: ['3K2', '3A2'], run: bugSpread(1),
+    say: 'A computer virus jumps from one computer to the next. The hospital needs our help!', goal: 'Use two shields to keep the virus away from the hospital.',
+    stuck: ['The virus moves up, down, left and right. Where could it step next?', 'Put a shield on each of the two computers that touch the hospital.'], aha: 'Mending one computer helps to protect its neighbours too.' },
   { band: 1, cat: 'judgement', title: 'The noisy pop-up', word: 'popup', codes: ['1S1', '1A1', '2A1'], run: popupStorm,
     say: 'Aah! A box is flashing at me. My tummy feels funny. What do I do?', goal: 'Make the screen calm again.',
     stuck: ['Do not touch the flashing box. Use the buttons below.', 'Stop first. Then leave it. Then tell.'], aha: 'You can always stop first. Nothing bad happens because you waited.' },
@@ -504,7 +506,7 @@ const TOYS = [
     stuck: ['Who can read a postcard on its way? Send one, then try the envelope. What changed?', 'The last question is about who the message was written to.'], aha: 'Encryption protects a message on its way. It does not make the receiver honest.' },
   { band: 3, cat: 'scams', title: 'Link X-ray', word: 'domain', codes: ['7S1', '7K1'], run: linkXray,
     say: 'I can check a link in three seconds now. The secret is to read it backwards.', goal: 'Tap the part of each link that names the real owner.',
-    stuck: ['Where does the site’s name end? Find the first single slash, then read from right to left.', 'Skip the ending, such as .example. The owner’s name is just before it.'], aha: 'The name just before the last ending is the owner. Everything in front of it can be made up.' },
+    stuck: ['Where does the site’s name end? Find the first single slash, then read from right to left.', 'Skip the ending, such as .example or .gov.sg. The owner’s name is just before it.'], aha: 'The name just before the ending is the owner. Some endings have two parts, such as .com.sg. Everything in front can be made up.' },
   { band: 3, cat: 'systems', title: 'Wall, gate and shields', word: 'firewall', codes: ['9K2', '8K1', '8K2'], run: bugSpread(3),
     say: 'If we have a wall, why do we need anything else? Because every wall has a gate.', goal: 'Protect the hospital and the school with one wall and three shields.',
     stuck: ['Normal work must still get through the wall. So where could an attacker get through too?', 'Put up Wall 3, and shield the computer just behind its gate. Then shield the school’s two neighbours.'], aha: 'No single defence is enough, so defenders use layers that cover each other’s gaps.' },

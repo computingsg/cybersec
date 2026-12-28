@@ -74,6 +74,7 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 
 - A learning outcome ticks itself when **every** activity linked to it is finished. Nobody can tick it by hand.
 - Finishing a linked activity again on a **later day** makes the outcome “Stronger”, then “Strongest”.
+- A scene in Nadia’s day is finished when the student’s **first choice** is the sound one. After any other choice the student reads why, then tries the scene again.
 - Play lab simulations are warm-ups. They never tick an outcome.
 - Hints are free, and wrong answers cost nothing.
 
@@ -94,6 +95,7 @@ This guide goes with [Cyber news pathway](SITE), a free site for grades 1 to 12.
 - Any phone, tablet or computer with a current browser. There is nothing to install and no login.
 - Sound is optional. “Read it to me” uses the device’s own voice, so test it before you rely on it.
 - Progress stays in one browser on one device. If students share devices, read [technical problems](#tech) first.
+- Nothing a student does or writes is sent anywhere, and the site sets no cookies. Cloudflare, which delivers the site, counts page visits.
 
 > **Tip.** Open activities from this guide in a private browser window. Your practice then stays apart from a student’s progress on the same device.
 
@@ -171,7 +173,7 @@ Notice that each example includes a wrong turn or a doubt. Students need to see 
 
 | When you want students to… | Try | How it looks here |
 | --- | --- | --- |
-| become curious | **Predict, observe, explain** | Ask for a prediction before anyone presses “Let the bug loose” |
+| become curious | **Predict, observe, explain** | Ask for a prediction before anyone presses “Let the virus loose” |
 | see how an expert thinks | **Think aloud** | Solve the first two items yourself, with your doubts showing |
 | get started without fear | **Worked example, then fade** | Do one together, do one half together, then let them do one alone |
 | think harder | **Guiding questions** | Use the [five moves](#five-moves) below |
@@ -198,7 +200,7 @@ These studies were about programming, science and study habits, not about this s
 4. **Change the setting and ask again.** “What if it were a phone call, not an email?”
 5. **Have them teach it.** “Tell someone who missed today.”
 
-The site does the same in 28 of its activities. Seven activities give a direct hint, because they teach a safety rule, consent, the law or a set routine. A child in trouble should act on “stop, leave it, tell”, not debate it.
+The site does the same in 35 of its activities. Ten activities give a direct hint, because they teach a safety rule, consent, the law or a set routine. A child in trouble should act on “stop, leave it, tell”, not debate it.
 
 ## Questions that work anywhere
 
@@ -288,11 +290,13 @@ Each activity page lists its own errors. These are the ideas that come back ever
 | Progress has vanished | A different browser, a private window, or cleared history | Open the student’s portfolio file, if they saved one. Without it, progress cannot be recovered. Save after each visit from now on. |
 | Another student’s progress shows | A shared device | Open “My portfolio”. Let the other student save their file first, then choose “Clear this browser”. This cannot be undone. |
 | The page looks old after an update | The browser kept an earlier copy | Refresh. If that fails, wait a few hours or use another browser. |
-| The site is blocked | The school’s web filter | Ask your IT team to allow computing.sg. The page also loads its lettering from Google Fonts, but works without it. |
+| The site is blocked | The school’s web filter | Ask your IT team to allow computing.sg. The site loads nothing from any other address. |
 | “Read it to me” is silent or odd | The device has no English voice, or the sound is off | Check the volume and the device’s speech settings. Read aloud yourself. |
 | “This browser cannot compute hashes here” | The address does not start with https | Open the site at its usual address |
-| A right answer is refused | A different form, or an extra word | Read the format beside the answer box. Capital letters, spaces and dashes do not matter. |
+| A right answer is refused | A different form, or an extra word | Read the format beside the answer box. Capital letters, spaces and dashes do not matter, and common forms such as “March 9” for “9 March” are accepted. |
 | An outcome will not tick | Another linked activity is unfinished | Open the outcome in the Learning pathway. Its unfinished activities are listed. |
+| A tick has gone after an update | A new activity was linked to that outcome | Nothing is lost. The outcome ticks again when the student finishes the new activity. |
+| A scene in Nadia’s day will not finish | The first choice was not the sound one | The student reads why, taps “Try it again” and makes the sound choice first. |
 | Animations are distracting | Motion is on | Turn on “reduce motion” in the device’s settings. The site follows it. |
 
 # Care, law and safety
@@ -385,7 +389,7 @@ If you teach elsewhere, replace these with your local numbers before the lesson.
 @id nadia
 @lead Nadia is an invented student who grows up with the chosen grade. She imagines one working day as an incident responder, and thinks aloud while students decide with her.
 
-Grades 1–3 meet five short scenes, grades 4–6 meet nine, and grades 7–12 meet all ten. Nothing is scored, and students may try every option. Grades 10–12 also get a professional’s writing task in each scene.
+Grades 1–3 meet five short scenes, grades 4–6 meet nine, and grades 7–12 meet all ten. Nothing is scored, and students may try every option to read Nadia’s reasoning. A scene is finished when the first choice of a visit is the sound one, so a student who chose something else reads why and tries again. Grades 10–12 also get a professional’s writing task in each scene.
 
 > **Tell younger children** that grown-ups do this job. Nadia is imagining her future, and children do not work at night.
 
@@ -554,7 +558,7 @@ Read a book yourself before you recommend it to a class. Your library may hold s
 
 # Pages to print
 @id print
-@lead Copy these freely for your class.
+@lead Copy these freely for your class. The licence, CC BY-NC-SA 4.0, allows copying and adapting for teaching, with credit.
 
 <div class="sheet">
 
@@ -663,3 +667,4 @@ The method is adapted from [socratic-tutor](https://github.com/janestreet/agent_
 - Nadia, her team and every message, log and account in the activities are invented.
 - Most outside pages were read through a summary tool in December 2026. Prices, dates and rules can change, so check before you plan around them.
 - The three grades in a band share the same five simulations.
+- Found a mistake? Write to [hello@computing.sg](mailto:hello@computing.sg).

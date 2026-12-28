@@ -23,8 +23,8 @@ This is a release candidate.
 | `curriculum/k12-news-led-cybersecurity-pathway.md` | The full pathway, research and sources |
 | `outcomes.js` | The 73 learning outcomes |
 | `stories.js` | News stories, mapped to grade bands and outcomes |
-| `challenges.js` | CTF challenges. Add `grade` to one to give it a row for that grade alone |
-| `practice.js` | Ten short activities for outcomes that the CTF game and Nadia’s day do not cover |
+| `challenges.js` | CTF challenges. Add `grade` to one to give it a row for that grade alone. A typed answer is stored as a hash, and `alt` lists the hashes of other forms that are also accepted |
+| `practice.js` | Twenty short activities for outcomes that the CTF game does not cover, or that would rest on one scene in Nadia’s day |
 | `coach.js` | Guiding questions for learners who are stuck. `curriculum/guiding-questions.md` explains the method, its source and how to add more |
 | `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
@@ -34,6 +34,8 @@ This is a release candidate.
 | `curriculum/play-lab.md` | Why the Play lab works the way it does, with sources and notes for teachers |
 | `folio.js` | The portfolio file: how it is written, checked, read back and joined with other work |
 | `app.js`, `style.css`, `index.html` | The site |
+| `fonts/` | The Barlow typeface, served from here so that no font service is contacted |
+| `LICENSE.md`, `LICENSE-CODE.txt` | The licences: CC BY-NC-SA 4.0 for text and pictures, MIT for code |
 | `guide/` | The teachers’ guide: a web book (`index.html`) and a print book (`teachers-guide.pdf`), both made by `build.js` |
 
 ## Add a news story
@@ -49,6 +51,7 @@ The outcome codes in `challenges.js`, `practice.js` and `day.js` make the links.
 
 - **Progress:** an outcome fills up as its activities are finished.
 - **Achieved:** the outcome is ticked only when every linked activity is finished. There is no manual tick.
+- **Scenes in Nadia’s day:** a scene is finished when the learner’s first choice in a visit is the sound one. After any other choice the learner reads why and tries again.
 - **Stronger, then strongest:** the learner finishes any linked activity again on a later day, then again on another later day. Practice on the same day does not count, because recalling something after a gap is what strengthens it.
 
 News lessons happen in class, so the site cannot detect them and they do not count.
@@ -69,7 +72,7 @@ Edit `guide/book.md` for the chapters, or `guide/activities.js` for the notes on
 - Tasks, answers, outcomes, words, stories and guiding questions come from the site’s own files. Run the build again after you change any of those.
 - A new activity needs notes in `activities.js`. The build stops if they are missing, or if a typed answer does not match the site.
 - If a simulation looks different, run `node guide/build.js --shots` to take its pictures again.
-- The PDF has its own look, in `guide/print.css`. It follows the H2, G3 and G0 Computing books: numbered banners, a running header, page numbers in the colour of the part, tabs, page references, QR codes and bookmarks. The build warns you if an activity no longer fits its one or two pages.
+- The PDF has its own look, in `guide/print.css`. It follows the H2, G3 and G0 Computing books: numbered banners, a running header, page numbers in the colour of the part, tabs, page references, QR codes and bookmarks. The build warns you if an activity no longer fits its one or two pages. A practice whose notes are too long for one page takes `two: true` in `activities.js`, and is then set out on two pages like a grade 12 challenge.
 - If you change `guide.css`, raise its `?v=` number in `build.js`.
 
 To link to one activity, use `https://computing.sg/cybersec/#open-` and its id, such as `#open-b2-scams`.
@@ -78,7 +81,7 @@ To link to one activity, use `https://computing.sg/cybersec/#open-` and its id, 
 
 “My portfolio” saves a student's outcomes, dates and own explanations as one web page file. It opens in any browser without this site, and the site can read it back on another device. A student can use the same file from grade 1 until after they leave school.
 
-- **Private:** the site has no server and receives nothing. The file does not ask for a name or school.
+- **Private:** nothing a student does or writes is sent anywhere, and the site sets no cookies. The file does not ask for a name or school. Cloudflare, which delivers the site, counts page visits. Fonts are served from this repository.
 - **Growing:** writing from each day is kept, so earlier explanations stay beside later ones.
 - **Not a certificate:** anyone can edit the file.
 - **Safe to open:** the file runs no scripts, and the site keeps only the parts that it expects from a file.
@@ -96,3 +99,7 @@ Browsers keep old files for up to four hours. When you change a script, the styl
 - Challenge answers can be found in the page's code, so use the game for practice and not for graded tests.
 - All messages, logs and accounts in the challenges and in Nadia’s day are invented. So are Nadia, her team and the organisations they protect.
 - Nadia is not a real child. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana).
+
+## Licence and contact
+
+© 2026 ComputingSG. This is a community guide, not official advice. Text and pictures are under [CC BY-NC-SA 4.0](LICENSE.md), and code is under the [MIT licence](LICENSE-CODE.txt). Found a mistake? Write to hello@computing.sg.

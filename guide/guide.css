@@ -1,3 +1,10 @@
+/* Barlow is served from this site (SIL Open Font License, ../fonts/OFL-barlow.txt). */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/barlow-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1828);--ink:light-dark(#0f1b2d,#f2f5f8);--soft:light-dark(#4a5769,#b6c2cf);--line:light-dark(#cbd6df,#38495d);--head:light-dark(#b9d6e3,#10294a);--blue:light-dark(#0b4ea2,#8fc1ff);--fill:light-dark(#16305c,#2a69b8);--red:light-dark(#c8202f,#ff8a8f);--tint:light-dark(#eef5f9,#11243a);--sun:#ffd21f;--round:12px}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}

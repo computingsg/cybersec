@@ -127,3 +127,4 @@ p.on{margin-top:6pt}
 #a-4-scams .sim img{max-height:48mm}#a-4-scams p{margin-bottom:4pt}
 /* Grade 12 logs have long lines, so they take the full width and the QR code goes below */
 .act:not(.stop) .task:has(pre){display:block}.act:not(.stop) .task:has(pre) .qr{display:flex;gap:3mm;align-items:center}.act:not(.stop) .task:has(pre) .qr svg{margin:0}
+.dests{position:absolute;width:0;height:0;overflow:hidden}

@@ -1,10 +1,12 @@
 # News-led cybersecurity pathway for grades 1–12
 
-Release candidate, 28 December 2026
+Release candidate, 29 December 2026
 
 Students meet cybersecurity through the news. Each recent story is mapped to one attitude, one piece of knowledge and one skill that suits their grade, and they finish by doing something with it. The pathway has four bands, 73 learning outcomes and a routine that works for any story.
 
 This is a release candidate. The outcomes draw on published curricula and research.
+
+An [interactive version](https://computing.sg/cybersec/) has five views: a play lab of 20 small simulations, this learning pathway, a simulated capture the flag (CTF) game with 25 challenges, a day in the life of a cybersecurity professional, and a portfolio that the student keeps. Every outcome is linked to activities there, and a [teachers’ guide](https://computing.sg/cybersec/guide/) explains each one.
 
 ## What the world teaches
 
@@ -55,8 +57,8 @@ Each code gives the grade, the strand and a number: **5K2** is grade 5, knowledg
 
 | Strand | Grade 1 (age 6–7) | Grade 2 (age 7–8) | Grade 3 (age 8–9) |
 | --- | --- | --- | --- |
-| Attitudes | **1A1** Tell a trusted adult when something on a screen feels wrong, without fear of blame.<br>**1A2** Treat other people’s devices and accounts as their belongings. | **2A1** Pause before tapping, and see pausing as a strength.<br>**2A2** Ask before sharing a photo or fact about someone else. | **3A1** Be kind to someone who was tricked.<br>**3A2** Accept that locks and checks take time because they protect people. |
-| Knowledge | **1K1** Name things that are private, and who may know them.<br>**1K2** Say why a password is like a key. | **2K1** Know that people and messages online may not be what they seem.<br>**2K2** Know that apps, games and toys can store what you say or type. | **3K1** Give examples of proving who you are: something you know, have or are.<br>**3K2** Know that banks, hospitals and schools keep information on computers that people work to protect. |
+| Attitudes | **1A1** Tell a trusted adult when something on a screen feels wrong, without fear of blame.<br>**1A2** Treat other people’s devices and accounts as theirs. Ask before you use them. | **2A1** Pause before tapping, and see pausing as a strength.<br>**2A2** Ask before sharing a photo or fact about someone else. | **3A1** Be kind to someone who was tricked.<br>**3A2** Accept that locks and checks take time because they protect people. |
+| Knowledge | **1K1** Name things that are private, and who may know them.<br>**1K2** Say why a password is like a key. | **2K1** Know that people and messages online may not be what they seem.<br>**2K2** Know that apps, games and toys can store what you say or type. | **3K1** Give examples of proving who you are: something you know, have or are.<br>**3K2** Know that banks, hospitals and schools keep facts about us on computers. People work to keep them safe. |
 | Skills | **1S1** Act out “stop, leave it, tell”.<br>**1S2** Log in to your own account and log out. | **2S1** Sort information into share, ask first and keep private.<br>**2S2** Spot two warning signs in a message, such as hurry or secrets. | **3S1** Make a long passphrase you can remember, and keep it private.<br>**3S2** Check a message another way, such as asking an adult to call. |
 | Apply it to the news | Retell a story with picture cards and point to who helped. | Decide what a toy or app in a story should not be told. | Make a class poster with one safe action from a story. |
 
@@ -64,8 +66,8 @@ Each code gives the grade, the strand and a number: **5K2** is grade 5, knowledg
 
 | Strand | Grade 4 (age 9–10) | Grade 5 (age 10–11) | Grade 6 (age 11–12) |
 | --- | --- | --- | --- |
-| Attitudes | **4A1** Question surprising messages and headlines before believing or forwarding them.<br>**4A2** Own up to a mistake quickly, because early reporting limits harm. | **5A1** Use other people’s accounts and data only with permission.<br>**5A2** Keep safe habits when nobody is checking, and update them when advice changes. | **6A1** Weigh convenience against safety.<br>**6A2** Help younger children and older relatives respectfully. |
-| Knowledge | **4K1** Describe common tricks such as phishing, fake prizes and impersonation, and how AI can make them convincing.<br>**4K2** Explain why every account needs a different password. | **5K1** Explain what a second login step adds.<br>**5K2** Explain what a data breach is, and how leaked details make scams more believable. | **6K1** Describe how a device, an app and a company’s server connect, and where information could be exposed.<br>**6K2** Explain keeping data secret, correct and available, with everyday examples. |
+| Attitudes | **4A1** Stop and question a surprising message or headline before you believe it or pass it on.<br>**4A2** Own up to a mistake quickly, because early reporting limits harm. | **5A1** Use other people’s accounts and data only with permission.<br>**5A2** Keep safe habits when nobody is checking, and update them when advice changes. | **6A1** Weigh what is easy against what is safe.<br>**6A2** Help younger children and older relatives, and do it with respect. |
+| Knowledge | **4K1** Describe common tricks such as phishing, fake prizes and impersonation, and how AI can make them convincing.<br>**4K2** Explain why every account needs a different password. | **5K1** Explain what a second login step adds.<br>**5K2** Explain what a data breach is, and how leaked details make scams more believable. | **6K1** Describe how a device, an app and a company’s server are joined, and where someone could see the data.<br>**6K2** Explain why data should stay secret, stay correct and be there when needed. Give everyday examples. |
 | Skills | **4S1** Check a sender, link or request through an official channel.<br>**4S2** Find the claim, source and date in a news story. | **5S1** With an adult, turn on two-step login and review app permissions.<br>**5S2** Use a simple cipher and explain what encryption protects. | **6S1** Back up and restore a file, and install an update.<br>**6S2** Follow a plan for a suspected scam: stop, secure the account, save evidence, report. |
 | Apply it to the news | Sort a story into facts, claims and unknowns. | List what a scammer could do with the details leaked in a story. | Write a one-page advice card for a family member. |
 
@@ -133,7 +135,7 @@ Copy this card for each story.
 
 The strongest lesson in this story is about evidence, because the cause has not been published. Teachers should not say that customers were careless or that a particular method was used.
 
-**Confirmed as of 27 December 2026**, from the [bank’s notice](https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page) and [Straits Times reporting on Yahoo](https://sg.news.yahoo.com/maybank-singapore-hit-cyberattack-unauthorised-151300010.html):
+**Confirmed as of 29 December 2026**, from the [bank’s notice](https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page) and [Straits Times reporting on Yahoo](https://sg.news.yahoo.com/maybank-singapore-hit-cyberattack-unauthorised-151300010.html):
 
 - Unusual activity was detected on 24 December, and web banking has been restricted since 25 December.
 - About 1,160 customers had unauthorised activity. Of these, 138 had unauthorised transfers totalling S$227,000.
@@ -147,7 +149,7 @@ The strongest lesson in this story is about evidence, because the cause has not 
 | --- | --- | --- | --- |
 | Grades 1–3 | Who helped? | Match helpers (bank staff, police, cyber experts) to what they do. Act out telling an adult about a strange message. | 1A1, 3K2, 3S2 |
 | Grades 4–6 | What is true, and what might come next? | Sort the facts into confirmed and unknown. Then check a teacher-made “restore your account” message against the bank’s official contact details. | 4A1, 6K2, 4S1 |
-| Grades 7–9 | What failed, and do we know why? | Compare the bank’s notice with the news report. Draw three possible causes, and list the evidence needed to support or rule out each one. | 7A1, 8A2, 9K2, 7S2 |
+| Grades 7–9 | What failed, and do we know why? | Compare the bank’s notice with the news report. Draw three possible causes, and list the evidence needed to support or rule out each one. | 7A1, 9K2, 7S2 |
 | Grades 10–12 | What should change? | Role-play the bank, regulator, police and customers over the first 48 hours. Draft a public notice, then debate who should bear losses. | 11A1, 11K1, 12K1, 11S1 |
 
 **Number link for grades 6 and up:** about 12% of affected customers lost money (138 of 1,160), and the average was about S$1,645 each. Ask why an average can hide very different losses.
@@ -156,18 +158,18 @@ The strongest lesson in this story is about evidence, because the cause has not 
 
 ## More 2026 stories, already mapped
 
-These eight stories cover all four bands. Facts are as reported on 27 December 2026, and several cases are still open.
+These eight stories cover all four bands. Facts are as reported on 29 December 2026, and several cases are still open. The grades and outcome codes are the ones the site uses for each story.
 
 | Story | What is reported | Best for | Attitude | Knowledge | Skill |
 | --- | --- | --- | --- | --- | --- |
-| [Blackboard outage](https://casrai.org/news/blackboard-unauthorised-access-restoration-24-36-hours-2026) (Dec) | The learning platform went offline worldwide on 26 December. The company confirmed unauthorised access. Whether personal data was taken is unknown. | Grades 4–12 | 7A1 | 6K2 | 6S1, 11S1 |
-| [NHG Health breach](https://www.asiaone.com/singapore/nhg-data-breach) (Dec) | Personal details of about 1.1 million people were accessed in a customer system. Medical records and bank details were not. A weakness linked to a vendor service is the preliminary cause. | Grades 5–12 | 9A2 | 5K2, 9K2 | 8S2 |
-| [Singapore raises its cyber alert level](https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/) (Dec) | The Cyber Security Agency cited a surge in incidents, many from preventable weaknesses such as unpatched software and weak access controls. | Grades 9–12 | 12A1 | 10K1, 11K2 | 11S2 |
-| [Swiss school platform intrusion](https://www.vd.ch/actualites/actualite/news/26762-intrusion-dans-la-plateforme-de-support-informatique-de-lenseignement-postobligatoire-un-mineur-interpelle) (Oct) | A 16-year-old is suspected of unauthorised access to a support platform serving about 38,000 students. The case is with the juvenile court. | Grades 7–10 | 8A1 | 8K3 | 9S1 |
-| [Teenager and an anime streaming service](https://www.tokyoreporter.com/japan-news/saitama-boy-15-used-chatgpt-to-hack-bandai-anime-streaming-site-force-46000-unsubscriptions/) (Jul) | Tokyo police arrested a 15-year-old over 46,812 cancelled memberships. He allegedly used ChatGPT to build the program. | Grades 8–12 | 8A1, 10A1 | 9K1 | 7S2 |
-| [Stolen Roblox accounts](https://www.bleepingcomputer.com/news/security/hackers-arrested-for-hijacking-and-selling-610-000-roblox-accounts/amp/) (Apr) | Ukrainian police arrested three people over more than 610,000 hijacked accounts. Password-stealing malware was disguised as a game tool. | Grades 4–9 | 6A1 | 4K2, 8K2 | 5S1, 8S1 |
-| [AI plush toy chats exposed](https://www.malwarebytes.com/blog/news/2026/02/an-ai-plush-toy-exposed-thousands-of-private-chats-with-children) (Feb) | About 50,000 conversations between children and Bondu toys could be read by anyone with a Google account. The company closed the gap and added login checks. | Grades 1–6 | 2A2 | 2K2, 6K1 | 2S1 |
-| [Singapore scam figures](https://www.police.gov.sg/docs/spf/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf) (first half) | 16,821 cases and about S$410.6 million lost. People aged 19 and below were 6.6% of victims, mostly through e-commerce, phishing and job scams. | Grades 5–12 | 3A1, 8A2 | 7K1 | 6S2, 7S1 |
+| [Blackboard outage](https://casrai.org/news/blackboard-unauthorised-access-restoration-24-36-hours-2026) (Dec) | The learning platform went offline worldwide on 26 December. The company confirmed unauthorised access and began to restore the service on 27 December. Whether personal data was taken is unknown. | Grades 4–12 | 6A1, 9A2, 11A2 | 6K2, 9K2, 11K1 | 6S1, 7S2, 11S1 |
+| [NHG Health breach](https://www.asiaone.com/singapore/nhg-data-breach) (Dec) | Personal details of about 1.1 million people were accessed in a customer system, including administrative codes for chronic diseases. Patient medical records and bank details were not. A weakness linked to a vendor service is the preliminary cause. | Grades 1–12 | 2A2, 4A1, 9A2, 10A2 | 1K1, 5K2, 9K2, 11K2 | 2S1, 4S1, 8S2, 11S2 |
+| [Singapore raises its cyber alert level](https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/) (Dec) | The Cyber Security Agency cited a surge in incidents, many from preventable weaknesses such as unpatched software and weak access controls. | Grades 4–12 | 5A2, 6A2, 8A2, 12A1 | 9K2, 10K1 | 6S1, 9S1, 11S2 |
+| [Swiss school platform intrusion](https://www.vd.ch/actualites/actualite/news/26762-intrusion-dans-la-plateforme-de-support-informatique-de-lenseignement-postobligatoire-un-mineur-interpelle) (Oct) | A 16-year-old is suspected of unauthorised access to a support platform serving about 38,000 students. The case is with the juvenile court. | Grades 7–12 | 8A1, 10A1 | 8K3, 9K1, 12K1 | 10S1 |
+| [Teenager and an anime streaming service](https://www.tokyoreporter.com/japan-news/saitama-boy-15-used-chatgpt-to-hack-bandai-anime-streaming-site-force-46000-unsubscriptions/) (Jul) | Tokyo police arrested a 15-year-old over 46,812 cancelled memberships. He allegedly used ChatGPT to build the program. | Grades 7–12 | 8A1, 11A2 | 9K1, 12K2 | 7S2, 12S1 |
+| [Stolen Roblox accounts](https://www.bleepingcomputer.com/news/security/hackers-arrested-for-hijacking-and-selling-610-000-roblox-accounts/amp/) (Apr) | Ukrainian police arrested three people over more than 610,000 hijacked accounts. Password-stealing malware was disguised as a game tool. | Grades 1–9 | 2A1, 6A1, 7A1 | 1K2, 4K2, 8K2 | 1S1, 5S1, 8S1 |
+| [AI plush toy chats exposed](https://www.malwarebytes.com/blog/news/2026/02/an-ai-plush-toy-exposed-thousands-of-private-chats-with-children) (Feb) | About 50,000 conversations between children and Bondu toys could be read by anyone with a Google account. The company closed the gap and added login checks. | Grades 1–9 | 2A2, 6A1, 7A2 | 2K2, 6K1, 9K2 | 2S1, 5S1, 8S2 |
+| [Singapore scam figures](https://www.police.gov.sg/docs/spf/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf) (first half) | 16,821 cases and about S$410.6 million lost. People aged 19 and below were 6.6% of victims, mostly through e-commerce, phishing and job scams. | Grades 1–12 | 3A1, 6A2, 8A2, 12A1 | 2K1, 4K1, 7K1, 10K1 | 2S2, 6S2, 7S1, 12S2 |
 
 **A useful trap:** some sites claim Roblox itself was breached in 2026, while [another review](https://settlementinsight.com/roblox-data-breach-lawsuit) says the logins came from players’ own infected devices. Grade 7 students can compare the two for outcome 7S2.
 

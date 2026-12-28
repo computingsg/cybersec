@@ -26,21 +26,23 @@ The skill is written for someone who asks an AI to teach them a subject to maste
 
 Questions work when the learner can reason their way to the answer from what is on the screen. They are a poor fit when a child needs a rule at once, or a fact they could not work out.
 
-**28 activities use guiding questions:**
+**35 activities use guiding questions:**
 
 - Grades 1–3: Know it, have it, are it; What can the toy hear?; Spot the warning signs; Build a passphrase.
-- Grades 4–6: all five CTF challenges.
-- Grades 7–9: all five CTF challenges; Audit Kai's accounts; Read the case file.
-- Grades 10–12: all ten CTF challenges; Weigh the sources; Plan a project that works.
+- Grades 4–6: all five CTF challenges; The second lock; Does the app need that?; Secret, correct, available.
+- Grades 7–9: all five CTF challenges; Three protectors; In, then what?; Audit Kai's accounts; Read the case file; Model the canteen stall.
+- Grades 10–12: all ten CTF challenges; Which tool does the job?; Weigh the sources; Plan a project that works.
 
-**7 activities keep a direct hint:**
+**10 activities keep a direct hint:**
 
 | Activity | Why |
 | --- | --- |
 | Stop, leave it, tell | A safety rule. A child in trouble should act on it, not debate it. |
 | Whose is it?; May I share this?; Your post, their data | Rules about consent. The answer is always to ask first. |
 | Test with permission | A legal line that is not open to discovery. |
-| Log in, log out; Who helps the bank? | A routine and a set of facts. |
+| Log in, log out; Who helps the bank?; Follow the photo | A routine and a set of facts. |
+| Which law? | Facts of law that a student cannot work out. |
+| Worth the wait | A short sorting task for the youngest, where a direct hint is quicker. |
 
 Nadia's day is unchanged. She already thinks aloud after each choice.
 
