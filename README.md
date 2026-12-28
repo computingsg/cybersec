@@ -22,6 +22,7 @@ This is a design draft that has not yet been tried in classrooms.
 | `challenges.js` | CTF challenges |
 | `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
+| `images/preview.jpg`, `favicon.*`, `apple-touch-icon.png` | Link preview picture for chat apps, and the site icon |
 | `curriculum/life-as-a-cybersecurity-professional.md` | Plan and teacher guide for Nadia’s day |
 | `app.js`, `style.css`, `index.html` | The site |
 
