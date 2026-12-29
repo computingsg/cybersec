@@ -19,7 +19,7 @@ The skill is written for someone who asks an AI to teach them a subject to maste
 | Review earlier ideas without warning | Changed. A learner who returns to an activity first answers one question from memory. |
 | Teach the idea back | Changed. The learner explains it to a person, because the site cannot judge free speech or writing. |
 | Diagnose with three to five questions first | Left out. The first answer to the activity shows where the learner is. |
-| Levels from 0 to 5 | Left out. The site already has Achieved, Stronger and Strongest. The new questions do not affect them. |
+| Levels from 0 to 5 | Left out. The site already has Practised, Stronger and Strongest. The new questions do not affect them. |
 | Avoid praise and challenge the learner's answers | Softened. Replies are warm and specific, and say what was sound about the thinking. |
 
 ## Where questions are used, and where they are not

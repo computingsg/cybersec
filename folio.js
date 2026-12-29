@@ -44,7 +44,7 @@ const folio = (() => {
   // grades: [{ grade, name, items: [{ code, text, state, since, words }] }], next: [text]
   function page(S, today, grades, next) {
     const data = JSON.stringify({ format: FORMAT, version: 1, saved: today, ...record(S) }).replace(/</g, '\\u003c');
-    const item = i => `<li><h3>${safe(i.text)}</h3><p class="s">${i.since ? `Achieved on ${nice(i.since)}. Strength: ${safe(i.state)}` : safe(i.state)} (${i.code})</p>${[...i.words].reverse().map(([d, t]) => `<blockquote>${safe(t)}<footer>In my own words, ${nice(d)}</footer></blockquote>`).join('')}</li>`;
+    const item = i => `<li><h3>${safe(i.text)}</h3><p class="s">${i.since ? `Completed on ${nice(i.since)}. Strength: ${safe(i.state)}` : safe(i.state)} (${i.code})</p>${[...i.words].reverse().map(([d, t]) => `<blockquote>${safe(t)}<footer>In my own words, ${nice(d)}</footer></blockquote>`).join('')}</li>`;
     return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">

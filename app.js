@@ -12,7 +12,7 @@ const bandOf = g => Math.ceil(g / 3);
 const returning = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
 
 // S.home is the learner's own grade. S.grade is the grade on screen, which differs while they explore.
-let S = { home: 0, grade: 6, story: 'maybank', won: {}, hints: {}, day: {}, log: {}, toys: {}, words: {}, saved: null };
+let S = { home: 0, grade: 6, story: '', storyFor: 0, won: {}, hints: {}, day: {}, log: {}, toys: {}, words: {}, saved: null };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* start fresh */ }
 if (!GRADES[S.grade]) S.grade = 6;
 if (!GRADES[S.home]) S.home = returning() ? +S.grade : 0; // Learners from before S.home existed keep their grade.
@@ -61,14 +61,14 @@ const record = key => { const l = S.log[key] || (S.log[key] = []); if (!l.includ
 // Work finished before the log existed has no date, so count it from today.
 for (const key of [...Object.keys(S.won), ...Object.keys(S.day)]) if (!S.log[key]) record(key);
 
-// Every activity linked to an outcome. The outcome is achieved once all of them are done.
+// Every activity linked to an outcome. The outcome is ticked once all of them are done.
 // It then grows stronger each time one of them is finished again on a later day, twice at most.
 const activities = code => [
   ...PRACTICE.filter(c => c.codes.includes(code)).map(c => ({ key: c.id, kind: 'Practice', title: c.title, play: c.id, done: !!S.won[c.id] })),
   ...CHALLENGES.filter(c => c.codes.includes(code)).map(c => ({ key: c.id, kind: 'CTF', title: c.title, play: c.id, done: !!S.won[c.id] })),
   ...DAY.flatMap(d => Object.keys(d.levels).filter(l => d.levels[l].codes.includes(code)).map(l => ({ key: d.id + l, kind: 'Nadia’s day', title: d.title, scene: d.id, done: !!S.day[d.id + l] })))
 ];
-const LEVELS = ['', 'Achieved', 'Stronger', 'Strongest'];
+const LEVELS = ['', 'Practised', 'Stronger', 'Strongest'];
 function status(code) {
   const a = activities(code), n = a.filter(x => x.done).length, all = a.length > 0 && n === a.length;
   if (!all) return { a, n, all, level: 0 };
@@ -79,14 +79,14 @@ function status(code) {
   const next = ready ? a[logs.map((l, i) => [l.at(-1), i]).sort()[0][1]].key : null;
   return { a, n, all, level, ready, next, since: first };
 }
-const mark = on => `<svg class="mark ${on ? 'full' : ''}" viewBox="0 0 24 24" role="img" aria-label="${on ? 'Achieved' : 'Not achieved yet'}"><rect x="1.5" y="1.5" width="21" height="21" rx="4"/>${on ? '<path d="M6 12.5l4 4 8-9"/>' : ''}</svg>`;
+const mark = on => `<svg class="mark ${on ? 'full' : ''}" viewBox="0 0 24 24" role="img" aria-label="${on ? 'Practised' : 'Not finished yet'}"><rect x="1.5" y="1.5" width="21" height="21" rx="4"/>${on ? '<path d="M6 12.5l4 4 8-9"/>' : ''}</svg>`;
 // Square steps are activities. Round steps are later practice.
 const meter = s => `<span class="steps-bar" aria-hidden="true">${s.a.map((_, i) => `<i class="${i < s.n ? 'fill' : ''}"></i>`).join('')}<i class="dot ${s.level > 1 ? 'fill' : ''}"></i><i class="dot ${s.level > 2 ? 'fill' : ''}"></i></span>`;
 const stateOf = s => !s.all ? `${s.n} of ${s.a.length} ${s.a.length === 1 ? 'activity' : 'activities'} done` :
   s.level === 3 ? 'Strongest. You came back to this twice.' : `${LEVELS[s.level]}. ${s.ready ? `Practise again now to make it ${LEVELS[s.level + 1].toLowerCase()}.` : 'Practise again another day to make it stronger.'}`;
 // What finishing this activity now would do for one outcome.
 const effect = (s, key) => {
-  if (!s.all) return s.a.find(x => x.key === key).done ? `${stateOf(s)}. Finish the others to achieve it.` : s.n === s.a.length - 1 ? 'Finish this to achieve it.' : `This takes you from ${s.n} to ${s.n + 1} of ${s.a.length} activities.`;
+  if (!s.all) return s.a.find(x => x.key === key).done ? `${stateOf(s)}. Finish the others to complete it.` : s.n === s.a.length - 1 ? 'Finish this to complete it.' : `This takes you from ${s.n} to ${s.n + 1} of ${s.a.length} activities.`;
   return s.ready ? `${LEVELS[s.level]}. Finish this again to make it ${LEVELS[s.level + 1].toLowerCase()}.` : stateOf(s);
 };
 const isMine = code => parseInt(code) === +S.grade;
@@ -97,7 +97,7 @@ const split = (codes, list) => {
   return `${list(mine)}<details class="more"><summary>Also builds ${rest.length} ${rest.length === 1 ? 'outcome' : 'outcomes'} from other grades</summary>${list(rest)}</details>`;
 };
 // What is still to do for one outcome of the grade on screen, shown right after an activity is finished.
-const left = (code, s) => isMine(code) && !s.all ? `<div class="todo"><p>To achieve ${code}, finish ${s.a.length - s.n === 1 ? 'this one too' : 'these too'}:</p>${s.a.filter(x => !x.done).map(x => `<button type="button" data-left="${code}:${x.key}"><span>${x.kind}</span>${esc(x.title)}</button>`).join('')}</div>` : '';
+const left = (code, s) => isMine(code) && !s.all ? `<div class="todo"><p>To complete ${code}, finish ${s.a.length - s.n === 1 ? 'this one too' : 'these too'}:</p>${s.a.filter(x => !x.done).map(x => `<button type="button" data-left="${code}:${x.key}"><span>${x.kind}</span>${esc(x.title)}</button>`).join('')}</div>` : '';
 const goals = (codes, key, finished) => split(codes, some => `<ul class="goals">${some.map(c => { const s = status(c); return `<li>${mark(s.all)}<div><button type="button" data-goal="${c}" aria-label="Show outcome ${c} in the learning pathway">${c}</button> ${gloss(outcome(c))}<small>${meter(s)}${finished ? stateOf(s) : effect(s, key)}</small>${finished ? left(c, s) : ''}</div></li>`; }).join('')}</ul>`);
 
 const LOOKS = {
@@ -133,7 +133,7 @@ function drawTrail() {
   if (!S.home) return;
   const all = statuses(S.grade), n = all.filter(s => s.all).length, ready = all.filter(s => s.ready).length, most = all.filter(s => s.level === 3).length, x = nextUp(VIEW_KIND[shown]);
   const away = +S.grade !== +S.home;
-  const say = `${n === all.length ? `All ${n}` : `${n} of ${all.length}`} outcomes achieved${most ? `, ${most} at strongest` : ''}.${ready ? ` ${ready} ready to strengthen today.` : ''}`;
+  const say = `${n === all.length ? `All ${n}` : `${n} of ${all.length}`} outcomes practised${most ? `, ${most} at strongest` : ''}.${ready ? ` ${ready} ready to strengthen today.` : ''}`;
   $('trail').className = away ? 'away' : '';
   $('trail').innerHTML = `<img src="images/nadia-${S.grade}-face.webp?v=2" alt="" width="192" height="192">
     <div class="where"><b id="trail-title" tabindex="-1">${away ? `You are exploring Grade ${S.grade}` : `Your grade: Grade ${S.grade}`}</b><span id="tally" role="status">${say}</span></div>
@@ -160,15 +160,20 @@ function drawLearn() {
 }
 function drawLesson() {
   const band = bandOf(S.grade), list = STORIES.filter(s => s.bands[band]);
-  const s = list.find(x => x.id === S.story) || list[0], t = s.bands[band];
-  $('story').innerHTML = list.map(x => `<option value="${x.id}" ${x === s ? 'selected' : ''}>${esc(x.title)} (${esc(x.when)})</option>`).join('');
+  // Offer the story that fits this grade best: one that builds one of its skills, then one that builds any of its outcomes.
+  // A story that the learner chose stays until the grade changes.
+  const fit = x => { const c = x.bands[band].codes.filter(isMine); return c.some(k => /S/.test(k)) ? 2 : c.length ? 1 : 0; };
+  const best = [...list].sort((a, b) => fit(b) - fit(a));
+  const s = +S.storyFor === +S.grade && list.find(x => x.id === S.story) || best[0], t = s.bands[band];
+  const options = some => some.map(x => `<option value="${x.id}" ${x === s ? 'selected' : ''}>${esc(x.title)} (${esc(x.when)})</option>`).join(''), more = best.filter(x => !fit(x));
+  $('story').innerHTML = `<optgroup label="Builds Grade ${S.grade} outcomes">${options(best.filter(fit))}</optgroup>${more.length ? `<optgroup label="More stories for ${BANDS[band].grades.toLowerCase()}">${options(more)}</optgroup>` : ''}`;
   const linked = CHALLENGES.filter(c => c.band === band && c.story === s.id && (!c.grade || c.grade === +S.grade));
   const facts = band === 1 ? `<p class="ask">${esc(s.simple)}</p>` : `<ul>${s.known.map(k => `<li>${esc(k)}</li>`).join('')}</ul><p><b>Not known yet:</b> ${esc(s.unknown.join('. '))}.</p>`;
   $('lesson').innerHTML = `<ol class="steps">
     <li><h3>Name the facts</h3>${facts}<p class="note"><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a>, read ${esc(s.read)}. ${s.also ? `Compare with: <a href="${esc(s.also.url)}" rel="noopener">${esc(s.also.source)}</a>. ` : ''}Check for updates before class.</p></li>
     <li><h3>Examine it</h3><p class="ask">${esc(t.ask)}</p></li>
     <li><h3>Work out what we can do</h3>${split(t.codes, some => `<ul>${codeLine(some)}</ul>`)}</li>
-    <li><h3>Show it</h3><p>${esc(t.make)}</p><p><b>Grade ${S.grade} news task:</b> ${esc(GRADES[S.grade].apply)}</p>
+    <li><h3>Show it</h3><p>Choose one of these.</p><ul><li>${esc(t.make)}</li><li><b>For Grade ${S.grade}, with any story:</b> ${esc(GRADES[S.grade].apply)}</li></ul>
     ${linked.length ? `<div class="acts">${linked.map(c => `<button type="button" class="go" data-play="${c.id}">${S.won[c.id] ? 'Replay' : 'Play'}: ${esc(c.title)}</button>`).join('')}</div>` : ''}</li></ol>`;
 }
 function drawBoard() {
@@ -416,7 +421,7 @@ function showGoal(code) {
 // Solving an activity redraws the outcomes, so put the focus back on the button that opened it.
 // C is null when the learner went somewhere else, and that place has the focus.
 $('play').addEventListener('close', () => { if (!C) return; const b = [...document.querySelectorAll(`[data-play="${C.id}"]`)].find(x => x.offsetParent); (b || document.querySelector('[data-to]')).focus({ preventScroll: true }); });
-$('story').onchange = e => { S.story = e.target.value; save(); drawLesson(); };
+$('story').onchange = e => { S.story = e.target.value; S.storyFor = +S.grade; save(); drawLesson(); };
 for (const id of ['lesson', 'board', 'board-more']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
 let sure = false;
 $('reset').onclick = e => {
@@ -458,7 +463,7 @@ $('play').onclick = async e => {
   else if (d.toy) { if (solved) $('play').close(); openToy(d.toy); }
   else if (d.act === 'lesson') {
     const story = C.story, band = C.band;
-    if (STORIES.find(s => s.id === story).bands[band]) S.story = story;
+    if (STORIES.find(s => s.id === story).bands[band]) { S.story = story; S.storyFor = +S.grade; }
     $('play').close(); setGrade(bandOf(S.grade) === band ? S.grade : band * 3); go('learn');
     document.querySelector('.lesson').scrollIntoView();
   } else if (d.act === 'next') {
@@ -575,7 +580,7 @@ function drawSaved() {
 const older = code => (S.words[code] || []).slice(0, -1).reverse();
 function wordsOf(code) {
   const l = S.words[code] || [], s = status(code), young = parseInt(code) < 4;
-  return `<div class="entry" data-entry="${code}">${mark(s.all)}<div><h4>${gloss(outcome(code))}</h4><small>${meter(s)}${code}. ${s.all ? `Achieved on ${folio.nice(s.since)}. ` : ''}${stateOf(s)}</small>
+  return `<div class="entry" data-entry="${code}">${mark(s.all)}<div><h4>${gloss(outcome(code))}</h4><small>${meter(s)}${code}. ${s.all ? `Completed on ${folio.nice(s.since)}. ` : ''}${stateOf(s)}</small>
     <label for="w-${code}">${young ? 'Say what you learned. A grown-up can type your words.' : l.length ? 'My own words. Can you explain it better now?' : 'Explain it in your own words, with an example you can relate to.'}</label>
     <textarea id="w-${code}" data-words="${code}" rows="4" maxlength="${folio.LONGEST}">${esc(l.length ? l.at(-1)[1] : '')}</textarea>
     ${older(code).length ? `<details class="more"><summary>What I wrote before</summary>${older(code).map(([d, t]) => `<blockquote>${esc(t)}<footer>${folio.nice(d)}</footer></blockquote>`).join('')}</details>` : ''}</div></div>`;

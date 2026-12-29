@@ -156,7 +156,7 @@ Research on learning supports showing students how you think, not only what you 
 
 **Grades 7–12: “Read the login log”**
 
-> “I **look** at all twelve lines, and I notice names, addresses and results. My first guess is Eli, because Eli failed twice. But I **ask**, what would a typing mistake look like? Exactly that. So I’ll **try** sorting by address instead. One address tried six people. I **check** which of those worked. Only Dara. And I look again at Eli, to be fair: same address as usual. To **hand it on**: follow the address, not the name.”
+> “I **look** at all twelve lines, and I notice names, addresses and results. My first guess is Eli, because Eli failed twice. But I **ask**, what would a typing mistake look like? Exactly that. So I’ll **try** sorting by address instead. One address tried six people. I **check** which of those worked. Only Dara. And I look again at Eli, to be fair: one address, one account, in on the third try. That fits a typing mistake, and Eli can confirm it. To **hand it on**: follow the address, not the name.”
 
 Notice that each example includes a wrong turn or a doubt. Students need to see that experts have them too.
 
@@ -552,7 +552,7 @@ Read a book yourself before you recommend it to a class. Your library may hold s
 
 # Outcomes and activities
 @id outcomes
-@lead Every outcome, and the activities that a student must finish to achieve it. A code such as 5K2 means grade 5, knowledge, outcome 2. A is for attitude, K for knowledge and S for skill.
+@lead Every outcome, and the activities that a student must finish to complete it. A code such as 5K2 means grade 5, knowledge, outcome 2. A is for attitude, K for knowledge and S for skill.
 
 @@outcomes
 

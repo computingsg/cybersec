@@ -44,19 +44,22 @@ This is a release candidate.
 2. Write only confirmed facts in `known`, and put open questions in `unknown`.
 3. For each suitable grade band, add a question, a task and outcome codes.
 4. Set `read` to the date you checked the source.
+5. If a task compares two reports, add the second one as `also`.
+
+The site first offers a story that builds a skill of the learner’s grade, then one that builds any of its outcomes. The other stories for the band stay in the list.
 
 ## How outcomes and activities are linked
 
 The outcome codes in `challenges.js`, `practice.js` and `day.js` make the links. Each outcome lists its activities, and each activity shows the outcomes it builds towards.
 
 - **Progress:** an outcome fills up as its activities are finished.
-- **Achieved:** the outcome is ticked only when every linked activity is finished. There is no manual tick.
+- **Practised:** the outcome is ticked only when every linked activity is finished. There is no manual tick.
 - **Scenes in Nadia’s day:** a scene is finished when the learner’s first choice in a visit is the sound one. After any other choice the learner reads why and tries again.
 - **Stronger, then strongest:** the learner finishes any linked activity again on a later day, then again on another later day. Practice on the same day does not count, because recalling something after a gap is what strengthens it.
 
 News lessons happen in class, so the site cannot detect them and they do not count.
 
-If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had achieved it will need to do the new activity too.
+If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had completed it will need to do the new activity too.
 
 Simulations in the Play lab are warm-ups. They never tick an outcome and are not needed for one. Their `codes` only show what they prepare a learner for.
 

@@ -38,7 +38,7 @@ const WORDS = {
   cipher: { w: 'Cipher', is: 'A rule for turning a message into code.', like: 'a secret alphabet', find: 'ciphers?' },
   manager: { w: 'Password manager', is: 'An app that remembers a different strong password for each account.', like: 'a locked key cabinet', find: 'password managers?' },
   securitykey: { w: 'Security key', is: 'A small device that proves it is you when you log in.', like: 'a house key for your account', find: 'FIDO2 security keys?|security keys?' },
-  signature: { w: 'Digital signature', is: 'A mark that proves who made a file and that nobody changed it.', like: 'a wax seal that only one person can make', find: 'digital signatures?' },
+  signature: { w: 'Digital signature', is: 'A mark made with a secret key. It shows which key signed a file, and that nobody changed the file since.', like: 'a wax seal: you need to know whose seal it is', find: 'digital signatures?' },
   minimise: { w: 'Data minimisation', is: 'Collecting and sharing only what is needed.', like: 'packing only what fits the trip', find: 'data minimisation' },
   spraying: { w: 'Password spraying', is: 'Trying one common password on many accounts.', like: 'trying the same key on every door in the street', find: 'password spraying' },
   threat: { w: 'Threat model', is: 'A plan that asks what we protect, from whom, and how.', like: 'thinking like a goalkeeper before the match', find: 'threat models?' },

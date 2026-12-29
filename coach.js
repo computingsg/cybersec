@@ -226,8 +226,8 @@ const COACH = {
       { q: 'What are you comparing each result with?', a: [['The published hash', 1, 'Yes. Where did that hash come from, and why does it matter?'], ['The other two hashes', 0, 'Would that tell you which is genuine, or only that they differ?']] }
     ],
     miss: { noticea: 'Compute Notice A and read its first eight characters. Do they match the published hash?', noticec: 'Compute Notice C and read its first eight characters. Do they match the published hash?', a: 'Compute Notice A and read its first eight characters. Do they match the published hash?', c: 'Compute Notice C and read its first eight characters. Do they match the published hash?' },
-    tell: 'Press Compute hash on all three. Compare the start of each result with the published hash. Only one begins the same way, so check the rest of that one. Then answer in the form “notice” and its letter.',
-    check: { q: 'An attacker changes a file and also replaces the hash shown on the same web page. Does checking the hash help?', a: [['No, the hash is only as trustworthy as its source', 1, 'Exactly. A signature or a separate channel deals with that.'], ['Yes, hashes cannot be faked', 0, 'Did the attacker need to fake one? What did they do to it?']] }
+    tell: 'Press Compute hash on all three. Compare the start of each result with the published hash. Only one begins the same way, so check every character of that one. Then answer in the form “notice” and its letter.',
+    check: { q: 'An attacker changes a file and also replaces the hash shown on the same web page. Does checking the hash help?', a: [['No, the hash is only as trustworthy as its source', 1, 'Exactly. A separate channel helps. So does a signature, if you already trust the signer’s key.'], ['Yes, hashes cannot be faked', 0, 'Did the attacker need to fake one? What did they do to it?']] }
   },
   'b4-scams': {
     ask: [
@@ -304,10 +304,10 @@ const COACH = {
   'p-10k2': {
     ask: [
       { q: 'You need to read the data again later. Which tool can be undone with a key?', a: [['Encryption', 1, 'Yes. A hash cannot be turned back into the data.'], ['Hashing', 0, 'Can you rebuild a file from its fingerprint?']] },
-      { q: 'A hash shows that a message changed. What does it not show?', a: [['Who made the message', 1, 'Yes. Anyone can compute a hash. Which tool ties a message to its maker?'], ['Whether one letter changed', 0, 'What happened to the fingerprint when you changed one digit?']] }
+      { q: 'A hash shows that a message changed. What does it not show?', a: [['Who made the message', 1, 'Yes. Anyone can compute a hash. Which tool ties a message to its maker’s key?'], ['Whether one letter changed', 0, 'What happened to the fingerprint when you changed one digit?']] }
     ],
-    miss: { 1: 'Should the site be able to read your password back? Which tool is one-way?', 2: 'A hash shows change. What also proves who sent it?', 3: 'Do you need to hide the file, or only to see whether it changed?', 5: 'The passkey answers a challenge in a way that only it can. Which tool proves who made something?', 0: 'Must the shop be able to read the number at the end?', 4: 'Must you and the bank be able to read it?' },
-    tell: 'Ask three questions of each job. Must someone read the data later? Then it is encryption. Is it about spotting a change, or storing something nobody should read back? Then it is hashing. Must it prove who made it? Then it is a digital signature.',
+    miss: { 1: 'Should the site be able to read your password back? Which tool is one-way?', 2: 'A hash shows change. What also shows whose key was used?', 3: 'Do you need to hide the file, or only to see whether it changed?', 5: 'The passkey answers a challenge in a way that only it can. Which tool shows whose key was used?', 0: 'Must the shop be able to read the number at the end?', 4: 'Must you and the bank be able to read it?' },
+    tell: 'Ask three questions of each job. Must someone read the data later? Then it is encryption. Is it about spotting a change, or storing something nobody should read back? Then it is hashing. Must it show whose key approved it? Then it is a digital signature.',
     check: { q: 'A site emails you your old password when you forget it. What does that suggest?', a: [['It stores passwords in a form it can read back, not as hashes', 1, 'Yes. A site that hashes passwords can only reset them.'], ['It uses very strong hashing', 0, 'Can a hash be turned back into the password?']] }
   },
   'p-12s1': {
