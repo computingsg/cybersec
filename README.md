@@ -76,6 +76,7 @@ Edit `guide/book.md` for the chapters, or `guide/activities.js` for the notes on
 - A new activity needs notes in `activities.js`. The build stops if they are missing, or if a typed answer does not match the site.
 - If a simulation looks different, run `node guide/build.js --shots` to take its pictures again.
 - The PDF has its own look, in `guide/print.css`. It follows the H2, G3 and G0 Computing books: numbered banners, a running header, page numbers in the colour of the part, tabs, page references, QR codes and bookmarks. The build warns you if an activity no longer fits its one or two pages. A practice whose notes are too long for one page takes `two: true` in `activities.js`, and is then set out on two pages like a grade 12 challenge.
+- `guide/cover.js` draws the cover. The letters around the keyhole are real news sentences, moved forward by three. The build also saves the cover as `guide/img/cover.webp` for the web book. Raise the `?v=` number on that picture in `build.js` when the cover changes.
 - If you change `guide.css`, raise its `?v=` number in `build.js`.
 
 To link to one activity, use `https://computing.sg/cybersec/#open-` and its id, such as `#open-b2-scams`.

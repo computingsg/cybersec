@@ -31,14 +31,14 @@ code{font:9.5pt "JetBrains Mono"}.hash{overflow-wrap:anywhere;font-size:9pt}
 .pg{white-space:nowrap}
 
 /* Cover */
-.cover{page:cover;position:relative;height:297mm;overflow:hidden;color:#fff;background:linear-gradient(#5fb0e4,#1f6fbb 45%,#0c3f86 75%,#0a2550);break-after:page}
+.cover{page:cover;position:relative;height:297mm;overflow:hidden;color:#fff;background:#0a2148;break-after:page}
 .cover>*{position:absolute;margin:0}
 .cover h1{left:18mm;top:17mm;font-size:54pt;line-height:1.02;font-weight:700;color:#fff}
 .cover .t{left:18mm;top:62mm;font:700 29pt Poppins;color:var(--sun)}
 .cover .g{left:18mm;top:78mm;font:500 15pt Poppins}
-.cover img{border-radius:50%;border:1.6mm solid #fff;object-fit:cover}
-.cover .route{left:0;top:108mm;width:210mm;height:170mm;fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:3 3.2;stroke-linecap:round}
-.cover .sea{left:0;right:0;bottom:0;height:44mm;background:#0a2550;clip-path:polygon(0 22%,12% 10%,26% 20%,40% 6%,56% 18%,70% 4%,85% 16%,100% 4%,100% 100%,0 100%)}
+.cover .art{inset:0;width:210mm;height:297mm}
+.cover .code{font:6.4px "JetBrains Mono";text-anchor:middle}
+.cover .words{font:6.9px "JetBrains Mono";letter-spacing:.75px;text-anchor:middle;fill:#0f2c5c;stroke:#0f2c5c;stroke-width:.32px}
 .cover .flags{left:18mm;bottom:22mm;display:flex;gap:3.5mm}.cover .flag{width:15mm}
 .cover .site{left:18mm;bottom:11mm;font:500 11pt Poppins}
 .cover .logo{right:18mm;bottom:11mm}.logo svg{display:block;width:52mm}

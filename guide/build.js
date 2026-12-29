@@ -232,17 +232,17 @@ const page = () => `<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cyber news pathway: Nadia, an AI-generated student, in grades 1, 5, 8 and 12">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="guide.css?v=4">
+<link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body>
 <!-- Made by guide/build.js. Edit book.md or activities.js, not this file. -->
-<header class="cover">
+<header class="cover"><div class="top"><div>
   <p class="back"><a href="../">Cyber news pathway</a></p>
   <h1>Teachers’ guide</h1>
   <p class="sub">How to teach cybersecurity with real news, small simulations and good questions. Grades 1 to 12.</p>
-  <div class="faces">${[1, 5, 8, 12].map(g => `<img src="../images/nadia-${g}.webp" alt="">`).join('')}</div>
   <p class="edition">First edition, December 2026</p>
-  <p><a class="get" href="teachers-guide.pdf">Download the PDF book</a> <span class="small">${size('teachers-guide.pdf')}, A4, ready to print</span></p>
+  <p><a class="get" href="teachers-guide.pdf">Download the PDF book</a> <span class="small">${size('teachers-guide.pdf')}, A4, ready to print</span></p></div>
+  <a class="book" href="teachers-guide.pdf"><img src="img/cover.webp?v=1" width="620" height="877" alt="Cover of the PDF book. A bright keyhole over a page of coded letters shows five questions in plain words, from “Is it really you?” to “How do we know?”"></a></div>
 </header>
 <div class="layout">
 <nav id="contents" aria-label="Contents"><details open><summary>Contents</summary>${contents()}</details></nav>
@@ -269,6 +269,7 @@ addEventListener('afterprint', () => shut.forEach(d => d.open = false));
 </html>`;
 
 // ---------- The print book ----------
+const ART = require('./cover.js')(CATS.map(c => IDEAS[c].ask), ['Look', 'Ask', 'Try', 'Check', 'Hand on']); // the questions and the thinking routine
 const EDITION = 'First edition, December 2026';
 const LOGO = fs.readFileSync(path.join(__dirname, 'img/computingsg.svg'), 'utf8'); // white, for the cover
 const DARK_LOGO = 'data:image/svg+xml;base64,' + Buffer.from(LOGO.replace(/#ffffff/gi, '#16305c').replace(/#ffc02e/gi, '#e4002b').replace('<svg ', '<svg width="78" height="11" ')).toString('base64');
@@ -291,14 +292,12 @@ function printBook(pages) {
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cyber News Pathway: Teachers’ Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=block">
 <link rel="stylesheet" href="print.css"><style>@page{@bottom-left{content:url(${DARK_LOGO})}@bottom-center{content:"${EDITION}"}}${style}</style></head><body>
-<section class="cover"><h1>Cyber News<br>Pathway</h1><p class="t">Teachers’ Guide</p><p class="g">Grades 1 to 12</p>
-<svg class="route" viewBox="0 0 210 170" aria-hidden="true"><path d="M-5 128C25 128 30 96 62 98S96 82 118 62S160 40 215 18"/></svg>
-${[[2, 14, 196, 40], [5, 62, 164, 46], [8, 107, 122, 52], [11, 147, 66, 56]].map(([g, x, y, w]) => `<img src="../images/nadia-${g}.webp" alt="" style="left:${x}mm;top:${y}mm;width:${w}mm;height:${w}mm">`).join('')}
-<div class="sea" aria-hidden="true"></div><div class="flags">${CATS.map(flag).join('')}</div><p class="site">computing.sg/cybersec</p><div class="logo">${LOGO}</div></section>
+<section class="cover">${ART}<h1>Cyber News<br>Pathway</h1><p class="t">Teachers’ Guide</p><p class="g">Grades 1 to 12</p>
+<div class="flags">${CATS.map(flag).join('')}</div><p class="site">computing.sg/cybersec</p><div class="logo">${LOGO}</div></section>
 <section class="front"><h2>Contents</h2><div class="toc">${toc}</div></section>
 <section class="front" id="find"><h2>Find an activity</h2><p>Read across for one question at every age, or down for everything in one grade band.</p>${finder}<div class="lists"><div><h3>Short practice</h3>${some(/^a-p-/)}</div><div><h3>Grade 12 challenges</h3>${some(/^a-g12-/)}</div><div><h3>Scenes in Nadia’s day</h3>${scenes}</div></div>
 <h3>How each activity is set out</h3><ul class="key"><li style="--c:#0b4ea2"><b>First page: with students</b><span>The simulation, the challenge and a question to discuss. The answers are not on it, so you can show or copy it. The picture and “One way through” do show how to finish the simulation.</span></li><li style="--c:#16305c"><b>Second page: for you</b><span>The reasoning, the answer, questions for a stuck student, what may go wrong, and another way to teach it.</span></li><li style="--c:#ffd21f"><b>New word</b><span>One technical word for each simulation, with a comparison.</span></li><li style="--c:#0f766e"><b>Answer</b><span>Checked against the site when this book was made.</span></li><li style="--c:#64748b"><b>QR code</b><span>Scan it to open that activity on a phone or tablet.</span></li></ul></section>
-${chs.map(c => `<section class="chapter" id="${c.id}" style="page:c-${c.id};--part:${COLOURS[c.part]}">${banner(c)}<p class="lead">${inline(c.lead)}</p>${inside(c)}${dests(c)}${c.body}${c.id === 'sources' ? '<p class="end">Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p><p class="end">© 2026 ComputingSG. A community guide, not official advice. Text and pictures: CC BY-NC-SA 4.0. Code: MIT.</p>' : ''}</section>`).join('\n')}
+${chs.map(c => `<section class="chapter" id="${c.id}" style="page:c-${c.id};--part:${COLOURS[c.part]}">${banner(c)}<p class="lead">${inline(c.lead)}</p>${inside(c)}${dests(c)}${c.body}${c.id === 'sources' ? '<p class="end">Nadia is not a real person. Her portraits and the photographs of places and objects were made with AI (Google Nano Banana). All messages, logs and accounts in the activities are invented.</p><p class="end">© 2026 ComputingSG. A community guide, not official advice. Text and pictures: CC BY-NC-SA 4.0. Code: MIT.</p><p class="end">The cover is a real message in code. Move each letter outside the keyhole back by three to read it.</p>' : ''}</section>`).join('\n')}
 </body></html>`;
   PRINT = false;
   const marks = [[0, 'Contents', 2], [0, 'Find an activity', at('find')]];
@@ -342,6 +341,9 @@ let count = 0;
       if (same) break;
       if (pass > 5) stop('the page numbers do not settle');
     }
+    // The web page shows a picture of the cover.
+    await p.setViewportSize({ width: 794, height: 1123 }); await p.emulateMedia({ media: 'print' });
+    await picture(p, p.locator('.cover'), path.join(__dirname, 'img/cover.webp'), 620);
     const lost = [...made.html.matchAll(/href="#([\w-]+)"/g)].map(m => m[1]).filter(id => !pages[id]);
     if (lost.length) stop('links to nowhere: ' + [...new Set(lost)].join(', '));
     // Every simulation has two pages, like every grade 12 challenge and every practice marked two. Any other practice has one.
@@ -353,15 +355,18 @@ let count = 0;
   console.log(`Built ${chapters.length} chapters, ${count} pages. PDF ${size('teachers-guide.pdf')}.`);
 })().catch(e => stop(e.stack));
 
+// Saves part of a page as a WebP picture, at a given width if there is one.
+async function picture(p, loc, file, width) {
+  const png = await loc.screenshot();
+  const webp = await p.evaluate(async ([b64, w]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const k = document.createElement('canvas'); k.width = w || i.width; k.height = Math.round(i.height * k.width / i.width); const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, k.width, k.height); return k.toDataURL('image/webp', .86).split(',')[1]; }, [png.toString('base64'), width]);
+  fs.writeFileSync(file, Buffer.from(webp, 'base64'));
+}
+
 // Pictures of each simulation after "I'm stuck" has shown a solution.
 async function shots(browser) {
   const dir = path.join(__dirname, 'img'); fs.mkdirSync(dir, { recursive: true });
   const c = await browser.newContext({ viewport: { width: 560, height: 1400 }, deviceScaleFactor: 1.5, colorScheme: 'light' });
-  const p = await c.newPage(), save = async (loc, name) => {
-    const png = await loc.screenshot();
-    const webp = await p.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const k = document.createElement('canvas'); k.width = i.width; k.height = i.height; k.getContext('2d').drawImage(i, 0, 0); return k.toDataURL('image/webp', .82).split(',')[1]; }, png.toString('base64'));
-    fs.writeFileSync(path.join(dir, name + '.webp'), Buffer.from(webp, 'base64'));
-  };
+  const p = await c.newPage(), save = (loc, name) => picture(p, loc, path.join(dir, name + '.webp'));
   for (const g of [1, 5, 8, 11]) {
     await p.goto('file://' + path.join(root, 'index.html')); await p.evaluate(() => localStorage.clear()); await p.reload();
     await p.click(`[data-grade="${g}"]`);
