@@ -88,9 +88,9 @@ const CHALLENGES = [
   { id: 'b3-judgement', band: 3, cat: 'judgement', title: 'Headline against evidence', story: 'roblox', codes: ['7S2', '7A1'], kind: 'sort',
     brief: 'A headline says “Roblox breached”. A police account says three people spread malware disguised as a game tool, and collected logins from players’ devices. Which statements does the police account support?',
     groups: ['Supported', 'Not supported'],
-    items: [['Players’ own devices were infected', 0], ['The company’s servers were broken into', 1], ['The malware was disguised as something useful', 0], ['Every player lost an account', 1], ['Three people were arrested', 0]],
+    items: [['Players’ own devices were infected', 0], ['The company’s servers were broken into', 1], ['The malware was disguised as something useful', 0], ['Every player lost an account', 1], ['Three people were arrested', 1]],
     hint: 'Use only the police account. Do not add what seems likely.',
-    learn: 'The cause changes the fix. Infected devices need cleaning before a new password is safe.', talk: 'Why might a site publish the scarier version?' },
+    learn: 'This account says what three people did, but not that they were arrested. News reports did say so, so another source can support what this one does not. The cause also changes the fix: infected devices need cleaning before a new password is safe.', talk: 'Why might a site publish the scarier version?' },
   // Grades 10-12
   { id: 'b4-identity', band: 4, cat: 'identity', title: 'The borrowed session', story: 'nhg', codes: ['11K2', '10S2'], kind: 'flag',
     brief: 'After login, a site gives your browser a session key. In this fictional log, one session key is being used by somebody else. Which one?',

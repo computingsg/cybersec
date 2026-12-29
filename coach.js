@@ -104,10 +104,10 @@ const COACH = {
   'p-5s1': {
     ask: [
       { q: 'What is a torch app for?', a: [['Making light', 1, 'Yes. Does making light need a list of your friends?'], ['Knowing who my friends are', 0, 'What do you use a torch for?']] },
-      { q: 'A map shows where you are. What must it be allowed to use?', a: [['My location', 1, 'Right. So that request fits the job.'], ['My microphone', 0, 'How would the map find where you are?']] }
+      { q: 'You type an address into a map app. What does the map already know?', a: [['The place I want to see', 1, 'Right. So does it also need to know where you are?'], ['Where I am now', 0, 'You typed a place. Did you type where you are?']] }
     ],
-    miss: { 0: 'How does a map show where you are?', 2: 'What does a camera app take photos with?', 4: 'How does a chat app know who you can message?', 1: 'What does a torch need to make light?', 3: 'Does a puzzle need to hear you?', 5: 'Does adding numbers depend on where you are?' },
-    tell: 'Say each app’s job in three words. Then ask if the job is impossible without the thing it wants. If the job still works, the app does not need it.',
+    miss: { 0: 'How can a map show where you are now?', 1: 'You typed the place. What else does the map need to find it?', 2: 'What does a camera app take photos with?', 3: 'You typed one username. Who else does the app need to know about?', 4: 'How can the app record your voice?', 5: 'What does a torch need to make light?' },
+    tell: 'For each line, say what you want to do. Then ask if that is impossible without the thing the app wants. If it still works, the app does not need it.',
     check: { q: 'A drawing app asks to use your photos and your location. What do you allow?', a: [['Photos, if I want to draw on them, but not location', 1, 'Yes. You can say yes to one and no to the other.'], ['Both, or it might not work', 0, 'Which part of drawing needs to know where you are?'], ['Neither, ever', 0, 'What if you want to draw on a photo?']] }
   },
   'p-6k2': {
@@ -161,7 +161,7 @@ const COACH = {
       { q: 'What does the police account say was infected?', a: [['Players’ devices', 1, 'Yes. Does that tell you anything about the company’s servers?'], ['The company’s servers', 0, 'Which words in the account say that?']] },
       { q: 'A statement sounds likely, but the account does not mention it. Where does it go?', a: [['Not supported', 1, 'Yes. Likely and supported are different things.'], ['Supported', 0, 'Could you underline the words that support it?']] }
     ],
-    miss: { 1: 'Which words in the police account mention servers?', 3: 'Does the account say “every”?', 2: 'What was the malware dressed up as?' },
+    miss: { 1: 'Which words in the police account mention servers?', 3: 'Does the account say “every”?', 2: 'What was the malware dressed up as?', 4: 'What does the account say the three people did? Does it say what happened to them?' },
     tell: 'Treat the police account as the only witness. For each statement, look for the exact words that back it. If you cannot point to any, it is not supported, even if it might be true.',
     check: { q: 'A report says “10,000 records were exposed”. A headline says “10,000 people robbed”. What went wrong?', a: [['The headline claims a harm that the report does not', 1, 'Yes. Exposed is not the same as robbed.'], ['The number is wrong', 0, 'Compare the numbers. Now compare the verbs.']] }
   },

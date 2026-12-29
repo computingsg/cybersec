@@ -1,5 +1,6 @@
 // News stories. To add one, copy a block, change the facts and link, and set "read" to the date you checked them.
 // "bands" maps each grade band (1 = grades 1-3, 2 = 4-6, 3 = 7-9, 4 = 10-12) to a task and its outcome codes.
+// "also" is an optional second source, for tasks that compare two reports.
 // Leave a band out when the story does not suit that age.
 const STORIES = [
   {
@@ -17,10 +18,11 @@ const STORIES = [
   },
   {
     id: 'blackboard', title: 'Blackboard learning platform goes offline', when: 'December 2026', read: '29 December 2026',
-    url: 'https://casrai.org/news/blackboard-unauthorised-access-restoration-24-36-hours-2026', source: 'CASRAI report',
-    simple: 'A website that many students use for lessons was switched off to keep it safe while experts check it.',
-    known: ['The platform was taken offline worldwide on 26 December as a precaution.', 'The company confirmed that someone gained unauthorised access.', 'The company began to restore the service on 27 December, and expected that to take 24 to 36 hours.', 'The company believes that a small group of its customers was directly affected, and says it will contact them.', 'Some universities had exams coming up and set up temporary copies of course material.'],
-    unknown: ['Whether personal data was taken', 'Who got in, and how', 'How many institutions are in the affected group'],
+    url: 'https://www.blackboard.com/outage-updates', source: 'Blackboard notice',
+    also: { url: 'https://casrai.org/news/blackboard-unauthorised-access-restoration-24-36-hours-2026', source: 'CASRAI report, 27 December' },
+    simple: 'A website that many students use for lessons was switched off to keep it safe. The company found a problem with how people sign in, and most schools can use the site again.',
+    known: ['The platform was taken offline worldwide on 26 December as a precaution.', 'Blackboard says a sign-in configuration problem let someone into a limited number of customers’ systems without permission.', 'It says data was accessed without permission at those customers, and not at others.', 'On 27 December it expected to restore the service in 24 to 36 hours. On 28 December it said everyone was back except the small number of affected customers.', 'Some universities set up temporary copies of course material.'],
+    unknown: ['Who got in', 'Which data was accessed', 'How many institutions were affected'],
     bands: {
       2: { ask: 'What would you still have if your school platform vanished today?', make: 'List your three most important school files, back one up, then restore it to prove the backup works.', codes: ['6A1', '6K2', '6S1'] },
       3: { ask: 'Who is harmed most when a shared service stops?', make: 'Compare two reports of the outage. Note what each one confirms, and when it was updated.', codes: ['9A2', '9K2', '7S2'] },
@@ -90,8 +92,8 @@ const STORIES = [
     id: 'bondu', title: 'AI plush toy exposes children’s chats', when: 'February 2026', read: '29 December 2026',
     url: 'https://www.malwarebytes.com/blog/news/2026/02/an-ai-plush-toy-exposed-thousands-of-private-chats-with-children', source: 'Malwarebytes report',
     simple: 'A talking toy saved what children said to it. Strangers could have read it. Two researchers told the company, and the company fixed it.',
-    known: ['About 50,000 chat transcripts could be read by anyone with a Google account.', 'They included names, birth dates and family details.', 'The company took the page offline within minutes of being told, then added login checks.'],
-    unknown: ['The company says it saw no evidence that anyone else looked'],
+    known: ['About 50,000 chat transcripts could be read by anyone with a Google account.', 'They included names, birth dates and family details.', 'The company took the page offline within minutes of being told, then added login checks.', 'The company says it saw no evidence that anyone else looked.'],
+    unknown: ['Whether anyone else read the chats'],
     bands: {
       1: { ask: 'What should you not tell a toy?', make: 'Draw a talking toy with two speech bubbles: one thing that is fine to say, and one thing to keep private.', codes: ['2A2', '2K2', '2S1'] },
       2: { ask: 'Where do the toy’s words go?', make: 'Draw the path from toy to app to company server, and mark where someone could look.', codes: ['6A1', '6K1', '5S1'] },

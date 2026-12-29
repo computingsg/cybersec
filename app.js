@@ -165,7 +165,7 @@ function drawLesson() {
   const linked = CHALLENGES.filter(c => c.band === band && c.story === s.id && (!c.grade || c.grade === +S.grade));
   const facts = band === 1 ? `<p class="ask">${esc(s.simple)}</p>` : `<ul>${s.known.map(k => `<li>${esc(k)}</li>`).join('')}</ul><p><b>Not known yet:</b> ${esc(s.unknown.join('. '))}.</p>`;
   $('lesson').innerHTML = `<ol class="steps">
-    <li><h3>Name the facts</h3>${facts}<p class="note"><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a>, read ${esc(s.read)}. Check for updates before class.</p></li>
+    <li><h3>Name the facts</h3>${facts}<p class="note"><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a>, read ${esc(s.read)}. ${s.also ? `Compare with: <a href="${esc(s.also.url)}" rel="noopener">${esc(s.also.source)}</a>. ` : ''}Check for updates before class.</p></li>
     <li><h3>Examine it</h3><p class="ask">${esc(t.ask)}</p></li>
     <li><h3>Work out what we can do</h3>${split(t.codes, some => `<ul>${codeLine(some)}</ul>`)}</li>
     <li><h3>Show it</h3><p>${esc(t.make)}</p><p><b>Grade ${S.grade} news task:</b> ${esc(GRADES[S.grade].apply)}</p>
@@ -342,7 +342,8 @@ function openLink(id) {
   const fits = g => scene ? scene.levels[levelOf(g)] : x.grade ? +g === x.grade : bandOf(g) === x.band;
   const view = scene ? 'day' : toy ? 'play-lab' : task.story ? 'ctf' : 'learn';
   history.replaceState(null, '', '#' + view);
-  const grade = [S.grade, S.home].find(g => g && fits(g)) || (x ? x.grade || parseInt(x.codes.find(c => bandOf(parseInt(c)) === x.band)) || x.band * 3 - 1 : 8);
+  // Before a grade is picked, S.grade is only a placeholder, so the activity's own grade decides.
+  const grade = (S.home ? [S.grade, S.home] : scene ? [6] : []).find(g => g && fits(g)) || (x ? x.grade || parseInt(x.codes.find(c => bandOf(parseInt(c)) === x.band)) || x.band * 3 - 1 : 8);
   if (!S.home || +S.grade !== +grade) setGrade(grade, !S.home);
   show(view);
   if (scene) openScene(id, true); else if (toy) openToy(id); else open(id);
@@ -368,10 +369,11 @@ $('scene').onclick = e => {
   if (b.dataset.act === 'up') return moveUp();
   if (b.dataset.redo) return openScene(D.id, true);
   if (b.dataset.try) {
-    const i = +b.dataset.try, key = D.id + levelOf(S.grade);
+    const i = +b.dataset.try, key = D.id + levelOf(S.grade), review = seen(D) && !redo;
     if (!T.includes(i)) T.push(i);
     // A scene counts when the first choice of a visit is the sound one. After any other choice the learner reads why, then tries again.
-    if (D.levels[levelOf(S.grade)].options[i][1] && T[0] === i) { S.day[key] = true; record(key); redo = false; drawLearn(); }
+    // Looking back at a finished scene shows the answer, so a tap there is not practice.
+    if (!review && D.levels[levelOf(S.grade)].options[i][1] && T[0] === i) { S.day[key] = true; record(key); redo = false; drawLearn(); }
     drawDay(); document.querySelector(`[data-try="${i}"]`).focus({ preventScroll: true });
   } else if (b.dataset.next) openScene(b.dataset.next);
   else $('advice').scrollIntoView();
@@ -533,14 +535,27 @@ $('lab').onclick = e => {
 $('play-lab').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.toy) openToy(b.dataset.toy); else if (b.dataset.flag) open(b.dataset.flag); };
 
 // Tap a word to explain it, or have a passage read aloud by the device's own voice. Nothing is sent anywhere.
-const hush = () => { if (canSpeak) speechSynthesis.cancel(); };
+const readLabel = on => { for (const b of document.querySelectorAll('[data-read]')) b.textContent = on ? 'Stop reading' : 'Read it to me'; };
+const hush = () => { if (canSpeak) { speechSynthesis.cancel(); readLabel(false); } };
+const tidy = s => s.replace(/\s+/g, ' ').trim();
+// What the voice says for one part of the page. A table row is read with its column names, and a log line by line.
+const spoken = x => {
+  if (x.tagName === 'PRE') return x.textContent.split('\n').map(tidy);
+  if (x.tagName === 'TABLE') { const head = [...x.querySelectorAll('th')].map(h => tidy(h.textContent)); return [...x.querySelectorAll('tbody tr')].map(r => [...r.cells].map((c, i) => `${head[i]}: ${tidy(c.textContent)}`).join('. ')); }
+  if (x.matches('.opts')) return ['The choices are: ' + [...x.children].map(b => tidy(b.textContent)).join(', ')];
+  return [tidy(x.textContent)];
+};
 document.addEventListener('click', e => {
   const w = e.target.closest('button[data-word]'), r = e.target.closest('[data-read]');
   if (w) { $('word-body').innerHTML = card(w.dataset.word) + '<button type="button" class="go" autofocus>Got it</button>'; $('word').showModal(); }
   else if (r) {
     if (speechSynthesis.speaking) return hush();
-    const box = r.closest('dialog, section'), text = [...box.querySelectorAll('h2, .nadia p, .aim-line, .lead, .item > span, .pick, .think p, .note-card p, .won-box > p, .msg')].filter(x => x.offsetParent).map(x => x.textContent.trim()).filter(Boolean).join('. ');
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.speak(u);
+    const box = r.closest('dialog, section'), groups = box.querySelector('.opts[role="group"]');
+    const parts = [...box.querySelectorAll('h2, .nadia p, .aim-line, .lead, .item > span, pre, table, #scene > h3, .pick, #answer label, .think p, .note-card p, .won-box > p, .msg')]
+      .filter(x => x.offsetParent).flatMap(x => groups && x === groups.previousElementSibling ? [...spoken(groups), ...spoken(x)] : spoken(x)).filter(Boolean);
+    // One short utterance for each part, because some voices stop partway through a long one.
+    parts.forEach((text, i) => { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.9; if (i === parts.length - 1) u.onend = () => readLabel(false); speechSynthesis.speak(u); });
+    readLabel(true);
   }
 });
 $('word').onclick = () => $('word').close();
@@ -552,6 +567,7 @@ const saveDue = () => unsaved() && (S.saved ? (Date.parse(today()) - Date.parse(
 const codesOf = g => ['A', 'K', 'S'].flatMap(k => GRADES[g][k].map((_, i) => g + k + (i + 1)));
 const begun = code => !!S.words[code] || status(code).n > 0;
 let found = null; // a file that was opened while this browser already holds work
+let unsure = null; // a download that the learner has not confirmed yet. A browser can block one without telling the page.
 
 function drawSaved() {
   $('folio-saved').textContent = folio.empty(S) ? 'Finish an activity and it will appear here.' : unsaved() ? `${S.saved ? `You last saved on ${folio.nice(S.saved.day)}. There is new work since then.` : 'You have not saved this as a file yet.'}` : `Saved on ${folio.nice(S.saved.day)}. Everything here is in your file.`;
@@ -570,7 +586,8 @@ function drawFolio() {
   $('folio-save').disabled = folio.empty(S);
   $('folio-ask').innerHTML = found ? `<h3>This browser already holds some work</h3><p>Your file was saved${found.saved ? ` on ${folio.nice(found.saved)}` : ''}. Whose work is in this browser?</p>
     <div class="acts"><button type="button" class="go" data-folio="join">It is mine too. Put them together</button><button type="button" class="quiet" data-folio="replace">It is someone else’s. Show only my file</button><button type="button" class="quiet" data-folio="cancel">Cancel</button></div>
-    <p class="note">“Show only my file” removes the other work from this browser. If its owner may still need it, cancel and let them save it first.</p>` : '';
+    <p class="note">“Show only my file” removes the other work from this browser. If its owner may still need it, cancel and let them save it first.</p>` : unsure ? `<h3>Did the file arrive?</h3><p>Look in your downloads for <b>${esc(unsure.name)}</b>. Some school computers block downloads.</p>
+    <div class="acts"><button type="button" class="go" data-folio="got">Yes, I have the file</button><button type="button" class="quiet" data-folio="again">No, try again</button></div>` : '';
   $('folio-words').innerHTML = `<h2>Grade ${S.grade}</h2>${mine.length ? mine.map(wordsOf).join('') : `<p class="lead">Your Grade ${S.grade} outcomes will appear here when you finish an activity for them.</p>`}
     ${rest.map(([g, codes]) => `<details class="more"><summary>Grade ${g}: ${codes.length} ${codes.length === 1 ? 'outcome' : 'outcomes'}</summary>${codes.map(wordsOf).join('')}</details>`).join('')}`;
 }
@@ -594,7 +611,7 @@ function saveFile() {
   const a = document.createElement('a'), url = URL.createObjectURL(new Blob([folio.page(S, today(), grades, next)], { type: 'text/html' }));
   a.href = url; a.download = `my-cyber-portfolio-${today()}.html`; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
-  S.saved = { day: today(), stamp: folio.stamp(S) }; save(); drawSaved(); say('Look for the file in your downloads. Then keep a second copy somewhere safe, or give one to a parent.');
+  unsure = { day: today(), stamp: folio.stamp(S), name: a.download }; found = null; drawFolio(); say(''); $('folio-ask').focus({ preventScroll: true });
 }
 const say = (text, bad) => { $('folio-msg').className = 'msg' + (bad ? ' wrong' : ''); $('folio-msg').textContent = text; };
 function take(file, together) {
@@ -614,7 +631,7 @@ $('folio-open').onchange = $('start-open').onchange = async e => {
   try {
     if (f.size > folio.BIGGEST) throw new Error('too big');
     const file = folio.read(await f.text(), today());
-    if (folio.empty(S)) take(file); else { found = file; drawFolio(); say(''); $('folio-ask').scrollIntoView({ block: 'center' }); $('folio-ask').focus({ preventScroll: true }); }
+    if (folio.empty(S)) take(file); else { found = file; unsure = null; drawFolio(); say(''); $('folio-ask').scrollIntoView({ block: 'center' }); $('folio-ask').focus({ preventScroll: true }); }
   } catch (err) {
     const why = 'That file is not a portfolio from this site, or it is damaged. Nothing here has changed. Try your other copy.';
     if (first) $('start-msg').textContent = why; else say(why, true);
@@ -632,7 +649,11 @@ $('portfolio').onclick = e => {
     history.replaceState(null, '', location.pathname); return location.reload();
   }
   const d = b.dataset.folio;
-  if (d === 'cancel') { found = null; drawFolio(); $('folio-save').focus(); }
+  if (d === 'got') {
+    S.saved = { day: unsure.day, stamp: unsure.stamp }; unsure = null; save(); drawFolio(); drawTrail();
+    say('Good. Now keep a second copy somewhere safe, or give one to a parent.'); $('folio-save').focus();
+  } else if (d === 'again') saveFile();
+  else if (d === 'cancel') { found = null; drawFolio(); $('folio-save').focus(); }
   else if (d) take(found, d === 'join');
 };
 $('portfolio').oninput = e => { if (e.target.dataset.words) { stay(); write(e.target.dataset.words, e.target.value); } };
