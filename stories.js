@@ -54,6 +54,19 @@ const STORIES = [
     }
   },
   {
+    id: 'pools', title: 'Singapore Pools customer data leak', when: 'December 2026', read: '29 December 2026',
+    url: 'https://sg.news.yahoo.com/singapore-pools-becomes-latest-victim-103000959.html', source: 'Yahoo News Singapore report',
+    also: { url: 'https://theedgemalaysia.com/node/831343', source: 'The Edge Malaysia report' },
+    simple: '',
+    known: ['Singapore Pools, a lottery company, found the incident on 26 December and announced it on 29 December.', 'Someone without permission accessed the data of about 494,000 people in a system that checks customers’ identities.', 'The data included names, ID numbers, home addresses, dates of birth and nationalities, and about 500 supporting documents.', 'Customers who signed up with Singpass, the national digital identity, were not affected.', 'The company says it found no evidence that betting accounts, passwords or balances were compromised.', 'It said it would tell affected customers by email only, and would not phone, send an SMS or ask for personal information.'],
+    unknown: ['How the system was entered', 'Who did it', 'Whether the data has been misused'],
+    bands: {
+      2: { ask: 'A caller knows your birthday. What does that prove?', make: 'Give everyone a made-up character card with a birth month. One person plays the scammer and guesses a single month for the whole class. Count the lucky hits, compare them with 1 in 12, then try again with a “leaked” list.', codes: ['4A1', '5K2', '4S1'] },
+      3: { ask: 'Which is easier to guess: a birthday or a random number?', make: 'Compare the two reports and note what each one confirms. Then work out the chance of guessing a four-digit PIN in three tries: first if it was picked at random, then if it is a birthday on a leaked list.', codes: ['7A1', '9K2', '7S2'] },
+      4: { ask: 'After a leak, an alarm flags a login. How sure can we be that it is a thief?', make: 'In a spreadsheet, model 10,000 logins of which 20 are by thieves. Work out what share of alarms are real, then change one number at a time. Write three sentences of advice to the company, and say how confident you are.', codes: ['11A1', '10K1', '10S2'] }
+    }
+  },
+  {
     id: 'nhg', title: 'NHG Health data breach', when: 'December 2026', read: '29 December 2026',
     url: 'https://www.asiaone.com/singapore/nhg-data-breach', source: 'AsiaOne report',
     simple: 'Someone looked at a list of people’s names and phone numbers kept by a health group. Doctors’ notes were kept somewhere else and were not seen.',

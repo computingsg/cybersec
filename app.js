@@ -43,7 +43,9 @@ const gloss = text => {
   for (const [a, b, k] of keep) { out += `${esc(text.slice(at, a))}<button type="button" class="word" data-word="${k}">${esc(text.slice(a, b))}</button>`; at = b; }
   return out + esc(text.slice(at));
 };
-const TOY = Object.fromEntries(TOYS.map(t => [t.id, t]));
+// The simulations on the map, and those that belong to a news story (chance.js).
+const ALL_TOYS = [...TOYS, ...CHANCE];
+const TOY = Object.fromEntries(ALL_TOYS.map(t => [t.id, t]));
 const toysOf = g => TOYS.filter(t => t.band === bandOf(g));
 const flagOf = t => { const all = CHALLENGES.filter(c => c.band === t.band && c.cat === t.cat); return all.find(c => c.grade === +S.grade) || all.find(c => !c.grade); };
 const unraised = () => toysOf(S.grade).find(t => !S.won[flagOf(t).id]);
@@ -176,6 +178,7 @@ function drawLesson() {
     <li><h3>Examine it</h3><p class="ask">${esc(t.ask)}</p>${band > 1 && s.versus ? versus(s.versus) : ''}</li>
     <li><h3>Work out what we can do</h3>${split(t.codes, some => `<ul>${codeLine(some)}</ul>`)}</li>
     <li><h3>Show it</h3><p>Choose one of these.</p><ul><li>${esc(t.make)}</li><li><b>For Grade ${S.grade}, with any story:</b> ${esc(GRADES[S.grade].apply)}</li></ul>
+    ${CHANCE.filter(x => x.story === s.id && x.band === band).map(x => `<div class="acts"><button type="button" class="go" data-toy="${x.id}">${S.toys[x.id] ? 'Replay' : 'Play'} the simulation: ${esc(x.title)}</button></div>`).join('')}
     ${linked.length ? `<div class="acts">${linked.map(c => `<button type="button" class="go" data-play="${c.id}">${S.won[c.id] ? 'Replay' : 'Play'}: ${esc(c.title)}</button>`).join('')}</div>` : ''}</li></ol>`;
 }
 function drawBoard() {
@@ -424,7 +427,7 @@ function showGoal(code) {
 // C is null when the learner went somewhere else, and that place has the focus.
 $('play').addEventListener('close', () => { if (!C) return; const b = [...document.querySelectorAll(`[data-play="${C.id}"]`)].find(x => x.offsetParent); (b || document.querySelector('[data-to]')).focus({ preventScroll: true }); });
 $('story').onchange = e => { S.story = e.target.value; S.storyFor = +S.grade; save(); drawLesson(); };
-for (const id of ['lesson', 'board', 'board-more']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); };
+for (const id of ['lesson', 'board', 'board-more']) $(id).onclick = e => { const b = e.target.closest('[data-play]'); if (b) return open(b.dataset.play); const t = e.target.closest('[data-toy]'); if (t) openToy(t.dataset.toy); };
 let sure = false;
 $('reset').onclick = e => {
   if (!sure) { sure = true; e.target.textContent = 'Tap again to clear all progress and writing'; return; }
@@ -493,7 +496,9 @@ function drawMap() {
   const b = n || list.at(-1);
   $('boat').style.cssText = `--x:${IDEAS[b.cat].spot[0]}%;--y:${IDEAS[b.cat].spot[1]}%;--i:${place[b.cat]}`;
   $('boat-face').src = `images/nadia-${S.grade}-face.webp?v=2`;
-  const known = TOYS.filter(t => S.toys[t.id]);
+  const known = ALL_TOYS.filter(t => S.toys[t.id]), extra = CHANCE.filter(t => t.band === bandOf(S.grade));
+  $('bonus').hidden = !extra.length;
+  $('bonus').innerHTML = extra.map(t => `<h2>From the news: chance and randomness</h2><p class="lead">${esc(t.say)}</p><div class="acts"><button type="button" class="go" data-toy="${t.id}">${S.toys[t.id] ? 'Replay' : 'Play'}: ${esc(t.title)}</button></div>`).join('');
   $('book').innerHTML = known.length ? `<h2>Your word book</h2><p class="lead">Each word is one you saw working before you learned its name.</p><div class="cards">${known.map(t => card(t.word)).join('')}</div>` :
     '<h2>Your word book</h2><p class="lead">It’s empty for now. Each stop adds one word, and only after you have seen what it does. Anywhere on this site, tap an <span class="word">underlined</span> word to see what it means.</p>';
 }
@@ -501,7 +506,7 @@ const card = k => `<div class="card"><b>${WORDS[k].w}</b><p>${WORDS[k].is}</p><p
 
 let G = null, visit = 0, asked = 0, demo = null; // the open simulation, a number for this visit, and how often "I'm stuck" was tapped
 function openToy(id) {
-  const t = G = TOY[id], me = ++visit, older = TOYS.find(x => x.cat === t.cat && x.band === t.band + 1), younger = TOYS.find(x => x.cat === t.cat && x.band === t.band - 1);
+  const t = G = TOY[id], me = ++visit, kin = t.story ? CHANCE.filter(x => x.story === t.story) : TOYS.filter(x => x.cat === t.cat), older = kin.find(x => x.band === t.band + 1), younger = kin.find(x => x.band === t.band - 1);
   asked = 0;
   $('toy-body').innerHTML = `<div class="bar">${flag(t.cat)}<div><h2 id="toy-title" tabindex="-1">${esc(t.title)}</h2><p>${IDEAS[t.cat].ask}${t.band === bandOf(S.grade) ? '' : ` From ${BANDS[t.band].grades.toLowerCase()}.`}</p></div><button type="button" class="quiet" data-act="close" style="margin:0">Close</button></div>
     <div class="nadia"><img src="images/nadia-${S.grade}-face.webp?v=2" alt="" width="192" height="192"><p>“${esc(t.say)}”</p></div>
@@ -520,17 +525,18 @@ function openToy(id) {
     $('toy-end').innerHTML = `<div class="won-box">${confetti()}<h3>You did it</h3><p>${esc(t.aha)}</p>
       <p>That idea has a name. Here is your new word:</p>${card(t.word)}
       ${mine.length ? `<p class="note">You are now ready to work on ${mine.map(x => `<button type="button" class="word" data-goal="${x}">${x}</button>`).join(', ')}. The simulation is a warm-up, so it does not tick an outcome by itself.</p>` : ''}
-      <div class="acts">${own && !S.won[c.id] ? `<button type="button" class="go" data-flag="${c.id}">Raise the flag: ${esc(c.title)}</button>` : ''}${own && n ? `<button type="button" class="${S.won[c.id] ? 'go' : 'quiet'}" data-toy="${n.id}">Sail on: ${esc(n.title)}</button>` : ''}${own ? '' : `<button type="button" class="go" data-toy="${toysOf(S.grade)[place[t.cat]].id}">Back to your level: ${esc(toysOf(S.grade)[place[t.cat]].title)}</button>`}${older && own ? `<button type="button" class="quiet" data-toy="${older.id}">Curious? See how ${BANDS[older.band].grades.toLowerCase()} play this question</button>` : ''}</div></div>`;
+      <div class="acts">${t.story ? `<button type="button" class="go" data-news="${t.story}">See the news lesson</button>${older ? `<button type="button" class="quiet" data-toy="${older.id}">Curious? See how ${BANDS[older.band].grades.toLowerCase()} explore chance</button>` : ''}</div></div>` : `${own && !S.won[c.id] ? `<button type="button" class="go" data-flag="${c.id}">Raise the flag: ${esc(c.title)}</button>` : ''}${own && n ? `<button type="button" class="${S.won[c.id] ? 'go' : 'quiet'}" data-toy="${n.id}">Sail on: ${esc(n.title)}</button>` : ''}${own ? '' : `<button type="button" class="go" data-toy="${toysOf(S.grade)[place[t.cat]].id}">Back to your level: ${esc(toysOf(S.grade)[place[t.cat]].title)}</button>`}${older && own ? `<button type="button" class="quiet" data-toy="${older.id}">Curious? See how ${BANDS[older.band].grades.toLowerCase()} play this question</button>` : ''}</div></div>`}`;
     $('toy-end').scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
   } });
 }
 const confetti = () => `<div class="flutter" aria-hidden="true">${CATEGORIES.map(c => flag(c.id)).join('')}</div>`;
-$('lab').addEventListener('close', () => { visit++; hush(); if ($('play').open) return; const b = G && document.querySelector(`#stops [data-toy="${G.id}"]`); if (b && b.offsetParent) b.focus({ preventScroll: true }); });
+$('lab').addEventListener('close', () => { visit++; hush(); if ($('play').open) return; const b = G && [...document.querySelectorAll(`#stops [data-toy="${G.id}"], #bonus [data-toy="${G.id}"], #lesson [data-toy="${G.id}"]`)].find(x => x.offsetParent); if (b) b.focus({ preventScroll: true }); });
 $('lab').onclick = e => {
   if (e.target === $('lab')) return $('lab').close();
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.toy) { openToy(d.toy); }
+  else if (d.news) { const g = bandOf(S.grade) === G.band ? S.grade : bandOf(S.home) === G.band ? S.home : G.band * 3 - 1; S.story = d.news; S.storyFor = +g; $('lab').close(); setGrade(g); go('learn'); $('lesson').scrollIntoView(); }
   else if (d.flag) { $('lab').close(); open(d.flag); }
   else if (d.goal) { $('lab').close(); showGoal(d.goal); }
   else if (d.act === 'close') $('lab').close();

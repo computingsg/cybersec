@@ -128,3 +128,4 @@ p.on{margin-top:6pt}
 /* Grade 12 logs have long lines, so they take the full width and the QR code goes below */
 .act:not(.stop) .task:has(pre){display:block}.act:not(.stop) .task:has(pre) .qr{display:flex;gap:3mm;align-items:center}.act:not(.stop) .task:has(pre) .qr svg{margin:0}
 .dests{position:absolute;width:0;height:0;overflow:hidden}
+.luck{break-inside:avoid;margin-top:14pt}.luck h3{font-size:14pt;font-weight:600;margin:0 0 2pt}.luck .sim{margin-bottom:6pt}.luck .sim img{max-height:46mm}.luck .qr svg{width:16mm;height:16mm}

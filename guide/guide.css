@@ -106,3 +106,4 @@ footer{font-size:15px;color:var(--soft)}
  tr,blockquote,figure,.answer,.builds,.scene{break-inside:avoid}
  pre{white-space:pre-wrap}
 }
+.luck{margin:36px 0}.luck h3{margin:0 0 2px}

@@ -32,6 +32,16 @@ The three grades in a band share the same five simulations.
 
 The rhythm at each stop is: play the simulation, meet the word, then raise the matching CTF flag. Finishing a simulation does not tick an outcome. Outcomes still depend only on their linked activities.
 
+## Chance simulations
+
+Three more simulations belong to the Singapore Pools news story. They appear under the map and in that news lesson, and not on the map itself. Grades 1–3 have none, because the company runs lotteries.
+
+| Grades 4–6 | Grades 7–9 | Grades 10–12 |
+| --- | --- | --- |
+| Lucky guess or leaked list? (probability) | Can you be random? (random) | The alarm that cries wolf (base rate) |
+
+None of them uses a bet, a prize or a draw. The first two use the device’s own random source, so results differ a little each time. That is part of the lesson.
+
 ## In class
 
 1. Play one simulation together on the big screen. Ask for a prediction before you press the button.

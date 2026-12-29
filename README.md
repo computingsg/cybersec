@@ -31,6 +31,7 @@ This is a release candidate.
 | `images/preview.jpg`, `favicon.*`, `apple-touch-icon.png` | Link preview picture for chat apps, and the site icon |
 | `curriculum/life-as-a-cybersecurity-professional.md` | Plan and teacher guide for Nadia’s day |
 | `play.js` | The 20 simulations and the plain meanings of technical words |
+| `chance.js` | Three simulations about probability and randomness, for grades 4 to 12. `story` names the news story that they belong to |
 | `curriculum/play-lab.md` | Why the Play lab works the way it does, with sources and notes for teachers |
 | `folio.js` | The portfolio file: how it is written, checked, read back and joined with other work |
 | `app.js`, `style.css`, `index.html` | The site |
@@ -62,7 +63,7 @@ News lessons happen in class, so the site cannot detect them and they do not cou
 
 If you add an outcome, link at least one activity to it, or it can never be ticked. If you link a new activity to an outcome, learners who had completed it will need to do the new activity too.
 
-Simulations in the Play lab are warm-ups. They never tick an outcome and are not needed for one. Their `codes` only show what they prepare a learner for.
+Simulations in the Play lab, and those in `chance.js`, are warm-ups. They never tick an outcome and are not needed for one. Their `codes` only show what they prepare a learner for.
 
 ## Explain a technical word
 

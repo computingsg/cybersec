@@ -15,12 +15,12 @@ const stop = m => { console.error('Stopped: ' + m); process.exit(1); };
 const app = read('app.js'), coachSrc = read('coach.js');
 const between = (s, from, to) => { const a = s.indexOf(from), b = s.indexOf(to, a); if (a < 0 || b < 0) stop('cannot find ' + from); return s.slice(a, b + to.length); };
 const site = new Function('matchMedia', [
-  ...['outcomes', 'stories', 'challenges', 'practice', 'day', 'play'].map(f => read(f + '.js')),
+  ...['outcomes', 'stories', 'challenges', 'practice', 'day', 'play', 'chance'].map(f => read(f + '.js')),
   between(coachSrc, 'const COACH = {', '\n};'), between(app, 'const BANDS = {', '\n};'), between(app, 'const FLAGS = {', '\n};'),
-  'return { GRADES, STORIES, CATEGORIES, CHALLENGES, PRACTICE, DAY, IDEAS, WORDS, TOYS, COACH, BANDS, FLAGS };'
+  'return { GRADES, STORIES, CATEGORIES, CHALLENGES, PRACTICE, DAY, IDEAS, WORDS, TOYS, CHANCE, COACH, BANDS, FLAGS };'
 ].join('\n'))(() => ({ matches: false }));
-const { GRADES, STORIES, CHALLENGES, PRACTICE, DAY, IDEAS, WORDS, TOYS, COACH, BANDS, FLAGS } = site;
-const { STOPS, EXTRA, SCENES } = require('./activities.js');
+const { GRADES, STORIES, CHALLENGES, PRACTICE, DAY, IDEAS, WORDS, TOYS, CHANCE, COACH, BANDS, FLAGS } = site;
+const { STOPS, EXTRA, SCENES, LUCK } = require('./activities.js');
 const SITE = 'https://computing.sg/cybersec/';
 const CATS = Object.keys(IDEAS);
 
@@ -182,6 +182,12 @@ function directive(line) {
   if (name === 'outcomes') return Object.keys(GRADES).map(g => `<h3>Grade ${g}</h3>` + table(['Code', 'Outcome', 'Activities'], Object.entries(OUT).filter(([c]) => parseInt(c) === +g).map(([c, o]) => { if (!o.acts.length) stop('no activity for ' + c); return [`**${c}**`, o.text, [...new Set(o.acts)].join('; ')]; }))).join('');
   if (name === 'answers') return [1, 2, 3, 4].map(b => fold(BANDS[b].grades, table(['Activity', 'Answer'], [...CHALLENGES, ...PRACTICE].filter(c => c.band === b).map(c => [`[${c.title}](#${anchor(c)})`, { html: answer(c, STOPS[c.id.slice(1)] || EXTRA[c.id]).map(inline).join('<br>') }])), 'answer')).join('');
   if (name === 'news') return STORIES.map(s => `<article class="story"><h3>${esc(s.title)}</h3><p class="small">${esc(s.when)}. Source: <a href="${esc(s.url)}">${esc(s.source)}</a>, read ${esc(s.read)}.${s.also ? ` Compare with: <a href="${esc(s.also.url)}">${esc(s.also.source)}</a>.` : ''}</p>${list('ul', s.known)}<p><b>Not known yet:</b> ${esc(s.unknown.join('. '))}.</p>${s.bands[1] ? `<p><b>For grades 1–3:</b> ${esc(s.simple)}</p>` : ''}${table(['Grades', 'Ask', 'Students make or do', 'Outcomes'], Object.entries(s.bands).map(([b, x]) => [BANDS[b].grades.replace('Grades ', ''), x.ask, x.make, x.codes.join(', ')]))}</article>`).join('');
+  if (name === 'chance') return CHANCE.map(t => {
+    const n = LUCK[t.id], w = WORDS[t.word]; if (!n) stop('no notes for ' + t.id);
+    return `<article class="luck" id="a-${t.id}"><h3>${esc(t.title)}</h3><p class="eyebrow">${BANDS[t.band].grades} · prepares for ${t.codes.join(', ')}</p><p class="why">${inline(n.why)}</p>
+    <div class="sim"><div><figure><img src="img/${t.id}.webp" alt="The simulation “${esc(t.title)}” after it has been solved" loading="lazy"></figure>${PRINT ? try_(t.id, 'Open the simulation') : ''}</div><div><p><b>Goal:</b> ${esc(t.goal)}</p><p><b>One way through:</b> ${inline(n.sim)}</p><p><b>The idea:</b> ${esc(t.aha)}</p><p class="term"><b>New word: ${esc(w.w)}.</b> ${esc(w.is)} Like ${esc(w.like)}.</p>${PRINT ? '' : try_(t.id, 'Open the simulation')}</div></div>
+    <p><b>The maths:</b> ${inline(n.maths)}</p><p><b>Without a screen, or further:</b> ${inline(n.other)}</p>${table(['You see or hear', 'Try'], n.errors)}</article>`;
+  }).join('');
   if (name === 'scenes') return DAY.map(d => {
     const top = Math.max(...Object.keys(d.levels)), v = d.levels[top], good = v.options.find(o => o[1]), s = SCENES[d.id]; if (!s) stop('no notes for scene ' + d.id);
     const from = { 1: 'All grades', 2: 'Grades 4–12', 3: 'Grades 7–12' }[Math.min(...Object.keys(d.levels))];
@@ -232,7 +238,7 @@ const page = () => `<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cyber news pathway: Nadia, an AI-generated student, in grades 1, 5, 8 and 12">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="guide.css?v=5">
+<link rel="stylesheet" href="guide.css?v=6">
 </head>
 <body>
 <!-- Made by guide/build.js. Edit book.md or activities.js, not this file. -->
@@ -370,8 +376,8 @@ async function shots(browser) {
   for (const g of [1, 5, 8, 11]) {
     await p.goto('file://' + path.join(root, 'index.html')); await p.evaluate(() => localStorage.clear()); await p.reload();
     await p.click(`[data-grade="${g}"]`);
-    for (const id of await p.$$eval('#stops [data-toy]', x => x.map(y => y.dataset.toy))) {
-      await p.click(`#stops [data-toy="${id}"]`);
+    for (const id of await p.$$eval('#stops [data-toy], #bonus [data-toy]', x => x.map(y => y.dataset.toy))) {
+      await p.click(`#play-lab [data-toy="${id}"]:not(.big)`);
       for (let i = 0; i < 3; i++) await p.click('[data-act="stuck"]');
       await p.waitForSelector('#toy-end .won-box', { timeout: 20000 }); await p.waitForTimeout(500);
       await save(p.locator('#toy'), id); await p.click('#lab [data-act="close"]');

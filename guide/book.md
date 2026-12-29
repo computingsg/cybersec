@@ -435,6 +435,15 @@ Facts were checked on the date shown with each story. Read the source again befo
 
 @@include k12-news-led-cybersecurity-pathway.md#Hospitals are not banks
 
+## Chance and randomness in the news
+@id chance
+
+The Singapore Pools leak opens a door to mathematics. Leaked birthdays raise three questions: can a stranger be right by luck, can people be random, and how far can we trust an alarm? Each has a small simulation, one for each band from grade 4. They sit under the Play lab map and inside the story’s news lesson. Like the other simulations, they never tick an outcome.
+
+> **Keep it about data, not betting.** The company runs lotteries, so the story is not offered to grades 1 to 3, and no simulation uses a bet, a prize or a draw. If students ask about winning numbers, the honest link is short: in a fair draw, past results do not help anyone guess the next one.
+
+@@chance
+
 ## Which outcomes fit which kind of story
 
 @@include k12-news-led-cybersecurity-pathway.md#Story-to-outcome map

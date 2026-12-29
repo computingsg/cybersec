@@ -30,6 +30,9 @@ const WORDS = {
   anomaly: { w: 'Anomaly', is: 'Something that does not fit the usual pattern. It is a reason to check, not proof.', like: 'one set of footprints going the wrong way' },
   risk: { w: 'Risk', is: 'How likely something bad is, together with how much harm it would do.', like: 'deciding whether to carry an umbrella', find: 'risks?' },
   attribution: { w: 'Attribution', is: 'Saying who was behind an attack. It is hard, because accounts and addresses can be borrowed.', like: 'finding a coat at the scene and asking who wore it' },
+  probability: { w: 'Probability', is: 'How likely something is, written as a number. A chance of 1 in 12 means about once in every 12 tries.', like: 'counting how many balls in a bag are red before you pick one' },
+  random: { w: 'Random', is: 'Without a pattern, so knowing what came before does not help you guess what comes next.', like: 'a fair coin that never remembers its last flip' },
+  baserate: { w: 'Base rate', is: 'How common something is before you look at any evidence.', like: 'knowing how rare snow is before you trust a snow warning' },
   // These are explained wherever they appear. They have no simulation of their own.
   malware: { w: 'Malware', is: 'A program made to do harm.', like: 'a germ for computers', find: 'malware' },
   virus: { w: 'Virus', is: 'A harmful program that copies itself from one computer to another.', like: 'a cold that passes from person to person', find: 'virus(?:es)?' },

@@ -270,6 +270,15 @@ blockquote p{margin:0;font-size:22px;line-height:1.35;font-weight:500}blockquote
 .hundred{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}.hundred i{aspect-ratio:1;border-radius:3px;background:#fff}
 .hundred .stopped,.keyline .stopped::before{background:#0b4ea2}.hundred .back,.keyline .back::before{background:#ffd21f}.hundred .gone,.keyline .gone::before{background:#d3202f}
 .keyline{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;margin-bottom:0}.keyline span::before{content:'';display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+/* Chance lab (chance.js) */
+.sms{background:#fff;border-radius:14px 14px 14px 4px;padding:10px 14px;margin:0 0 12px;max-width:none}.sms mark{background:#ffd21f;color:inherit;padding:0 3px;border-radius:3px}
+.heads{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}.heads i{aspect-ratio:1;border-radius:50%;background:#fff}
+.heads .hit,.keyline .hit::before,.heads .thief,.keyline .thief::before{background:#d3202f}.heads .miss,.keyline .miss::before{background:#7f9db3}.heads .cust,.keyline .cust::before{background:#0b4ea2}
+.heads.tiny{grid-template-columns:repeat(auto-fill,10px);gap:3px}.heads.tiny .cust{border-radius:2px}
+.ctl .whole{flex-basis:100%;max-width:none}
+.beads{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}.beads i{aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px/1 Barlow,sans-serif;color:#fff}.beads .red{background:#c21c2a;border-radius:4px}.beads .blue{background:#0b4ea2}.beads .got::after{content:'✓'}
+.beads+.keyline span::before{display:none}
+.odds{display:grid;grid-template-columns:64px 1fr 110px;gap:10px;align-items:center;margin-top:10px}.track{position:relative;height:18px;background:#fff;border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:#0b4ea2}.track::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:#d3202f}.half{margin:8px 0 0;font-size:15px}
 .storm{height:290px}.alarm{position:absolute;border:4px solid #b01322;background:#ffd21f;padding:12px 18px;line-height:1.2;box-shadow:5px 5px 0 #0f1b2d55}.alarm b{display:block;color:#b01322;font-size:20px}
 .loud .alarm{animation:shake .5s linear infinite}.storm:not(.loud) .alarm{filter:grayscale(1)}.helper{height:100%;display:grid;place-content:center;justify-items:center;gap:8px;font-size:20px}
 .chain{display:grid;gap:8px}.chain button{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:#fff;padding:8px 14px;border-radius:12px;opacity:1}.chain span b{display:block}.chain em{display:block;font-style:normal;font-weight:600;color:#b01322}.chain .caught{box-shadow:0 0 0 3px #d3202f}
@@ -290,7 +299,7 @@ blockquote p{margin:0;font-size:22px;line-height:1.35;font-weight:500}blockquote
 @media(max-width:640px){
  .toggle{display:grid;grid-template-columns:1fr 1fr}.toggle button{border:1px solid var(--line)}
  .hops:not(.three-hops){grid-template-columns:repeat(2,minmax(0,1fr))}.hop small{min-height:0}.doors{gap:6px}.leaf{height:100px}.door b{font-size:14px}.stage{padding:12px}.split{gap:8px}
- .balloons{gap:8px}.balloons button{width:84px;height:98px}.net{gap:9px}.hundred{grid-template-columns:repeat(10,minmax(0,1fr))}.link{font-size:16px}
+ .balloons{gap:8px}.balloons button{width:84px;height:98px}.net{gap:9px}.hundred{grid-template-columns:repeat(10,minmax(0,1fr))}.heads:not(.tiny){grid-template-columns:repeat(15,minmax(0,1fr))}.beads{grid-template-columns:repeat(10,minmax(0,1fr))}.link{font-size:16px}
  .acct{grid-template-columns:84px 1fr}.acct button{grid-row:auto;grid-column:1/3}.nadia p{font-size:17px}
 }
 .crowd .art{width:100%;height:auto}
