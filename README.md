@@ -24,7 +24,7 @@ This is a release candidate.
 | `outcomes.js` | The 73 learning outcomes |
 | `stories.js` | News stories, mapped to grade bands and outcomes |
 | `challenges.js` | CTF challenges. Add `grade` to one to give it a row for that grade alone. A typed answer is stored as a hash, and `alt` lists the hashes of other forms that are also accepted |
-| `practice.js` | Twenty short activities for outcomes that the CTF game does not cover, or that would rest on one scene in Nadia’s day |
+| `practice.js` | Twenty-four short activities for outcomes that the CTF game does not cover, or that would rest on one scene in Nadia’s day |
 | `coach.js` | Guiding questions for learners who are stuck. `curriculum/guiding-questions.md` explains the method, its source and how to add more |
 | `day.js` | Nadia’s introduction for each grade, her imagined day and her advice |
 | `images/` | Nadia’s 12 portraits (`nadia-1.webp` to `nadia-12.webp`), small faces for the grade buttons, and one photograph for each scene, named by its `id` in `day.js` |
@@ -45,6 +45,7 @@ This is a release candidate.
 3. For each suitable grade band, add a question, a task and outcome codes.
 4. Set `read` to the date you checked the source.
 5. If a task compares two reports, add the second one as `also`.
+6. To set the story beside another kind of organisation, such as a hospital beside a bank, add `versus`. To offer practice activities with the lesson, list their ids in `practice`.
 
 The site first offers a story that builds a skill of the learner’s grade, then one that builds any of its outcomes. The other stories for the band stay in the list.
 

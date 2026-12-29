@@ -1,8 +1,32 @@
 // News stories. To add one, copy a block, change the facts and link, and set "read" to the date you checked them.
 // "bands" maps each grade band (1 = grades 1-3, 2 = 4-6, 3 = 7-9, 4 = 10-12) to a task and its outcome codes.
 // "also" is an optional second source, for tasks that compare two reports.
+// "practice" is an optional list of practice.js ids that go with the story. The lesson offers the ones for its grade band.
+// "versus" is an optional comparison with another kind of organisation: a title, three column heads and rows. Grades 1-3 do not see it.
 // Leave a band out when the story does not suit that age.
 const STORIES = [
+  {
+    id: 'ihh', title: 'Hospital group restricts its websites', when: 'December 2026', read: '29 December 2026',
+    url: 'https://www.malaymail.com/news/singapore/2026/12/29/ihh-healthcare-restricts-access-to-four-singapore-hospital-websites-as-cybersecurity-precaution/248852', source: 'Malay Mail report, corrected version',
+    also: { url: 'https://sg.news.yahoo.com/gleneagles-mount-elizabeth-parkway-east-050608386.html', source: 'an earlier report on Yahoo News' },
+    simple: 'A group that runs hospitals found that someone had looked at messages people typed on some of its websites. It closed some web pages to keep them safe. Doctors and nurses are still looking after people.',
+    known: ['On 29 December, IHH Healthcare said that a security review had found unauthorised access to some of its group’s websites.', 'The access involved some information that people had typed into contact and feedback forms, and details of the company and its doctors that were already public.', 'The websites of Gleneagles, Mount Elizabeth, Mount Elizabeth Novena and Parkway East hospitals were restricted as a precaution. The group says these four were not breached.', 'Online booking, enquiries and feedback have been disrupted since 25 December. The group says care at its hospitals and clinics continues as normal.', 'It says it will never ask for passwords, one-time passwords or bank login details.'],
+    unknown: ['How many people are affected', 'Which websites were accessed, and how', 'Who did it', 'When online booking will return'],
+    versus: { title: 'Why a hospital is different from a bank', head: ['', 'A bank', 'A hospital'], rows: [
+      ['What people could lose', 'Mostly money and privacy', 'Privacy, and care at the time they need it'],
+      ['Putting it right', 'A bank can pay money back and replace a card', 'Nobody can make a health record secret again, or give back lost treatment time'],
+      ['Switching off', 'It can close online banking for a while', 'Care cannot stop, so staff need paper, phones and spare systems'],
+      ['Who gets in', 'It can refuse and make you wait', 'In an emergency, staff must see a record at once, so checks also come afterwards'],
+      ['What a scammer may send', '“Restore your account”', '“About your appointment” or “pay this hospital bill”']
+    ] },
+    practice: ['p-3k2', 'p-5k2', 'p-9a2', 'p-11a2'],
+    bands: {
+      1: { ask: 'The web page is closed. How can people still get help from the hospital?', make: 'Act out a hospital day when the computers are resting. Use paper, voices and a phone to help a teddy bear see the doctor.', codes: ['3A2', '3K2', '1K1'] },
+      2: { ask: 'What still works when a hospital’s website is closed, and what does not?', make: 'Make a two-column chart: “needs the website” and “works without it”. Then write a safe way to change an appointment, using a phone number you already had.', codes: ['6K2', '4S1', '5K2'] },
+      3: { ask: 'Does “the website is down” mean “the website was breached”?', make: 'Compare the two reports. The Malay Mail one carries a correction. Write what each headline makes you believe, then a fair headline of your own.', codes: ['7A1', '7S2', '9A2'] },
+      4: { ask: 'How should a hospital’s plan differ from a bank’s?', make: 'Run a tabletop exercise twice, for a bank and for a hospital that each lose their systems for two days. Compare what you would switch off, who you would tell first and what could never be put right.', codes: ['11A2', '11K1', '11S1', '10K1'] }
+    }
+  },
   {
     id: 'maybank', title: 'Maybank Singapore cyberattack', when: 'December 2026', read: '29 December 2026',
     url: 'https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page', source: 'Maybank notice',

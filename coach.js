@@ -101,6 +101,15 @@ const COACH = {
     tell: 'For each account, list what it asks for. Cross out anything the thief already has or can look up. If something is left that only Sam has or is, the thief is stopped.',
     check: { q: 'A “helper” phones and asks Sam to read out the code on Sam’s phone. What happens if Sam does?', a: [['The second lock opens for the caller', 1, 'Yes. A code that you pass on protects nobody.'], ['Nothing, the code is only numbers', 0, 'What could the caller type into the login page next?']] }
   },
+  'p-5k2': {
+    ask: [
+      { q: 'Read Mina’s question again. What does the form now hold?', a: [['Her name and Grandpa’s wheelchair', 1, 'Yes. So who could know those after a leak?'], ['Grandpa’s card number', 0, 'Did Mina type that anywhere?']] },
+      { q: 'You want to check the message. Which contact can you trust?', a: [['One I had before it came', 1, 'Yes. Which lines use a contact like that?'], ['The number inside the message', 0, 'Who chose that number?']] }
+    ],
+    miss: { 0: 'Mina gave her name on the form. Who might have it now?', 3: 'It sounds as if they know her. Where was the wheelchair written down?', 1: 'What could someone do with a card number?', 4: 'How does a 20-minute limit make you feel? Who gains from that?' },
+    tell: 'Go line by line. Was it typed into the form? Then it could come from the leak. Does it rush you or ask for a secret? Then it is a warning sign. Does it use a contact from before the message? Then it is a safe check.',
+    check: { q: 'A caller knows which clinic you visited last week. What does that prove?', a: [['Only that they have seen that fact', 1, 'Yes. So you still check with a number you already had.'], ['That they work at the clinic', 0, 'Who else could know it after a leak?']] }
+  },
   'p-5s1': {
     ask: [
       { q: 'What is a torch app for?', a: [['Making light', 1, 'Yes. Does making light need a list of your friends?'], ['Knowing who my friends are', 0, 'What do you use a torch for?']] },
@@ -200,6 +209,14 @@ const COACH = {
     miss: { 2: 'Is the attachment the harm, or the way in?', 4: 'Does the weakness do damage itself, or does it let something in?', 1: 'Is copying passwords a way in, or what happens afterwards?', 3: 'Is this the door or the damage?', 5: 'Does this keep malware out, or describe what malware does?', 6: 'Is this something malware does, or something that takes away its hold?' },
     tell: 'Put the notes on a timeline. First comes the way in: a download, an attachment or a weakness that was never mended. Then comes the harm: copying passwords or locking files. The defences are the two notes that describe a habit or a spare copy.',
     check: { q: 'A friend’s password was stolen by malware. They changed it on the same laptop, and it was stolen again. Why?', a: [['The stealer is still on the laptop', 1, 'Yes. Clean the device first, then change passwords from a clean one.'], ['The new password was too short', 0, 'Did the thief guess the password, or copy it?']] }
+  },
+  'p-9a2': {
+    ask: [
+      { q: 'What makes a system urgent in a hospital?', a: [['A patient could be hurt soon without it', 1, 'Yes. Which systems have someone waiting right now?'], ['It handles the most money', 0, 'What happens to a patient if a bill goes out next week?']] },
+      { q: 'Two systems both matter to patients. What separates them?', a: [['How long the paper or phone plan will last', 1, 'Yes. Look for “now”, “this afternoon” and “tonight”.'], ['How many people use them', 0, 'Would you rather delay 900 bookings or six operations?']] }
+    ],
+    tell: 'Write a time beside each system: when could a patient first be hurt if it stays locked? Put the earliest time first. If nobody would be hurt, it goes last, however much money it handles.',
+    check: { q: 'A bank loses two systems: card payments and its careers page. Which question from the hospital still helps?', a: [['Who is harmed soonest, and do they have another way?', 1, 'Yes. The question travels, but the answers change.'], ['Which system is the newest?', 0, 'Does its age tell you who is harmed?']] }
   },
   'p-9s1': {
     ask: [
@@ -309,6 +326,15 @@ const COACH = {
     miss: { 1: 'Should the site be able to read your password back? Which tool is one-way?', 2: 'A hash shows change. What also shows whose key was used?', 3: 'Do you need to hide the file, or only to see whether it changed?', 5: 'The passkey answers a challenge in a way that only it can. Which tool shows whose key was used?', 0: 'Must the shop be able to read the number at the end?', 4: 'Must you and the bank be able to read it?' },
     tell: 'Ask three questions of each job. Must someone read the data later? Then it is encryption. Is it about spotting a change, or storing something nobody should read back? Then it is hashing. Must it show whose key approved it? Then it is a digital signature.',
     check: { q: 'A site emails you your old password when you forget it. What does that suggest?', a: [['It stores passwords in a form it can read back, not as hashes', 1, 'Yes. A site that hashes passwords can only reset them.'], ['It uses very strong hashing', 0, 'Can a hash be turned back into the password?']] }
+  },
+  'p-11a2': {
+    ask: [
+      { q: 'Each entry has a typed reason. How much does that prove by itself?', a: [['Little, because anyone can type a reason', 1, 'Right. So what else in the entry could support it?'], ['Everything, because staff are trusted', 0, 'Then why would anybody check the log?']] },
+      { q: 'An opening happened at 02:14. Is the hour suspicious?', a: [['Not by itself, because hospitals work all night', 1, 'Yes. Compare it with when the patient arrived.'], ['Yes, because most people are asleep', 0, 'When do emergencies happen?']] }
+    ],
+    miss: { 0: 'When did the patient arrive? Does that fit the reason?', 1: 'The ward is unusual. What does the staff list say?', 3: 'What happened five minutes earlier?', 5: 'It is late. What came in at 22:58?' },
+    tell: 'For each entry, match the reason with the second fact. A patient who has just arrived, a staff list, a new prescription or a new sample supports the reason. In two entries, the second fact works against it.',
+    check: { q: 'The hospital wants to stop snooping by removing emergency access. What is the main problem?', a: [['Someone may be harmed while a record stays locked', 1, 'Yes. Reading the log and asking questions costs less than that.'], ['The log would become shorter', 0, 'Who is in the room when the record will not open?']] }
   },
   'p-12s1': {
     ask: [

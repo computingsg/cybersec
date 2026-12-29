@@ -158,6 +158,7 @@ function drawLearn() {
   drawTrail();
   drawLesson();
 }
+const versus = v => `<h4>${esc(v.title)}</h4><div class="scroll" tabindex="0" role="region" aria-label="${esc(v.title)}"><table class="versus"><thead><tr>${v.head.map(x => x ? `<th scope="col">${esc(x)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${v.rows.map(([x, ...r]) => `<tr><th scope="row">${esc(x)}</th>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 function drawLesson() {
   const band = bandOf(S.grade), list = STORIES.filter(s => s.bands[band]);
   // Offer the story that fits this grade best: one that builds one of its skills, then one that builds any of its outcomes.
@@ -168,10 +169,11 @@ function drawLesson() {
   const options = some => some.map(x => `<option value="${x.id}" ${x === s ? 'selected' : ''}>${esc(x.title)} (${esc(x.when)})</option>`).join(''), more = best.filter(x => !fit(x));
   $('story').innerHTML = `<optgroup label="Builds Grade ${S.grade} outcomes">${options(best.filter(fit))}</optgroup>${more.length ? `<optgroup label="More stories for ${BANDS[band].grades.toLowerCase()}">${options(more)}</optgroup>` : ''}`;
   const linked = CHALLENGES.filter(c => c.band === band && c.story === s.id && (!c.grade || c.grade === +S.grade));
+  linked.push(...PRACTICE.filter(c => c.band === band && s.practice?.includes(c.id)));
   const facts = band === 1 ? `<p class="ask">${esc(s.simple)}</p>` : `<ul>${s.known.map(k => `<li>${esc(k)}</li>`).join('')}</ul><p><b>Not known yet:</b> ${esc(s.unknown.join('. '))}.</p>`;
   $('lesson').innerHTML = `<ol class="steps">
     <li><h3>Name the facts</h3>${facts}<p class="note"><a href="${esc(s.url)}" rel="noopener">${esc(s.source)}</a>, read ${esc(s.read)}. ${s.also ? `Compare with: <a href="${esc(s.also.url)}" rel="noopener">${esc(s.also.source)}</a>. ` : ''}Check for updates before class.</p></li>
-    <li><h3>Examine it</h3><p class="ask">${esc(t.ask)}</p></li>
+    <li><h3>Examine it</h3><p class="ask">${esc(t.ask)}</p>${band > 1 && s.versus ? versus(s.versus) : ''}</li>
     <li><h3>Work out what we can do</h3>${split(t.codes, some => `<ul>${codeLine(some)}</ul>`)}</li>
     <li><h3>Show it</h3><p>Choose one of these.</p><ul><li>${esc(t.make)}</li><li><b>For Grade ${S.grade}, with any story:</b> ${esc(GRADES[S.grade].apply)}</li></ul>
     ${linked.length ? `<div class="acts">${linked.map(c => `<button type="button" class="go" data-play="${c.id}">${S.won[c.id] ? 'Replay' : 'Play'}: ${esc(c.title)}</button>`).join('')}</div>` : ''}</li></ol>`;

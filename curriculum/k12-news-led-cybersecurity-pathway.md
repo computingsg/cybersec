@@ -158,10 +158,11 @@ The strongest lesson in this story is about evidence, because the cause has not 
 
 ## More 2026 stories, already mapped
 
-These eight stories cover all four bands. Facts are as reported on 29 December 2026, and several cases are still open. The grades and outcome codes are the ones the site uses for each story.
+These nine stories cover all four bands. Facts are as reported on 29 December 2026, and several cases are still open. The grades and outcome codes are the ones the site uses for each story.
 
 | Story | What is reported | Best for | Attitude | Knowledge | Skill |
 | --- | --- | --- | --- | --- | --- |
+| [IHH Healthcare restricts its websites](https://www.malaymail.com/news/singapore/2026/12/29/ihh-healthcare-restricts-access-to-four-singapore-hospital-websites-as-cybersecurity-precaution/248852) (Dec) | A review found unauthorised access to some of the group’s websites, involving some contact and feedback form entries. Four hospital websites were restricted as a precaution, and the group says those four were not breached. Online booking was disrupted from 25 December, while care continued. | Grades 1–12 | 3A2, 7A1, 9A2, 11A2 | 1K1, 3K2, 5K2, 6K2, 10K1, 11K1 | 4S1, 7S2, 11S1 |
 | [Blackboard outage](https://www.blackboard.com/outage-updates) (Dec) | The learning platform went offline worldwide on 26 December. The company says a sign-in configuration problem allowed unauthorised access to data at a limited number of customers. By 28 December it had restored the service for everyone else. Who got in and which data was accessed are not yet known. | Grades 4–12 | 6A1, 9A2, 11A2 | 6K2, 9K2, 11K1 | 6S1, 7S2, 11S1 |
 | [NHG Health breach](https://www.asiaone.com/singapore/nhg-data-breach) (Dec) | Personal details of about 1.1 million people were accessed in a customer system, including administrative codes for chronic diseases. Patient medical records and bank details were not. A weakness linked to a vendor service is the preliminary cause. | Grades 1–12 | 2A2, 4A1, 9A2, 10A2 | 1K1, 5K2, 9K2, 11K2 | 2S1, 4S1, 8S2, 11S2 |
 | [Singapore raises its cyber alert level](https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/) (Dec) | The Cyber Security Agency cited a surge in incidents, many from preventable weaknesses such as unpatched software and weak access controls. | Grades 4–12 | 5A2, 6A2, 8A2, 12A1 | 9K2, 10K1 | 6S1, 9S1, 11S2 |
@@ -172,6 +173,29 @@ These eight stories cover all four bands. Facts are as reported on 29 December 2
 | [Singapore scam figures](https://www.police.gov.sg/docs/spf/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf) (first half) | 16,821 cases and about S$410.6 million lost. People aged 19 and below were 6.6% of victims, mostly through e-commerce, phishing and job scams. | Grades 1–12 | 3A1, 6A2, 8A2, 12A1 | 2K1, 4K1, 7K1, 10K1 | 2S2, 6S2, 7S1, 12S2 |
 
 **A useful trap:** some sites claim Roblox itself was breached in 2026, while [another review](https://settlementinsight.com/roblox-data-breach-lawsuit) says the logins came from players’ own infected devices. Grade 7 students can compare the two for outcome 7S2.
+
+## Hospitals are not banks
+
+The Maybank and IHH Healthcare incidents came to light in the same week, but they teach different things. A bank mainly protects money and privacy. A hospital protects privacy and care, and care cannot wait.
+
+| Question | A bank | A hospital |
+| --- | --- | --- |
+| What could people lose? | Mostly money and privacy | Privacy, and care at the time they need it |
+| Can it be put right? | A bank can pay money back and replace a card | Nobody can make a health record secret again, or give back lost treatment time |
+| Can it switch off? | It can close online banking for a while | Care cannot stop, so staff need paper, phones and spare systems |
+| Who needs access? | It can refuse and make a customer wait | In an emergency, staff must see a record at once, so checks also come afterwards |
+| What might a scammer send? | “Restore your account” | “About your appointment” or “pay this hospital bill” |
+
+**Two kinds of healthcare incident.** Help students to tell them apart.
+
+- **Information is exposed, and care continues.** The NHG Health and IHH Healthcare reports are of this kind. So is [Mount Alvernia Hospital’s](https://www.healthcareitnews.com/news/asia/major-singaporean-healthcare-services-disclose-cyber-breaches-over-christmas): about 12,300 patient records may have been accessed, with no disruption to care reported.
+- **Care itself is delayed.** In June 2024, ransomware hit Synnovis, a blood-testing service for London hospitals. NHS England reports [delays to more than 11,000 appointments and procedures](https://www.england.nhs.uk/synnovis-cyber-incident/). For grades 10 to 12 only: a hospital trust later said that a long wait for a blood test result was [one of several factors in a patient’s death](https://www.infosecurity-magazine.com/news/patient-death-linked-nhs-cyber/).
+
+**Down does not mean breached.** Early reports on IHH Healthcare could be read as saying that the four hospital websites were broken into. Malay Mail later corrected its report: those websites were restricted as a precaution. Grade 7 students can compare the versions for outcome 7S2.
+
+**Practice for each band:** Bank, hospital or both? (grades 1–3), They know what I asked (4–6), Which system comes back first? (7–9) and Break the glass (10–12).
+
+**Take care:** never ask students about their own health, or their family’s. Use a made-up patient.
 
 ## Assessment and safeguards
 

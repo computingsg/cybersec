@@ -431,6 +431,10 @@ Facts were checked on the date shown with each story. Read the source again befo
 
 @@news
 
+## Hospitals are not banks
+
+@@include k12-news-led-cybersecurity-pathway.md#Hospitals are not banks
+
 ## Which outcomes fit which kind of story
 
 @@include k12-news-led-cybersecurity-pathway.md#Story-to-outcome map
